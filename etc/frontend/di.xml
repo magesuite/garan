@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Checkout\Model\DefaultConfigProvider">
+        <plugin name="MageSuite_Garan::flattenWarrantyLabelExtensionAttributes"
+                type="MageSuite\Garan\Plugin\Magento\Checkout\Model\DefaultConfigProvider\FlattenWarrantyLabelExtensionAttributes"
+                sortOrder="10"/>
+    </type>
+    <type name="Magento\Checkout\CustomerData\AbstractItem">
+        <plugin name="MageSuite_Garan::addWarrantyLabelToMinicartItemData"
+                type="MageSuite\Garan\Plugin\Magento\Checkout\CustomerData\AbstractItem\AddWarrantyLabelToItemData"
+                sortOrder="10"/>
+    </type>
+</config>

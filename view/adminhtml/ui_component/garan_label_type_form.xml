@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">garan_label_type_form.garan_label_type_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Warranty Label Type</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="MageSuite\Garan\Block\Adminhtml\LabelType\Edit\BackButton"/>
+            <button name="delete" class="MageSuite\Garan\Block\Adminhtml\LabelType\Edit\DeleteButton"/>
+            <button name="save" class="MageSuite\Garan\Block\Adminhtml\LabelType\Edit\SaveButton"/>
+        </buttons>
+        <namespace>garan_label_type_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>garan_label_type_form.garan_label_type_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="garan_label_type_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="garan/labeltype/save"/>
+        </settings>
+        <aclResource>MageSuite_Garan::label_type</aclResource>
+        <dataProvider class="MageSuite\Garan\Ui\Component\Form\LabelType\DataProvider" name="garan_label_type_form_data_source">
+            <settings>
+                <requestFieldName>label_type_id</requestFieldName>
+                <primaryFieldName>label_type_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="general">
+        <settings>
+            <label translate="true">General</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="label_type_id" sortOrder="10" formElement="input">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="visible" xsi:type="boolean">false</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>number</dataType>
+                <dataScope>label_type_id</dataScope>
+            </settings>
+        </field>
+        <field name="code" sortOrder="20" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Code</label>
+                <dataScope>code</dataScope>
+                <notice translate="true">Unique machine code, e.g. statutory_2y.</notice>
+            </settings>
+        </field>
+        <field name="category" sortOrder="30" formElement="select">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Category</label>
+                <dataScope>category</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="MageSuite\Garan\Model\Source\LabelTypeCategory"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="duration_months" sortOrder="40" formElement="input">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Duration (months)</label>
+                <dataScope>duration_months</dataScope>
+                <notice translate="true">Leave empty for warranties without a fixed duration.</notice>
+            </settings>
+        </field>
+        <field name="sort_order" sortOrder="50" formElement="input">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Sort Order</label>
+                <dataScope>sort_order</dataScope>
+            </settings>
+        </field>
+        <field name="is_active" sortOrder="60" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="default" xsi:type="number">1</item>
+            </argument>
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Is Active</label>
+                <dataScope>is_active</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="true" xsi:type="string">1</map>
+                            <map name="false" xsi:type="string">0</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="content">
+        <settings>
+            <label translate="true">Store Content</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="image" sortOrder="10" formElement="fileUploader">
+            <settings>
+                <elementTmpl>ui/form/element/uploader/image</elementTmpl>
+                <dataType>string</dataType>
+                <label translate="true">Image</label>
+                <dataScope>image</dataScope>
+                <notice translate="true">Official EU / national warranty label artwork is not bundled with the module and must be provided by an administrator. The same image is used for every store view below.</notice>
+            </settings>
+            <formElements>
+                <fileUploader>
+                    <settings>
+                        <required>false</required>
+                        <uploaderConfig>
+                            <param xsi:type="url" name="url" path="garan/labeltype/upload"/>
+                        </uploaderConfig>
+                        <previewTmpl>Magento_Catalog/image-preview</previewTmpl>
+                    </settings>
+                </fileUploader>
+            </formElements>
+        </field>
+        <dynamicRows name="store_content" sortOrder="20">
+            <settings>
+                <label translate="true">Store View Content</label>
+                <addButtonLabel translate="true">Add Store View</addButtonLabel>
+                <componentType>dynamicRows</componentType>
+                <notice translate="true">One row per store view. Store view "Default Values" is always used as fallback when a specific store has no row of its own.</notice>
+            </settings>
+            <container name="record" component="Magento_Ui/js/dynamic-rows/record">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="isTemplate" xsi:type="boolean">true</item>
+                        <item name="componentType" xsi:type="string">container</item>
+                    </item>
+                </argument>
+                <field name="store_id" sortOrder="10" formElement="select">
+                    <settings>
+                        <validation>
+                            <rule name="required-entry" xsi:type="boolean">true</rule>
+                        </validation>
+                        <dataType>text</dataType>
+                        <label translate="true">Store View</label>
+                        <dataScope>store_id</dataScope>
+                    </settings>
+                    <formElements>
+                        <select>
+                            <settings>
+                                <options class="Magento\Cms\Ui\Component\Listing\Column\Cms\Options"/>
+                            </settings>
+                        </select>
+                    </formElements>
+                </field>
+                <field name="title" sortOrder="20" formElement="input">
+                    <settings>
+                        <validation>
+                            <rule name="required-entry" xsi:type="boolean">true</rule>
+                        </validation>
+                        <dataType>text</dataType>
+                        <label translate="true">Title</label>
+                        <dataScope>title</dataScope>
+                    </settings>
+                </field>
+                <field name="url" sortOrder="30" formElement="input">
+                    <settings>
+                        <dataType>text</dataType>
+                        <label translate="true">Url</label>
+                        <dataScope>url</dataScope>
+                        <notice translate="true">Optional link opened when the label is clicked on the product page. Enter a full address starting with "https://" or "www.", or a path relative to the store, e.g. "/warranty-terms".</notice>
+                    </settings>
+                </field>
+                <actionDelete name="action_delete" sortOrder="40">
+                    <settings>
+                        <label translate="true">Actions</label>
+                        <dataType>text</dataType>
+                        <componentType>actionDelete</componentType>
+                    </settings>
+                </actionDelete>
+            </container>
+        </dynamicRows>
+    </fieldset>
+</form>

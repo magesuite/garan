@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:MageSuite_Changelog:etc/changelog.xsd">
+    <module id="MageSuite_Garan" name="MageSuite_Garan">
+        <changelog>
+            <tag version="1.0.0" date="2026-08-21">
+                <entry>
+                    <type>INIT</type>
+                    <overview>Initial release implementing EU Directive 2024/825 (Green Deal) warranty-label display on PDP, cart, checkout order summary/mini-cart and order confirmation email, with admin-managed label types and rule-based resolution via WarrantyLabelResolverInterface.</overview>
+                    <ticket_id>MGS-5794</ticket_id>
+                </entry>
+                <entry>
+                    <type>FEATURE</type>
+                    <overview>The resolver only memoizes results in-request (a static array keyed by product ID and store ID) and deliberately does not use the framework cache (e.g. Redis), following a recent audit that found excessive Redis caching in other MageSuite modules.</overview>
+                    <ticket_id>MGS-5794</ticket_id>
+                </entry>
+                <entry>
+                    <type>FEATURE</type>
+                    <overview>Official EU / national warranty label artwork is not bundled with the module. The module only provides the upload mechanism (garan/labeltype/upload); an administrator must upload the correct artwork per label type and store view.</overview>
+                    <ticket_id>MGS-5794</ticket_id>
+                </entry>
+            </tag>
+        </changelog>
+    </module>
+</config>

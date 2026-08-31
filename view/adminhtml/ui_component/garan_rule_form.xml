@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">garan_rule_form.garan_rule_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Warranty Rule</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back" class="MageSuite\Garan\Block\Adminhtml\Rule\Edit\BackButton"/>
+            <button name="delete" class="MageSuite\Garan\Block\Adminhtml\Rule\Edit\DeleteButton"/>
+            <button name="save" class="MageSuite\Garan\Block\Adminhtml\Rule\Edit\SaveButton"/>
+        </buttons>
+        <namespace>garan_rule_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>garan_rule_form.garan_rule_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="garan_rule_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <validateUrl path="garan/rule/validate"/>
+            <submitUrl path="garan/rule/save"/>
+        </settings>
+        <aclResource>MageSuite_Garan::rule</aclResource>
+        <dataProvider class="MageSuite\Garan\Ui\Component\Form\Rule\DataProvider" name="garan_rule_form_data_source">
+            <settings>
+                <requestFieldName>rule_id</requestFieldName>
+                <primaryFieldName>rule_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="rule">
+        <settings>
+            <label translate="true">Rule</label>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+        </settings>
+        <field name="name" sortOrder="10" formElement="input">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>text</dataType>
+                <label translate="true">Rule Name</label>
+                <dataScope>name</dataScope>
+            </settings>
+        </field>
+        <field name="label_type_id" sortOrder="20" formElement="select">
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>number</dataType>
+                <label translate="true">Warranty Label Type</label>
+                <dataScope>label_type_id</dataScope>
+                <notice translate="true">Label to display when this rule matches a product.</notice>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="MageSuite\Garan\Model\Source\LabelTypeList"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="sort_order" sortOrder="30" formElement="input">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Sort Order</label>
+                <dataScope>sort_order</dataScope>
+                <notice translate="true">Priority of rule. Lower value means higher priority. Rules are evaluated in ascending sort order and the first match wins.</notice>
+            </settings>
+        </field>
+        <field name="is_active" sortOrder="40" formElement="checkbox">
+            <argument name="data" xsi:type="array">
+                <item name="default" xsi:type="number">1</item>
+            </argument>
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Is Active</label>
+                <dataScope>is_active</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="true" xsi:type="string">1</map>
+                            <map name="false" xsi:type="string">0</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="storeviews" sortOrder="50" formElement="multiselect">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">rule</item>
+                    <item name="default" xsi:type="number">0</item>
+                </item>
+            </argument>
+            <settings>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+                <dataType>int</dataType>
+                <label translate="true">Store View</label>
+                <dataScope>store_id</dataScope>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Magento\Cms\Ui\Component\Listing\Column\Cms\Options"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="serialized_condition">
+        <argument name="data" xsi:type="array">
+            <item name="config" xsi:type="array">
+                <item name="label" xsi:type="string" translate="true">Conditions</item>
+                <item name="collapsible" xsi:type="boolean">true</item>
+                <item name="opened" xsi:type="boolean">true</item>
+                <item name="sortOrder" xsi:type="number">20</item>
+            </item>
+        </argument>
+        <container name="serialized_condition">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="sortOrder" xsi:type="number">10</item>
+                </item>
+            </argument>
+            <htmlContent name="html_content">
+                <argument name="block" xsi:type="object">MageSuite\Garan\Block\Rule\Fieldset\Conditions</argument>
+            </htmlContent>
+        </container>
+    </fieldset>
+</form>

@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="garan_label_type" resource="default" engine="innodb" comment="Garan Warranty Label Type">
+        <column xsi:type="int" name="label_type_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Label Type ID"/>
+        <column xsi:type="varchar" name="code" nullable="false" length="64" comment="Code"/>
+        <column xsi:type="varchar" name="category" nullable="false" length="32" comment="Category"/>
+        <column xsi:type="int" name="duration_months" padding="10" unsigned="true" nullable="true" comment="Duration Months"/>
+        <column xsi:type="smallint" name="is_active" padding="5" unsigned="true" nullable="false" default="1" comment="Is Active"/>
+        <column xsi:type="int" name="sort_order" padding="10" unsigned="true" nullable="false" default="0" comment="Sort Order"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="label_type_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="GARAN_LABEL_TYPE_CODE">
+            <column name="code"/>
+        </constraint>
+    </table>
+
+    <table name="garan_label_type_store" resource="default" engine="innodb" comment="Garan Warranty Label Type Store Content">
+        <column xsi:type="int" name="label_type_store_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Label Type Store ID"/>
+        <column xsi:type="int" name="label_type_id" padding="10" unsigned="true" nullable="false" identity="false" comment="Label Type ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Store ID"/>
+        <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Title"/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Image"/>
+        <column xsi:type="varchar" name="url" nullable="true" length="255" comment="Url"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="label_type_store_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="GARAN_LABEL_TYPE_STORE_LABEL_TYPE_ID_STORE_ID">
+            <column name="label_type_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="GARAN_LABEL_TYPE_STORE_LABEL_TYPE_ID_GARAN_LABEL_TYPE_LABEL_TYPE_ID"
+                    table="garan_label_type_store" column="label_type_id"
+                    referenceTable="garan_label_type" referenceColumn="label_type_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="GARAN_LABEL_TYPE_STORE_STORE_ID_STORE_STORE_ID"
+                    table="garan_label_type_store" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="GARAN_LABEL_TYPE_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+
+    <table name="garan_rule" resource="default" engine="innodb" comment="Garan Warranty Rule">
+        <column xsi:type="int" name="rule_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Rule ID"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="255" comment="Name"/>
+        <column xsi:type="int" name="label_type_id" padding="10" unsigned="true" nullable="false" comment="Label Type ID"/>
+        <column xsi:type="mediumtext" name="conditions_serialized" nullable="true" comment="Conditions Serialized"/>
+        <column xsi:type="int" name="sort_order" padding="10" unsigned="true" nullable="false" default="0" comment="Sort Order"/>
+        <column xsi:type="smallint" name="is_active" padding="5" unsigned="true" nullable="false" default="1" comment="Is Active"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="GARAN_RULE_LABEL_TYPE_ID_GARAN_LABEL_TYPE_LABEL_TYPE_ID"
+                    table="garan_rule" column="label_type_id"
+                    referenceTable="garan_label_type" referenceColumn="label_type_id" onDelete="CASCADE"/>
+    </table>
+
+    <table name="garan_rule_store" resource="default" engine="innodb" comment="Garan Warranty Rule to Store linkage table">
+        <column xsi:type="int" name="rule_id" padding="10" unsigned="true" nullable="false" identity="false" comment="Rule ID"/>
+        <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Store ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="GARAN_RULE_STORE_RULE_ID_GARAN_RULE_RULE_ID"
+                    table="garan_rule_store" column="rule_id"
+                    referenceTable="garan_rule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="GARAN_RULE_STORE_STORE_ID_STORE_STORE_ID"
+                    table="garan_rule_store" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="GARAN_RULE_STORE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+
+    <table name="garan_product_label_index" resource="default" engine="innodb" comment="Garan Warranty Label Product Index">
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="label_type_id" unsigned="true" nullable="false" comment="Label Type ID"/>
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" comment="Rule ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="product_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="GARAN_PRODUCT_LABEL_INDEX_RULE_ID" indexType="btree">
+            <column name="rule_id"/>
+        </index>
+        <index referenceId="GARAN_PRODUCT_LABEL_INDEX_LABEL_TYPE_ID" indexType="btree">
+            <column name="label_type_id"/>
+        </index>
+    </table>
+
+    <table name="sales_order_item" resource="sales" engine="innodb" comment="Sales Flat Order Item">
+        <column xsi:type="mediumtext" name="garan_warranty_label" nullable="true" comment="Garan Warranty Label Snapshot (JSON)"/>
+    </table>
+
+    <table name="garan_product_label_index_replica" resource="default" engine="innodb" comment="Garan Warranty Label Product Index Replica">
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="label_type_id" unsigned="true" nullable="false" comment="Label Type ID"/>
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" comment="Rule ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="product_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <index referenceId="GARAN_PRODUCT_LABEL_INDEX_REPLICA_RULE_ID" indexType="btree">
+            <column name="rule_id"/>
+        </index>
+        <index referenceId="GARAN_PRODUCT_LABEL_INDEX_REPLICA_LABEL_TYPE_ID" indexType="btree">
+            <column name="label_type_id"/>
+        </index>
+    </table>
+</schema>

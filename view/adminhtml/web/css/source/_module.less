@@ -1,0 +1,21 @@
+// "Warranty Labels" only exists to group Label Types / Warranty Rules underneath it in the menu,
+// same as "Communications" groups items under Marketing. Style it as a non-clickable group title
+// instead of a regular link; its children stay reachable via the normal submenu hover.
+// The extra ".submenu" ancestor matches core's own "Warranty Labels" ends up nested under, since
+// core's ".admin__menu .submenu a" rule (same specificity, later in the cascade) would otherwise
+// win and paint it white again.
+.admin__menu {
+    .submenu {
+        .item-garan {
+            > a {
+                color: @color-gray65-almost;
+                cursor: default;
+                pointer-events: none;
+
+                &:hover {
+                    color: @color-gray65-almost;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+<?php
+
+declare(strict_types=1);
+
+namespace MageSuite\Garan\Controller\Adminhtml\LabelType;
+
+class Index extends \Magento\Backend\App\Action
+{
+    public const ADMIN_RESOURCE = 'MageSuite_Garan::label_type';
+
+    public function execute(): \Magento\Framework\Controller\ResultInterface
+    {
+        $resultPage = $this->resultFactory->create(\Magento\Framework\Controller\ResultFactory::TYPE_PAGE);
+        $resultPage->setActiveMenu('MageSuite_Garan::label_type');
+        $resultPage->getConfig()->getTitle()->prepend(__('Warranty Label Types'));
+
+        return $resultPage;
+    }
+}
