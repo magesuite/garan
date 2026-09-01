@@ -5,9 +5,4 @@
                 type="MageSuite\Garan\Plugin\Magento\Checkout\Model\DefaultConfigProvider\FlattenWarrantyLabelExtensionAttributes"
                 sortOrder="10"/>
     </type>
-    <type name="Magento\Checkout\CustomerData\AbstractItem">
-        <plugin name="MageSuite_Garan::addWarrantyLabelToMinicartItemData"
-                type="MageSuite\Garan\Plugin\Magento\Checkout\CustomerData\AbstractItem\AddWarrantyLabelToItemData"
-                sortOrder="10"/>
-    </type>
 </config>

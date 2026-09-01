@@ -41,6 +41,20 @@ class RuleRepositoryTest extends \PHPUnit\Framework\TestCase
         $this->assertSame([1], $loaded->getStoreIds());
     }
 
+    public function testClearingStoreIdsRemovesPreviousAssignments(): void
+    {
+        $labelTypeId = $this->createLabelType('garan_rule_test_clear_stores_type');
+        $rule = $this->createRule('Garan Test Rule With Cleared Stores', $labelTypeId);
+        $saved = $this->ruleRepository->save($rule);
+
+        $saved->setStoreIds([]);
+        $this->ruleRepository->save($saved);
+
+        $loaded = $this->ruleRepository->getById((int)$saved->getId());
+
+        $this->assertSame([], $loaded->getStoreIds());
+    }
+
     public function testDeleteByIdRemovesRule(): void
     {
         $labelTypeId = $this->createLabelType('garan_rule_test_delete_type');

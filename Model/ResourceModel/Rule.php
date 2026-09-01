@@ -32,33 +32,30 @@ class Rule extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
 
     protected function _afterSave(\Magento\Framework\Model\AbstractModel $object): self
     {
+        $ruleId = (int)$object->getId();
         $newStoreIds = $object->getStoreIds();
+        $oldStoreIds = $this->getRuleStoreIds($ruleId);
 
-        if ($newStoreIds) {
-            $ruleId = (int)$object->getId();
-            $oldStoreIds = $this->getRuleStoreIds($ruleId);
+        $table = $this->getTable('garan_rule_store');
+        $connection = $this->getConnection();
 
-            $table = $this->getTable('garan_rule_store');
-            $connection = $this->getConnection();
+        $storeIdsToDelete = array_diff($oldStoreIds, $newStoreIds);
 
-            $storeIdsToDelete = array_diff($oldStoreIds, $newStoreIds);
+        if ($storeIdsToDelete) {
+            $connection->delete($table, [
+                'rule_id = ?' => $ruleId,
+                'store_id IN (?)' => $storeIdsToDelete,
+            ]);
+        }
 
-            if ($storeIdsToDelete) {
-                $connection->delete($table, [
-                    'rule_id = ?' => $ruleId,
-                    'store_id IN (?)' => $storeIdsToDelete,
-                ]);
+        $storeIdsToInsert = array_diff($newStoreIds, $oldStoreIds);
+
+        if ($storeIdsToInsert) {
+            $rows = [];
+            foreach ($storeIdsToInsert as $storeId) {
+                $rows[] = ['rule_id' => $ruleId, 'store_id' => (int)$storeId];
             }
-
-            $storeIdsToInsert = array_diff($newStoreIds, $oldStoreIds);
-
-            if ($storeIdsToInsert) {
-                $rows = [];
-                foreach ($storeIdsToInsert as $storeId) {
-                    $rows[] = ['rule_id' => $ruleId, 'store_id' => (int)$storeId];
-                }
-                $connection->insertMultiple($table, $rows);
-            }
+            $connection->insertMultiple($table, $rows);
         }
 
         return parent::_afterSave($object);

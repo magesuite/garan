@@ -19,7 +19,6 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
         protected \MageSuite\Garan\Model\ResourceModel\ProductLabelIndex $productLabelIndex,
         protected \MageSuite\Garan\Api\Data\WarrantyLabelInterfaceFactory $warrantyLabelFactory,
         protected \Magento\Store\Model\StoreManagerInterface $storeManager,
-        protected \Magento\Framework\UrlInterface $urlBuilder,
         protected \Psr\Log\LoggerInterface $logger
     ) {
     }
@@ -133,18 +132,18 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
             'category' => $labelType->getCategory(),
             'durationMonths' => $labelType->getDurationMonths(),
             'title' => $content['title'] ?: (string)$labelType->getCode(),
-            'imageUrl' => $this->buildImageUrl($content['image']),
+            'imageUrl' => $this->buildImageUrl($content['image'], $storeId),
             'url' => $this->buildLabelUrl($content['url'] ?? null, $storeId),
         ]);
     }
 
-    protected function buildImageUrl(?string $image): ?string
+    protected function buildImageUrl(?string $image, int $storeId): ?string
     {
         if (!$image) {
             return null;
         }
 
-        return $this->urlBuilder->getBaseUrl(['_type' => \Magento\Framework\UrlInterface::URL_TYPE_MEDIA])
+        return $this->storeManager->getStore($storeId)->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA)
             . self::IMAGE_MEDIA_PATH . $image;
     }
 

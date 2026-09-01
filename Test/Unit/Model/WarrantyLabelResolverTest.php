@@ -199,6 +199,46 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
         $this->assertSame($labelForA, $labelForB);
     }
 
+    public function testBuildsImageUrlFromTheRequestedStoreNotTheCurrentOne(): void
+    {
+        $product = $this->createProduct(['garan_warranty_label' => 5], 10);
+        $productRepository = $this->createProductRepository($product, 2);
+
+        $labelType = $this->createLabelType([
+            'id' => 5,
+            'code' => 'statutory_2y',
+            'category' => 'statutory',
+            'durationMonths' => 24,
+            'title' => '2-Year Statutory Warranty',
+        ]);
+        $labelTypeRepository = $this->createMock(\MageSuite\Garan\Api\LabelTypeRepositoryInterface::class);
+        $labelTypeRepository->method('getById')->willReturn($labelType);
+
+        $labelTypeResource = $this->createMock(\MageSuite\Garan\Model\ResourceModel\LabelType::class);
+        $labelTypeResource->method('getContentForStore')->willReturn(['title' => 'Resolved Title', 'image' => 'label.png']);
+
+        $productLabelIndex = $this->createMock(\MageSuite\Garan\Model\ResourceModel\ProductLabelIndex::class);
+
+        $requestedStore = $this->createMock(\Magento\Store\Model\Store::class);
+        $requestedStore->method('getBaseUrl')->willReturn('https://requested-store.test/media/');
+
+        $storeManager = $this->createMock(\Magento\Store\Model\StoreManagerInterface::class);
+        $storeManager->method('getStore')->with(2)->willReturn($requestedStore);
+
+        $resolver = $this->createResolver([
+            'productRepository' => $productRepository,
+            'labelTypeRepository' => $labelTypeRepository,
+            'productLabelIndex' => $productLabelIndex,
+            'labelTypeResource' => $labelTypeResource,
+            'storeManager' => $storeManager,
+        ]);
+
+        $warrantyLabel = $resolver->resolve(10, 2);
+
+        $this->assertNotNull($warrantyLabel);
+        $this->assertSame('https://requested-store.test/media/garan/label_type/label.png', $warrantyLabel->getImageUrl());
+    }
+
     public function testReusesTheResultAPluginResolvedDuringTheProductLoadInsteadOfRecomputingIt(): void
     {
         $product = $this->createProduct([]);
@@ -248,7 +288,8 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
      *     productRepository: \Magento\Catalog\Api\ProductRepositoryInterface,
      *     labelTypeRepository: \MageSuite\Garan\Api\LabelTypeRepositoryInterface,
      *     productLabelIndex: \MageSuite\Garan\Model\ResourceModel\ProductLabelIndex,
-     *     labelTypeResource?: \MageSuite\Garan\Model\ResourceModel\LabelType
+     *     labelTypeResource?: \MageSuite\Garan\Model\ResourceModel\LabelType,
+     *     storeManager?: \Magento\Store\Model\StoreManagerInterface
      * } $dependencies
      */
     protected function createResolver(array $dependencies): \MageSuite\Garan\Model\WarrantyLabelResolver
@@ -271,13 +312,14 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
             )
         );
 
-        $store = $this->createMock(\Magento\Store\Api\Data\StoreInterface::class);
-        $store->method('getId')->willReturn(1);
-        $storeManager = $this->createMock(\Magento\Store\Model\StoreManagerInterface::class);
-        $storeManager->method('getStore')->willReturn($store);
+        $storeManager = $dependencies['storeManager'] ?? null;
 
-        $urlBuilder = $this->createMock(\Magento\Framework\UrlInterface::class);
-        $urlBuilder->method('getBaseUrl')->willReturn('https://example.test/media/');
+        if ($storeManager === null) {
+            $store = $this->createMock(\Magento\Store\Api\Data\StoreInterface::class);
+            $store->method('getId')->willReturn(1);
+            $storeManager = $this->createMock(\Magento\Store\Model\StoreManagerInterface::class);
+            $storeManager->method('getStore')->willReturn($store);
+        }
 
         $logger = $this->createMock(\Psr\Log\LoggerInterface::class);
 
@@ -288,7 +330,6 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
             $dependencies['productLabelIndex'],
             $warrantyLabelFactory,
             $storeManager,
-            $urlBuilder,
             $logger
         );
     }

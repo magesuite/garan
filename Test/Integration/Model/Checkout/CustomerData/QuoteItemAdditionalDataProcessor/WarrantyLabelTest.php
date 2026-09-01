@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MageSuite\Garan\Test\Integration\Plugin\Magento\Checkout\CustomerData\AbstractItem;
+namespace MageSuite\Garan\Test\Integration\Model\Checkout\CustomerData\QuoteItemAdditionalDataProcessor;
 
 #[\Magento\TestFramework\Fixture\DbIsolation(true)]
 #[\Magento\TestFramework\Fixture\AppArea('frontend')]
-class AddWarrantyLabelToItemDataTest extends \PHPUnit\Framework\TestCase
+class WarrantyLabelTest extends \PHPUnit\Framework\TestCase
 {
     protected ?\Magento\Checkout\CustomerData\ItemPoolInterface $itemPool = null;
 
@@ -70,7 +70,7 @@ class AddWarrantyLabelToItemDataTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
-    public function testMinicartItemDataOmitsWarrantyLabelWhenProductHasNone(): void
+    public function testMinicartItemDataSetsWarrantyLabelToNullWhenProductHasNone(): void
     {
         $product = $this->fixtures->get('product');
 
@@ -84,6 +84,7 @@ class AddWarrantyLabelToItemDataTest extends \PHPUnit\Framework\TestCase
 
         $itemData = $this->itemPool->getItemData($quoteItem);
 
-        $this->assertArrayNotHasKey('warranty_label', $itemData);
+        $this->assertArrayHasKey('warranty_label', $itemData);
+        $this->assertNull($itemData['warranty_label']);
     }
 }

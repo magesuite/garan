@@ -41,4 +41,12 @@
                 type="MageSuite\Garan\Plugin\Magento\Catalog\Model\ProductCategoryList\UseCategoryMembershipCache"
                 sortOrder="10"/>
     </type>
+
+    <type name="MageSuite\QuoteAdditionalData\Plugin\Checkout\CustomerData\AbstractItem\AddAdditionalDataToQuoteItem">
+        <arguments>
+            <argument name="additionalDataProcessors" xsi:type="array">
+                <item name="warrantyLabel" xsi:type="object">MageSuite\Garan\Model\Checkout\CustomerData\QuoteItemAdditionalDataProcessor\WarrantyLabel</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

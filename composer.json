@@ -18,7 +18,8 @@
         "magento/module-ui": "*",
         "magento/module-bundle": "*",
         "magento/module-downloadable": "*",
-        "magento/module-grouped-product": "*"
+        "magento/module-grouped-product": "*",
+        "creativestyle/magesuite-quote-additional-data": "*"
     },
     "autoload": {
         "files": [
