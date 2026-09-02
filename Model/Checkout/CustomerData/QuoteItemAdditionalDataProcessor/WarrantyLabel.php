@@ -23,7 +23,7 @@ class WarrantyLabel implements \MageSuite\QuoteAdditionalData\Api\QuoteItemAddit
         $warrantyLabel = $this->warrantyLabelResolver->resolveForProduct($item->getProduct());
 
         if ($warrantyLabel === null) {
-            return [];
+            return ['warranty_label' => null];
         }
 
         return ['warranty_label' => $this->warrantyLabelDataMapper->toArray($warrantyLabel)];

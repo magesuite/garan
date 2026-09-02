@@ -36,6 +36,7 @@ class WarrantyLabelTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('quote_additional_data/general/is_enabled', '1')]
     public function testMinicartItemDataGetsWarrantyLabelPopulated(): void
     {
         $product = $this->fixtures->get('product');
@@ -70,6 +71,7 @@ class WarrantyLabelTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('quote_additional_data/general/is_enabled', '1')]
     public function testMinicartItemDataSetsWarrantyLabelToNullWhenProductHasNone(): void
     {
         $product = $this->fixtures->get('product');
