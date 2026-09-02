@@ -7,7 +7,8 @@ namespace MageSuite\Garan\Plugin\Magento\Catalog\Api\ProductRepositoryInterface;
 class InvalidateWarrantyLabelCacheOnSave
 {
     public function __construct(
-        protected \MageSuite\Garan\Api\WarrantyLabelResolverInterface $warrantyLabelResolver
+        protected \MageSuite\Garan\Api\WarrantyLabelResolverInterface $warrantyLabelResolver,
+        protected \MageSuite\Garan\Model\Indexer\ReindexProductLabelRow $reindexProductLabelRow
     ) {
     }
 
@@ -17,9 +18,14 @@ class InvalidateWarrantyLabelCacheOnSave
         \Magento\Catalog\Api\Data\ProductInterface $product,
         bool $saveOptions = false
     ): \Magento\Catalog\Api\Data\ProductInterface {
-        if ($result->getId()) {
-            $this->warrantyLabelResolver->forgetProduct((int)$result->getId());
+        $productId = (int)$result->getId();
+
+        if (!$productId) {
+            return $result;
         }
+
+        $this->warrantyLabelResolver->forgetProduct($productId);
+        $this->reindexProductLabelRow->execute($productId);
 
         return $result;
     }

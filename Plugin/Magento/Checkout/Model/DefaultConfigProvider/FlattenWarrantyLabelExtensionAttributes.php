@@ -42,7 +42,10 @@ class FlattenWarrantyLabelExtensionAttributes
             return $itemData;
         }
 
-        $itemData['extension_attributes'] = ['warranty_label' => $this->warrantyLabelDataMapper->toArray($warrantyLabel)];
+        $itemData['extension_attributes'] = array_replace(
+            $extensionAttributes->__toArray(),
+            ['warranty_label' => $this->warrantyLabelDataMapper->toArray($warrantyLabel)]
+        );
 
         return $itemData;
     }
