@@ -40,10 +40,6 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
         return $this->loadedData;
     }
 
-    /**
-     * The fileUploader form element renders its currently-saved file from an array of file info,
-     * not the plain filename garan_label_type_store stores it as.
-     */
     protected function buildImageFieldValue(?string $image): array
     {
         if (!$image) {

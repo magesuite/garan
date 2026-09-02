@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MageSuite\Garan\Controller\Adminhtml\LabelType;
 
-class NewAction extends \Magento\Backend\App\Action
+class NewAction extends \Magento\Backend\App\Action implements \Magento\Framework\App\Action\HttpGetActionInterface
 {
     public const ADMIN_RESOURCE = 'MageSuite_Garan::label_type';
 

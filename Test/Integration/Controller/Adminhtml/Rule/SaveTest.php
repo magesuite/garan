@@ -61,9 +61,6 @@ class SaveTest extends \Magento\TestFramework\TestCase\AbstractBackendController
             'sort_order' => '15',
             'is_active' => '1',
             'store_id' => ['1'],
-            // The condition tree widget hardcodes its field name prefix to "rule"
-            // regardless of the surrounding form's dataScope - this is the real shape
-            // a browser submission takes.
             'rule' => [
                 'conditions' => [
                     '1' => [

@@ -99,8 +99,6 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
 
         $labelType = $this->fixtureBuilder->createLabelType('garan_all_store_views', 'All Store Views Label');
 
-        // Store id 0 ("All Store Views") - a real store lookup below must still match this, same
-        // convention as Magento's own CMS block/page store scoping.
         $this->fixtureBuilder->createCategoryRule('All store views rule', [
             'labelTypeId' => (int)$labelType->getId(),
             'categoryId' => (int)$category->getId(),

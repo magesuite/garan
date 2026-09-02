@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MageSuite\Garan\Controller\Adminhtml\Rule;
 
-class Validate extends \Magento\Backend\App\Action
+class Validate extends \Magento\Backend\App\Action implements \Magento\Framework\App\Action\HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'MageSuite_Garan::rule';
 

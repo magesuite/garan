@@ -6,12 +6,6 @@ namespace MageSuite\Garan\Model\LabelType;
 
 class ImageUploader
 {
-    /**
-     * SVG is deliberately excluded: this uploader has no sanitizer, and the uploaded file is later
-     * linkable directly (Model/WarrantyLabelResolver::buildLabelUrl(), rendered as an <a href> in
-     * product/warranty-label.phtml) - direct navigation to an attacker-controlled SVG document, unlike
-     * an <img>-embedded one, executes any <script> it contains as storefront-origin stored XSS.
-     */
     public const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'gif', 'png'];
 
     public function __construct(

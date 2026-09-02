@@ -11,11 +11,6 @@ class InvalidateWarrantyLabelCacheOnSave
     ) {
     }
 
-    /**
-     * A product commonly gets loaded (and, via AddWarrantyLabelExtensionAttribute, its warranty
-     * label resolved and cached) before it is edited and saved in the same request - drop that
-     * cached resolution here so the next read reflects what was just saved.
-     */
     public function afterSave(
         \Magento\Catalog\Api\ProductRepositoryInterface $subject,
         \Magento\Catalog\Api\Data\ProductInterface $result,

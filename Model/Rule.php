@@ -32,7 +32,7 @@ class Rule extends \Magento\Rule\Model\AbstractModel implements \MageSuite\Garan
 
     public function getIdentities(): array
     {
-        return [self::CACHE_TAG . '_' . $this->getId()];
+        return [sprintf('%s_%s', self::CACHE_TAG, $this->getId())];
     }
 
     public function getConditionsFieldSetId(string $formName = ''): string

@@ -26,7 +26,7 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
     public function resolve(int $productId, ?int $storeId = null): ?\MageSuite\Garan\Api\Data\WarrantyLabelInterface
     {
         $storeId = $storeId ?? (int)$this->storeManager->getStore()->getId();
-        $cacheKey = $productId . '_' . $storeId;
+        $cacheKey = $this->buildCacheKey($productId, $storeId);
 
         if (array_key_exists($cacheKey, $this->resolvedLabels)) {
             return $this->resolvedLabels[$cacheKey];
@@ -50,7 +50,7 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
         ?int $storeId = null
     ): ?\MageSuite\Garan\Api\Data\WarrantyLabelInterface {
         $storeId = $storeId ?? (int)$this->storeManager->getStore()->getId();
-        $cacheKey = $product->getId() . '_' . $storeId;
+        $cacheKey = $this->buildCacheKey((int)$product->getId(), $storeId);
 
         if (array_key_exists($cacheKey, $this->resolvedLabels)) {
             return $this->resolvedLabels[$cacheKey];
@@ -75,6 +75,11 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
                 unset($this->resolvedLabels[$cacheKey]);
             }
         }
+    }
+
+    protected function buildCacheKey(int $id, int $storeId): string
+    {
+        return sprintf('%s_%s', $id, $storeId);
     }
 
     protected function loadProduct(int $productId, int $storeId): ?\Magento\Catalog\Api\Data\ProductInterface
@@ -102,7 +107,7 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
 
     protected function buildWarrantyLabel(int $labelTypeId, int $storeId): ?\MageSuite\Garan\Api\Data\WarrantyLabelInterface
     {
-        $cacheKey = $labelTypeId . '_' . $storeId;
+        $cacheKey = $this->buildCacheKey($labelTypeId, $storeId);
 
         if (array_key_exists($cacheKey, $this->labelTypeWarrantyLabels)) {
             return $this->labelTypeWarrantyLabels[$cacheKey];

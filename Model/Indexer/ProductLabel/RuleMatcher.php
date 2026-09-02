@@ -12,9 +12,6 @@ class RuleMatcher
     ) {
     }
 
-    /**
-     * @return \MageSuite\Garan\Model\Rule[]
-     */
     public function getActiveRulesForStore(int $storeId): array
     {
         $collection = $this->ruleCollectionFactory->create();
@@ -25,10 +22,6 @@ class RuleMatcher
         return array_values($collection->getItems());
     }
 
-    /**
-     * @param \MageSuite\Garan\Model\Rule[] $rules already sorted by priority - first match wins
-     * @return array{rule_id: int, label_type_id: int}|null
-     */
     public function match(array $rules, \Magento\Catalog\Api\Data\ProductInterface $product): ?array
     {
         foreach ($rules as $rule) {
@@ -40,17 +33,11 @@ class RuleMatcher
         return null;
     }
 
-    /**
-     * @param int[] $productIds
-     */
     public function preloadCategoryMemberships(array $productIds): void
     {
         $this->categoryMembershipCache->preload($productIds);
     }
 
-    /**
-     * @param \MageSuite\Garan\Model\Rule[] $rules
-     */
     public function collectValidatedAttributes(
         array $rules,
         \Magento\Catalog\Model\ResourceModel\Product\Collection $productCollection

@@ -24,8 +24,6 @@ class Rows
 
         $this->index->deleteByProductIds($productIds);
 
-        // Seeded with an empty array so array_merge() below always has at least one argument,
-        // even if the installation somehow has no stores.
         $rowsPerStore = [[]];
 
         foreach ($this->storeManager->getStores() as $store) {

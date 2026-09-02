@@ -16,12 +16,6 @@ class Full
     ) {
     }
 
-    /**
-     * Rebuilds the whole index into the replica table and atomically switches it in, so readers
-     * never see a partially-rebuilt index.
-     *
-     * @return int[] affected product ids
-     */
     public function execute(): array
     {
         $this->index->prepareReplicaTable();
@@ -39,13 +33,6 @@ class Full
         return array_map('intval', array_keys($affectedProductIds));
     }
 
-    /**
-     * Matches products against the store's active rules one page at a time and inserts each page
-     * as soon as it's built, so a large catalog can't accumulate every matched row in memory before
-     * the batching in insertReplicaRows() ever kicks in.
-     *
-     * @return int[] affected product ids
-     */
     protected function indexStore(int $storeId): array
     {
         $rules = $this->ruleMatcher->getActiveRulesForStore($storeId);
@@ -80,9 +67,6 @@ class Full
         return $affectedProductIds;
     }
 
-    /**
-     * @return array<int, array{product_id: int, store_id: int, label_type_id: int, rule_id: int}>
-     */
     protected function buildRowsForPage(
         array $rules,
         \Magento\Catalog\Model\ResourceModel\Product\Collection $productCollection,

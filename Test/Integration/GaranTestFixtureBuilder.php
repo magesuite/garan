@@ -37,10 +37,6 @@ class GaranTestFixtureBuilder
         return $labelType;
     }
 
-    /**
-     * @param string $name
-     * @param array{labelTypeId: int, categoryId: int, sortOrder?: int, storeIds?: int[]} $ruleData
-     */
     public function createCategoryRule(string $name, array $ruleData): \MageSuite\Garan\Api\Data\RuleInterface
     {
         $rule = $this->ruleFactory->create();
@@ -73,18 +69,11 @@ class GaranTestFixtureBuilder
         $this->ruleRepository->save($rule);
     }
 
-    /**
-     * Rules are matched against the catalog by the garan_product_label indexer, not live - run it
-     * explicitly rather than relying on whatever indexer mode (save/schedule) happens to be set.
-     */
     public function reindexAll(): void
     {
         $this->indexerRegistry->get(\MageSuite\Garan\Model\Indexer\ProductLabel::INDEXER_ID)->reindexAll();
     }
 
-    /**
-     * @param int[] $productIds
-     */
     public function reindexList(array $productIds): void
     {
         $this->indexerRegistry->get(\MageSuite\Garan\Model\Indexer\ProductLabel::INDEXER_ID)->reindexList($productIds);
@@ -100,11 +89,6 @@ class GaranTestFixtureBuilder
         $this->cleanup[] = fn () => $this->productLabelIndex->deleteByProductIds([$productId]);
     }
 
-    /**
-     * Rules/label types created directly (not via #[DataFixture]) and garan_product_label_index
-     * rows (which have no FK to the product, by design - see db_schema.xml) aren't rolled back by
-     * DbIsolation and need to be removed by hand.
-     */
     public function rollback(): void
     {
         foreach (array_reverse($this->cleanup) as $callback) {

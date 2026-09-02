@@ -16,9 +16,6 @@ class CategoryMembershipCache
     ) {
     }
 
-    /**
-     * @param int[] $productIds
-     */
     public function preload(array $productIds): void
     {
         $productIds = array_values(array_unique(array_map('intval', $productIds)));

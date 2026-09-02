@@ -81,12 +81,6 @@ class ProductLabelTest extends \PHPUnit\Framework\TestCase
         $product->setCategoryIds([(int)$category->getId()]);
         $this->productRepository->save($product);
 
-        // The category_ids rule condition reads category assignment via
-        // Magento\Catalog\Model\ProductCategoryList, which memoizes per product id for the life of
-        // the instance (see its ResetAfterRequestInterface::_resetState()). The earlier reindexAll()
-        // call above already queried and cached "no categories" for this product id; a real
-        // follow-up HTTP/cron request reindexing later would get a fresh instance for free, so reset
-        // it explicitly here to reproduce that instead of chasing this test's own stale in-process cache.
         $this->productCategoryList->_resetState();
 
         $this->fixtureBuilder->reindexList([(int)$product->getId()]);

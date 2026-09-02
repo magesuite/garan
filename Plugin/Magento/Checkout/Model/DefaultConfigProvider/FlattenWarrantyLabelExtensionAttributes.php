@@ -11,15 +11,6 @@ class FlattenWarrantyLabelExtensionAttributes
     ) {
     }
 
-    /**
-     * DefaultConfigProvider::getQuoteItemData() builds quoteItemData via Quote\Item::toArray(),
-     * which - unlike the quote-level handling a few lines above it in the same class - never unpacks
-     * a quote item's extension_attributes into a plain array. The object AddWarrantyLabelToCartItems
-     * attaches therefore survives inside quoteItemData only as a non-serializable instance and
-     * json_encodes to "{}", so window.checkoutConfig.quoteItemData never carries warranty_label and
-     * details-mixin.js has nothing to read. Replace it here with a plain array before the config is
-     * serialized to the page.
-     */
     public function afterGetConfig(\Magento\Checkout\Model\DefaultConfigProvider $subject, array $result): array
     {
         if (empty($result['quoteItemData']) || !is_array($result['quoteItemData'])) {

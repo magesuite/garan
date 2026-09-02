@@ -42,9 +42,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         return ['title' => $row['title'], 'image' => $row['image'], 'url' => $row['url']];
     }
 
-    /**
-     * @return array<int, array{store_id: int, title: string, url: ?string}>
-     */
     public function getStoreContentRows(int $labelTypeId): array
     {
         $connection = $this->getConnection();
@@ -62,13 +59,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         ], $rows);
     }
 
-    /**
-     * Populates store_content (every existing store row, each with its own title/url) alongside the
-     * already-flattened title/image/url, so a save that never touches store_content - such as an admin
-     * grid inline edit of is_active/sort_order - takes the saveStoreContentRows() branch in _afterSave()
-     * and leaves every store's own content untouched, instead of the saveStoreContent() branch collapsing
-     * every store row down to this one flattened title/image/url.
-     */
     protected function _afterLoad(\Magento\Framework\Model\AbstractModel $object): self
     {
         $labelTypeId = (int)$object->getId();
@@ -114,9 +104,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         return parent::_afterSave($object);
     }
 
-    /**
-     * @return array<int, array{store_id: int, title: string, url: ?string}>
-     */
     protected function mergeFlattenedFieldsIntoTargetRow(\Magento\Framework\Model\AbstractModel $object, array $rows): array
     {
         if (!$object->dataHasChangedFor('title') && !$object->dataHasChangedFor('url')) {
@@ -153,11 +140,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
             : \Magento\Store\Model\Store::DEFAULT_STORE_ID;
     }
 
-    /**
-     * @param int $labelTypeId
-     * @param array $storeIds
-     * @param array $content ['title' => string, 'image' => ?string, 'url' => ?string]
-     */
     protected function saveStoreContent(int $labelTypeId, array $storeIds, array $content): void
     {
         $rows = [];
@@ -175,15 +157,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         $this->persistStoreContentRows($labelTypeId, $rows);
     }
 
-    /**
-     * Unlike saveStoreContent(), each row here carries its own title/url, so a store view can hold
-     * content genuinely distinct from store view 0 (Default) instead of every selected store view
-     * being overwritten with the same one title/url.
-     *
-     * @param int $labelTypeId
-     * @param array $rows every element: ['store_id' => int, 'title' => string, 'url' => ?string]
-     * @param string|null $image shared across every row - the image is not store-scoped
-     */
     protected function saveStoreContentRows(int $labelTypeId, array $rows, ?string $image): void
     {
         $normalizedRows = [];
@@ -215,9 +188,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         $newStoreIds = array_column($rows, 'store_id');
         $existingStoreIds = $this->getStoreIds($labelTypeId);
 
-        // Store view 0 (Default) is the fallback used whenever a specific store has no override of
-        // its own - it must survive a save scoped to just one other store view, or that save would
-        // delete the only fallback content there is.
         $storesToRemove = array_diff($existingStoreIds, $newStoreIds, [\Magento\Store\Model\Store::DEFAULT_STORE_ID]);
 
         if ($storesToRemove) {

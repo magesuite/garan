@@ -71,8 +71,6 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
             $store = [$store];
         }
 
-        // A rule linked to store_id 0 ("All Store Views") must still match a lookup for any real
-        // store, same convention as Magento\Cms\Model\ResourceModel\AbstractCollection::performAddStoreFilter().
         $store[] = \Magento\Store\Model\Store::DEFAULT_STORE_ID;
 
         $this->addFilter('store', ['in' => $store], 'public');

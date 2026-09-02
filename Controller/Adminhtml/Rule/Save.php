@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MageSuite\Garan\Controller\Adminhtml\Rule;
 
-class Save extends \Magento\Backend\App\Action
+class Save extends \Magento\Backend\App\Action implements \Magento\Framework\App\Action\HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'MageSuite_Garan::rule';
 
@@ -27,15 +27,8 @@ class Save extends \Magento\Backend\App\Action
                 $rule->load((int)$data['rule_id']);
             }
 
-            // Already consumed above to decide load vs. create; loadPost() would otherwise setData()
-            // an empty string here, which makes the model look like an existing row to save() and
-            // turns the insert into a no-op update.
             unset($data['rule_id']);
 
-            // The condition tree widget hardcodes its field name prefix to "rule"
-            // (Magento\Rule\Model\Condition\AbstractCondition::$elementName), regardless of this
-            // form's own dataScope, so conditions are always posted as rule[conditions][...]. Unwrap
-            // that to the flat "conditions" key loadPost() actually looks for.
             if (isset($data['rule']['conditions'])) {
                 $data['conditions'] = $data['rule']['conditions'];
             }

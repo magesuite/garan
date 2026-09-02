@@ -37,7 +37,6 @@ class SaveTest extends \Magento\TestFramework\TestCase\AbstractBackendController
             'duration_months' => '24',
             'is_active' => '1',
             'sort_order' => '10',
-            // The dynamicRows field submits an array keyed by an internal record id, not sequential.
             'store_content' => [
                 'record_1' => [
                     'store_id' => (string)\Magento\Store\Model\Store::DEFAULT_STORE_ID,
@@ -91,8 +90,6 @@ class SaveTest extends \Magento\TestFramework\TestCase\AbstractBackendController
         $saved = $this->labelTypeRepository->save($labelType);
         $labelTypeId = (int)$saved->getId();
 
-        // Same shape the edit form resubmits when the admin reopens the record and hits Save again,
-        // e.g. after only changing sort_order - the form still resends every existing row.
         $this->getRequest()->setMethod(\Magento\Framework\App\Request\Http::METHOD_POST);
         $this->getRequest()->setPostValue([
             'label_type_id' => (string)$labelTypeId,

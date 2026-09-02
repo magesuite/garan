@@ -13,10 +13,6 @@ class AddWarrantyLabelExtensionAttribute
     ) {
     }
 
-    /**
-     * Only get()/getById() are covered - not getList(), which can return a large result set and would
-     * turn one extension-attribute lookup into an unbounded number of per-product resolver calls.
-     */
     public function afterGet(
         \Magento\Catalog\Api\ProductRepositoryInterface $subject,
         \Magento\Catalog\Api\Data\ProductInterface $product,

@@ -147,9 +147,6 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
         $beforeSave = $resolver->resolve(10, 1);
         $this->assertNull($beforeSave, 'Product has no warranty override yet, so nothing should resolve.');
 
-        // Simulates a save() happening between the two loads (e.g. an admin sets the override and
-        // saves) - without forgetting the earlier (now stale) null, resolve() would keep returning
-        // it from cache instead of picking up the freshly saved override.
         $resolver->forgetProduct(10);
 
         $afterSave = $resolver->resolve(10, 1);
@@ -264,11 +261,6 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
             'productLabelIndex' => $productLabelIndex,
         ]);
 
-        // Simulates ProductRepositoryInterface's own after-plugin (AddWarrantyLabelExtensionAttribute)
-        // resolving straight from the product instance it was just handed, instead of calling
-        // resolve() again (which would re-enter getById() and recurse without bound). Without
-        // resolve() reusing that cached result, resolving the label type from the index below would
-        // run a second time.
         $productRepository->method('getById')->willReturnCallback(
             function () use ($resolver, $product) {
                 $resolver->resolveForProduct($product, 1);
@@ -283,15 +275,6 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
         $this->assertSame('voluntary_extended', $warrantyLabel->getCode());
     }
 
-    /**
-     * @param array{
-     *     productRepository: \Magento\Catalog\Api\ProductRepositoryInterface,
-     *     labelTypeRepository: \MageSuite\Garan\Api\LabelTypeRepositoryInterface,
-     *     productLabelIndex: \MageSuite\Garan\Model\ResourceModel\ProductLabelIndex,
-     *     labelTypeResource?: \MageSuite\Garan\Model\ResourceModel\LabelType,
-     *     storeManager?: \Magento\Store\Model\StoreManagerInterface
-     * } $dependencies
-     */
     protected function createResolver(array $dependencies): \MageSuite\Garan\Model\WarrantyLabelResolver
     {
         $labelTypeResource = $dependencies['labelTypeResource'] ?? null;
@@ -354,9 +337,6 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
         return $productRepository;
     }
 
-    /**
-     * @param array{id: int, code: string, category: string, durationMonths: ?int, title: string} $data
-     */
     protected function createLabelType(array $data): \MageSuite\Garan\Api\Data\LabelTypeInterface
     {
         $labelType = $this->createMock(\MageSuite\Garan\Api\Data\LabelTypeInterface::class);

@@ -4,9 +4,6 @@
           class="MageSuite\Garan\Model\Indexer\ProductLabel"
           group="indexer">
         <subscriptions>
-            <!-- Rule conditions can match on category_ids or any product attribute, whichever EAV
-                 backend table it lives in - not just the flat catalog_product_entity row - same set
-                 Magento's own CatalogRule product indexer (catalogrule_product) subscribes to. -->
             <table name="catalog_product_entity" entity_column="entity_id"/>
             <table name="catalog_product_entity_datetime" entity_column="entity_id"/>
             <table name="catalog_product_entity_decimal" entity_column="entity_id"/>

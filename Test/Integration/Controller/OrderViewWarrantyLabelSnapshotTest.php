@@ -79,10 +79,6 @@ class OrderViewWarrantyLabelSnapshotTest extends \Magento\TestFramework\TestCase
         $this->productRepository->save($product);
     }
 
-    /**
-     * store_content has to be resubmitted in full, exactly like the admin form's Save controller does,
-     * since a plain setTitle() alone doesn't touch the per-store rows _afterSave() actually persists from.
-     */
     protected function changeLabelTitleAfterPurchase(int $labelTypeId, string $newTitle): void
     {
         $labelTypeRepository = \Magento\TestFramework\Helper\Bootstrap::getObjectManager()
@@ -95,11 +91,6 @@ class OrderViewWarrantyLabelSnapshotTest extends \Magento\TestFramework\TestCase
         $labelTypeRepository->save($labelType);
     }
 
-    /**
-     * WarrantyLabelResolver memoizes per product/store within one PHP process - a real shopper's later
-     * visit to the order-view page is a separate request with none of that in-memory state, so drop the
-     * shared instances to keep this test honest about what a fresh request would see.
-     */
     protected function forgetMemoizedResolverInstances(\Magento\TestFramework\ObjectManager $objectManager): void
     {
         $objectManager->removeSharedInstance(\MageSuite\Garan\Api\WarrantyLabelResolverInterface::class);

@@ -15,14 +15,6 @@ class NewConditionHtml extends \Magento\Backend\App\Action implements \Magento\F
         parent::__construct($context);
     }
 
-    /**
-     * Mirrors Magento\SalesRule\Controller\Adminhtml\Promo\Quote\NewConditionHtml::execute() so the
-     * rule edit form's condition tree widget can be served under this module's own ACL resource
-     * instead of Magento_SalesRule::quote - an administrator granted only MageSuite_Garan::rule must
-     * not need Cart Price Rules permissions to add a condition here. Uses this module's own Rule
-     * model, not \Magento\SalesRule\Model\Rule, so condition classes receive a rule instance they
-     * actually expect.
-     */
     public function execute(): void
     {
         $formName = $this->getRequest()->getParam('form_namespace');
