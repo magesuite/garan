@@ -53,7 +53,7 @@
             <?= $addtInfoBlock->setItem($_item)->toHtml() ?>
         <?php endif; ?>
         <?= $block->escapeHtml($_item->getDescription()) ?>
-        <?= $block->getChildHtml('warranty-label') ?>
+        <?= $block->getChildHtml('warranty-label', false) ?>
     </td>
     <td class="col sku" data-th="<?= $block->escapeHtmlAttr(__('SKU')) ?>"><?= /* @noEscape */ $block->prepareSku($block->getSku()) ?></td>
     <td class="col price" data-th="<?= $block->escapeHtmlAttr(__('Price')) ?>">

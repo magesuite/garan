@@ -46,7 +46,7 @@ $prevOptionId = '';
     <?php if (!$item->getParentItem()): ?>
         <td class="col name" data-th="<?= $block->escapeHtmlAttr(__('Product Name')); ?>">
             <strong class="product name product-item-name"><?= $block->escapeHtml($item->getName()); ?></strong>
-            <?= $block->getChildHtml('warranty-label') ?>
+            <?= $block->getChildHtml('warranty-label', false) ?>
         </td>
     <?php else: ?>
         <td class="col value" data-th="<?= $block->escapeHtmlAttr(__('Product Name')); ?>">
