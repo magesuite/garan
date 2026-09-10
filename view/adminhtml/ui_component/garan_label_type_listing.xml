@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">garan_label_type_listing.garan_label_type_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <spinner>garan_label_type_columns</spinner>
+        <deps>
+            <dep>garan_label_type_listing.garan_label_type_listing_data_source</dep>
+        </deps>
+        <buttons>
+            <button name="add">
+                <url path="*/*/new"/>
+                <class>primary</class>
+                <label translate="true">Add New Label Type</label>
+            </button>
+        </buttons>
+    </settings>
+    <dataSource name="garan_label_type_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">label_type_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>MageSuite_Garan::label_type</aclResource>
+        <dataProvider class="MageSuite\Garan\Ui\Component\Listing\LabelType\DataProvider" name="garan_label_type_listing_data_source">
+            <settings>
+                <requestFieldName>label_type_id</requestFieldName>
+                <primaryFieldName>label_type_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="garan_label_type_columns">
+        <settings>
+            <editorConfig>
+                <param name="clientConfig" xsi:type="array">
+                    <item name="saveUrl" xsi:type="url" path="garan/labeltype/inlineEdit"/>
+                    <item name="validateBeforeSave" xsi:type="boolean">false</item>
+                </param>
+                <param name="indexField" xsi:type="string">label_type_id</param>
+                <param name="enabled" xsi:type="boolean">true</param>
+                <param name="selectProvider" xsi:type="string">garan_label_type_listing.garan_label_type_listing.garan_label_type_columns.ids</param>
+            </editorConfig>
+        </settings>
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>label_type_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="label_type_id" sortOrder="10">
+            <settings>
+                <filter>text</filter>
+                <dataType>number</dataType>
+                <label translate="true">ID</label>
+            </settings>
+        </column>
+        <column name="code" sortOrder="20">
+            <settings>
+                <filter>text</filter>
+                <dataType>text</dataType>
+                <label translate="true">Code</label>
+            </settings>
+        </column>
+        <column name="category" component="Magento_Ui/js/grid/columns/select" sortOrder="30">
+            <settings>
+                <options class="MageSuite\Garan\Model\Source\LabelTypeCategory"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Category</label>
+            </settings>
+        </column>
+        <column name="duration_months" sortOrder="40">
+            <settings>
+                <filter>textRange</filter>
+                <dataType>text</dataType>
+                <label translate="true">Duration (months)</label>
+            </settings>
+        </column>
+        <column name="sort_order" sortOrder="50">
+            <settings>
+                <editor>
+                    <editorType>text</editorType>
+                </editor>
+                <filter>textRange</filter>
+                <dataType>text</dataType>
+                <label translate="true">Sort Order</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+        <column name="is_active" component="Magento_Ui/js/grid/columns/select" sortOrder="60">
+            <settings>
+                <editor>
+                    <editorType>select</editorType>
+                </editor>
+                <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Is Active</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="MageSuite\Garan\Ui\Component\Listing\LabelType\Actions">
+            <settings>
+                <indexField>label_type_id</indexField>
+                <label translate="true">Actions</label>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

@@ -1,0 +1,102 @@
+{
+    "garan_label_type": {
+        "column": {
+            "label_type_id": true,
+            "code": true,
+            "category": true,
+            "duration_months": true,
+            "is_active": true,
+            "sort_order": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "GARAN_LABEL_TYPE_CODE": true
+        }
+    },
+    "garan_label_type_store": {
+        "column": {
+            "label_type_store_id": true,
+            "label_type_id": true,
+            "store_id": true,
+            "title": true,
+            "image": true,
+            "url": true
+        },
+        "index": {
+            "GARAN_LABEL_TYPE_STORE_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "GARAN_LABEL_TYPE_STORE_LABEL_TYPE_ID_STORE_ID": true,
+            "GARAN_LBL_TYPE_STORE_LBL_TYPE_ID_GARAN_LBL_TYPE_LBL_TYPE_ID": true,
+            "GARAN_LABEL_TYPE_STORE_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "garan_rule": {
+        "column": {
+            "rule_id": true,
+            "name": true,
+            "label_type_id": true,
+            "conditions_serialized": true,
+            "sort_order": true,
+            "is_active": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "GARAN_RULE_LABEL_TYPE_ID_GARAN_LABEL_TYPE_LABEL_TYPE_ID": true
+        }
+    },
+    "garan_rule_store": {
+        "column": {
+            "rule_id": true,
+            "store_id": true
+        },
+        "index": {
+            "GARAN_RULE_STORE_STORE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "GARAN_RULE_STORE_RULE_ID_GARAN_RULE_RULE_ID": true,
+            "GARAN_RULE_STORE_STORE_ID_STORE_STORE_ID": true
+        }
+    },
+    "garan_product_label_index": {
+        "column": {
+            "product_id": true,
+            "store_id": true,
+            "label_type_id": true,
+            "rule_id": true
+        },
+        "index": {
+            "GARAN_PRODUCT_LABEL_INDEX_RULE_ID": true,
+            "GARAN_PRODUCT_LABEL_INDEX_LABEL_TYPE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "sales_order_item": {
+        "column": {
+            "garan_warranty_label": true
+        }
+    },
+    "garan_product_label_index_replica": {
+        "column": {
+            "product_id": true,
+            "store_id": true,
+            "label_type_id": true,
+            "rule_id": true
+        },
+        "index": {
+            "GARAN_PRODUCT_LABEL_INDEX_RULE_ID": true,
+            "GARAN_PRODUCT_LABEL_INDEX_LABEL_TYPE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

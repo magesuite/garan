@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="MageSuite_Garan::garan" title="Warranty Labels" translate="title" module="MageSuite_Garan" sortOrder="100" parent="Magento_Catalog::inventory" resource="MageSuite_Garan::garan"/>
+        <add id="MageSuite_Garan::label_type" title="Label Types" translate="title" module="MageSuite_Garan" sortOrder="10" parent="MageSuite_Garan::garan" action="garan/labeltype/index" resource="MageSuite_Garan::label_type"/>
+        <add id="MageSuite_Garan::rule" title="Warranty Rules" translate="title" module="MageSuite_Garan" sortOrder="20" parent="MageSuite_Garan::garan" action="garan/rule/index" resource="MageSuite_Garan::rule"/>
+    </menu>
+</config>

@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
+
+$viewModel = $block->getViewModel();
+$parentBlock = $block->getParentBlock();
+$orderItem = $parentBlock ? $parentBlock->getItem() : null;
+
+if (!$orderItem) {
+    return '';
+}
+
+$warrantyLabel = $viewModel->getWarrantyLabelForOrderItem($orderItem);
+
+if (!$warrantyLabel) {
+    return '';
+}
+?>
+<p class="garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
+    <?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?>
+</p>

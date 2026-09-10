@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="magesuite_garan_rule_save_after">
+        <observer name="invalidate_product_label_index_on_rule_save" instance="MageSuite\Garan\Observer\InvalidateProductLabelIndex"/>
+    </event>
+    <event name="magesuite_garan_rule_delete_after">
+        <observer name="invalidate_product_label_index_on_rule_delete" instance="MageSuite\Garan\Observer\InvalidateProductLabelIndex"/>
+    </event>
+    <event name="magesuite_garan_label_type_save_after">
+        <observer name="invalidate_product_label_index_on_label_type_save" instance="MageSuite\Garan\Observer\InvalidateProductLabelIndex"/>
+    </event>
+    <event name="magesuite_garan_label_type_delete_after">
+        <observer name="invalidate_product_label_index_on_label_type_delete" instance="MageSuite\Garan\Observer\InvalidateProductLabelIndex"/>
+    </event>
+</config>

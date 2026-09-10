@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="sales.order.items.renderers.default" template="MageSuite_Garan::order/items/renderer/default.phtml">
+            <block class="Magento\Framework\View\Element\Template" name="order.item.warranty-label" as="warranty-label" template="MageSuite_Garan::order/item/warranty-label.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <!--
+            Bundle and downloadable order items select their own dedicated renderer blocks instead of
+            sales.order.items.renderers.default, so the label has to be attached to each of them too.
+        -->
+        <referenceBlock name="sales.order.items.renderers.bundle" template="MageSuite_Garan::order/items/renderer/bundle.phtml">
+            <block class="Magento\Framework\View\Element\Template" name="order.item.warranty-label.bundle" as="warranty-label" template="MageSuite_Garan::order/item/warranty-label.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceBlock name="sales.order.items.renderer.downloadable" template="MageSuite_Garan::order/items/renderer/downloadable.phtml">
+            <block class="Magento\Framework\View\Element\Template" name="order.item.warranty-label.downloadable" as="warranty-label" template="MageSuite_Garan::order/item/warranty-label.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceBlock name="sales.order.items.renderers.grouped" template="MageSuite_Garan::order/items/renderer/default.phtml">
+            <block class="Magento\Framework\View\Element\Template" name="order.item.warranty-label.grouped" as="warranty-label" template="MageSuite_Garan::order/item/warranty-label.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

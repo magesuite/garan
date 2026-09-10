@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
+
+$viewModel = $block->getViewModel();
+$parentBlock = $block->getParentBlock();
+
+if (!$parentBlock instanceof \Magento\Checkout\Block\Cart\Item\Renderer) {
+    return '';
+}
+
+$product = $parentBlock->getItem()->getProduct();
+$warrantyLabel = $viewModel->getWarrantyLabelForProduct((int)$product->getId());
+
+if (!$warrantyLabel) {
+    return '';
+}
+?>
+<div class="cs-cart-item__warranty-label garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
+    <div class="garan-warranty-label__content">
+        <?php if ($warrantyLabel->getImageUrl()): ?>
+            <img class="garan-warranty-label__icon"
+                 src="<?= $escaper->escapeUrl($warrantyLabel->getImageUrl()) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"/>
+        <?php endif; ?>
+        <div class="garan-warranty-label__label">
+            <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml(__('Warranty')) ?></span>
+            <span class="garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+        </div>
+    </div>
+</div>

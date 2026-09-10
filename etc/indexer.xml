@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Indexer/etc/indexer.xsd">
+    <indexer id="garan_product_label"
+             view_id="garan_product_label"
+             class="MageSuite\Garan\Model\Indexer\ProductLabel">
+        <title translate="true">Warranty Labels</title>
+        <description translate="true">Matches products against warranty rules and stores the resolved label per product and store</description>
+    </indexer>
+</config>
