@@ -56,7 +56,7 @@ class NewConditionHtml extends \Magento\Backend\App\Action implements \Magento\F
         return $type;
     }
 
-    protected function buildConditionModel(string $type, mixed $id): \Magento\Framework\Model\AbstractModel
+    protected function buildConditionModel(string $type, mixed $id): \Magento\Rule\Model\Condition\AbstractCondition
     {
         $typeArray = explode('|', str_replace('-', '/', (string)$this->getRequest()->getParam('type', '')));
 
