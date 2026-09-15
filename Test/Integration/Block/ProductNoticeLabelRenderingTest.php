@@ -34,6 +34,7 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
 
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config(
         'garan/legal_guarantee_notice/external_url',
         'https://europa.eu/youreurope/guarantees',
@@ -51,6 +52,7 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
 
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '1', 'store', 'default')]
     public function testOmitsLinkWrapperWhenNoExternalUrlConfigured(): void
     {
         $html = $this->renderBlock();
