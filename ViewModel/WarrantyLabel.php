@@ -6,17 +6,37 @@ namespace MageSuite\Garan\ViewModel;
 
 class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInterface
 {
+    public const PDP_ICON_MEDIA_PATH = 'garan/';
+
     public function __construct(
         protected \MageSuite\Garan\Api\WarrantyLabelResolverInterface $warrantyLabelResolver,
         protected \MageSuite\Garan\Model\WarrantyLabel\OrderItemSnapshot $orderItemSnapshot,
         protected \MageSuite\Garan\Helper\Configuration $configuration,
-        protected \Magento\Framework\Registry $registry
+        protected \Magento\Framework\Registry $registry,
+        protected \MageSuite\Garan\Model\VoluntaryLabel\SvgRenderer $voluntaryLabelSvgRenderer,
+        protected \Magento\Store\Model\StoreManagerInterface $storeManager,
+        protected \MageSuite\Garan\Model\Product\ImageOverrideUrlResolver $imageOverrideUrlResolver
     ) {
     }
 
     public function isEnabled(?int $storeId = null): bool
     {
         return $this->configuration->isEnabled($storeId);
+    }
+
+    public function isVisibleOnProductPage(?int $storeId = null): bool
+    {
+        return $this->configuration->isVisibleOnProductPage($storeId);
+    }
+
+    public function isVisibleInCart(?int $storeId = null): bool
+    {
+        return $this->configuration->isVisibleInCart($storeId);
+    }
+
+    public function isVisibleInEmail(?int $storeId = null): bool
+    {
+        return $this->configuration->isVisibleInEmail($storeId);
     }
 
     public function getCurrentProduct(): ?\Magento\Catalog\Api\Data\ProductInterface
@@ -33,6 +53,68 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
         }
 
         return $this->warrantyLabelResolver->resolve($productId, $storeId);
+    }
+
+    public function getPdpIconUrl(?int $storeId = null): ?string
+    {
+        $icon = $this->configuration->getPdpIcon($storeId);
+
+        if (!$icon) {
+            return null;
+        }
+
+        $storeId = $storeId ?? (int)$this->storeManager->getStore()->getId();
+
+        return $this->storeManager->getStore($storeId)->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA)
+            . self::PDP_ICON_MEDIA_PATH . $icon;
+    }
+
+    public function getPdpHeadline(?int $storeId = null): ?string
+    {
+        return $this->configuration->getPdpHeadline($storeId);
+    }
+
+    public function isLegalGuaranteeNoticeVisibleInBuybox(?int $storeId = null): bool
+    {
+        return $this->configuration->isLegalGuaranteeNoticeVisibleInBuybox($storeId);
+    }
+
+    public function getLegalGuaranteeNoticeBuyboxLinkText(?int $storeId = null): ?string
+    {
+        return $this->configuration->getLegalGuaranteeNoticeBuyboxLinkText($storeId);
+    }
+
+    public function getVoluntaryLabelSvg(): ?string
+    {
+        $product = $this->getCurrentProduct();
+
+        if (!$product) {
+            return null;
+        }
+
+        $warrantyLabel = $this->getWarrantyLabelForProduct((int)$product->getId());
+
+        if (!$warrantyLabel) {
+            return null;
+        }
+
+        return $this->voluntaryLabelSvgRenderer->render($product, $warrantyLabel);
+    }
+
+    public function getVoluntaryLabelImageOverrideUrl(): ?string
+    {
+        $product = $this->getCurrentProduct();
+
+        if (!$product) {
+            return null;
+        }
+
+        return $this->imageOverrideUrlResolver->resolve($product);
+    }
+
+    public function getVoluntaryLabelExternalUrl(?int $storeId = null): ?string
+    {
+        return $this->configuration->getVoluntaryLabelExternalUrl($storeId);
     }
 
     public function getWarrantyLabelForOrderItem(

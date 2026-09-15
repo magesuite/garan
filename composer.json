@@ -19,7 +19,7 @@
         "magento/module-bundle": "*",
         "magento/module-downloadable": "*",
         "magento/module-grouped-product": "*",
-        "creativestyle/magesuite-quote-additional-data": "*"
+        "enshrined/svg-sanitize": "^0.22"
     },
     "autoload": {
         "files": [

@@ -7,6 +7,11 @@ declare(strict_types=1);
 /** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
 
 $viewModel = $block->getViewModel();
+
+if (!$viewModel->isVisibleOnProductPage()) {
+    return '';
+}
+
 $product = $viewModel->getCurrentProduct();
 
 if (!$product) {
@@ -18,34 +23,70 @@ $warrantyLabel = $viewModel->getWarrantyLabelForProduct((int)$product->getId());
 if (!$warrantyLabel) {
     return '';
 }
+
+$voluntaryLabelImageOverrideUrl = $viewModel->getVoluntaryLabelImageOverrideUrl();
+$voluntaryLabelSvg = $voluntaryLabelImageOverrideUrl === null ? $viewModel->getVoluntaryLabelSvg() : null;
+$hasVoluntaryLabelModal = $voluntaryLabelImageOverrideUrl !== null || $voluntaryLabelSvg !== null;
+$voluntaryLabelExternalUrl = $viewModel->getVoluntaryLabelExternalUrl();
+$triggerAttribute = $hasVoluntaryLabelModal ? ' data-role="garan-voluntary-label-trigger"' : '';
+$pdpIconUrl = $viewModel->getPdpIconUrl();
+$pdpHeadline = $viewModel->getPdpHeadline();
 ?>
 <?php $url = $warrantyLabel->getUrl(); ?>
 <?php if ($url): ?>
-<a class="garan-warranty-label" href="<?= $escaper->escapeUrl($url) ?>" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
+<a class="garan-warranty-label" href="<?= $escaper->escapeUrl($url) ?>" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"<?= /* @noEscape */ $triggerAttribute ?>>
     <div class="garan-warranty-label__content">
-        <?php if ($warrantyLabel->getImageUrl()): ?>
+        <?php if ($pdpIconUrl): ?>
             <img class="garan-warranty-label__icon"
-                 src="<?= $escaper->escapeUrl($warrantyLabel->getImageUrl()) ?>"
+                 src="<?= $escaper->escapeUrl($pdpIconUrl) ?>"
                  alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"/>
         <?php endif; ?>
         <div class="garan-warranty-label__label">
-            <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml(__('Warranty')) ?></span>
+            <?php if ($pdpHeadline): ?>
+                <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml($pdpHeadline) ?></span>
+            <?php endif; ?>
             <span class="garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
         </div>
     </div>
 </a>
 <?php else: ?>
-<div class="garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
+<div class="garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"<?= /* @noEscape */ $triggerAttribute ?>>
     <div class="garan-warranty-label__content">
-        <?php if ($warrantyLabel->getImageUrl()): ?>
+        <?php if ($pdpIconUrl): ?>
             <img class="garan-warranty-label__icon"
-                 src="<?= $escaper->escapeUrl($warrantyLabel->getImageUrl()) ?>"
+                 src="<?= $escaper->escapeUrl($pdpIconUrl) ?>"
                  alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"/>
         <?php endif; ?>
         <div class="garan-warranty-label__label">
-            <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml(__('Warranty')) ?></span>
+            <?php if ($pdpHeadline): ?>
+                <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml($pdpHeadline) ?></span>
+            <?php endif; ?>
             <span class="garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
         </div>
     </div>
 </div>
+<?php endif; ?>
+<?php if ($hasVoluntaryLabelModal): ?>
+<div class="garan-voluntary-label-modal" data-role="garan-voluntary-label-modal" style="display: none;">
+    <?php if ($voluntaryLabelExternalUrl): ?>
+    <a class="garan-voluntary-label-modal-link" href="<?= $escaper->escapeUrl($voluntaryLabelExternalUrl) ?>" target="_blank" rel="noopener">
+    <?php endif; ?>
+        <?php if ($voluntaryLabelImageOverrideUrl !== null): ?>
+            <img src="<?= $escaper->escapeUrl($voluntaryLabelImageOverrideUrl) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"
+                 class="garan-voluntary-label-modal__image"/>
+        <?php else: ?>
+            <?= /* @noEscape */ $voluntaryLabelSvg ?>
+        <?php endif; ?>
+    <?php if ($voluntaryLabelExternalUrl): ?>
+    </a>
+    <?php endif; ?>
+</div>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "MageSuite_Garan/js/voluntary-label-modal": {}
+    }
+}
+</script>
 <?php endif; ?>

@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\LegalGuaranteeNotice $viewModel */
+$viewModel = $block->getViewModel();
+
+if (!$viewModel->isEnabled() || !$viewModel->isVisibleInTopBar()) {
+    return '';
+}
+
+$imageUrl = $viewModel->getImageUrl();
+
+if (!$imageUrl) {
+    return '';
+}
+
+$externalUrl = $viewModel->getExternalUrl();
+?>
+<div class="cs-topbar__garan-legal-guarantee-notice-link">
+    <a class="cs-topbar__link" href="#" data-role="garan-legal-guarantee-notice-trigger"><?= $escaper->escapeHtml(__('Your legal guarantee rights')) ?></a>
+    <div class="garan-legal-guarantee-notice-modal" data-role="garan-legal-guarantee-notice-modal" style="display:none">
+        <?php if ($externalUrl): ?>
+        <a class="garan-legal-guarantee-notice-modal-link" href="<?= $escaper->escapeUrl($externalUrl) ?>" target="_blank" rel="noopener">
+        <?php endif; ?>
+            <img class="garan-legal-guarantee-notice-modal__image"
+                 src="<?= $escaper->escapeUrl($imageUrl) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"/>
+        <?php if ($externalUrl): ?>
+        </a>
+        <?php endif; ?>
+    </div>
+    <script type="text/x-magento-init">
+        {"*": {"MageSuite_Garan/js/legal-guarantee-notice-modal": {}}}
+    </script>
+</div>

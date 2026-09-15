@@ -7,6 +7,24 @@
                     <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
                 </arguments>
             </block>
+            <block class="Magento\Framework\View\Element\Template" name="garan.product.legal-guarantee-notice" template="MageSuite_Garan::product/legal-guarantee-notice-buybox.phtml" after="garan.product.warranty-label">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
+                </arguments>
+            </block>
         </referenceContainer>
+
+        <referenceBlock name="product.info.details">
+            <block class="Magento\Framework\View\Element\Template" name="garan.product.notice-label" as="garan-notice-label" template="MageSuite_Garan::product/notice-label.phtml" group="detailed_info">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\LegalGuaranteeNotice</argument>
+                    <argument name="title" xsi:type="string" translate="true">Your Warranty Rights</argument>
+                    <argument name="sort_order" xsi:type="string">40</argument>
+                    <argument name="contain_content" xsi:type="boolean">true</argument>
+                    <argument name="is_collapsible" xsi:type="boolean">true</argument>
+                    <argument name="in_nav" xsi:type="boolean">true</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
     </body>
 </page>

@@ -27,7 +27,7 @@ class Save extends \Magento\Backend\App\Action implements \Magento\Framework\App
             $this->requestDataMapper->populate($data, $labelType);
             $this->labelTypeRepository->save($labelType);
 
-            $this->messageManager->addSuccessMessage(__('Warranty label type was saved.'));
+            $this->messageManager->addSuccessMessage(__('Warranty label was saved.'));
 
             return $resultRedirect->setPath('*/*/edit', ['label_type_id' => $labelType->getId()]);
         } catch (\Exception $exception) {

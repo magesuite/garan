@@ -29,8 +29,7 @@ class LabelTypeRepositoryTest extends \PHPUnit\Framework\TestCase
         $loaded = $this->labelTypeRepository->getById((int)$saved->getId());
 
         $this->assertSame('garan_test_type', $loaded->getCode());
-        $this->assertSame(\MageSuite\Garan\Api\Data\LabelTypeInterface::CATEGORY_STATUTORY, $loaded->getCategory());
-        $this->assertSame(24, $loaded->getDurationMonths());
+        $this->assertSame(2, $loaded->getDurationYears());
         $this->assertTrue($loaded->isActive());
         $this->assertSame('Test Warranty Label', $loaded->getTitle());
     }
@@ -96,12 +95,10 @@ class LabelTypeRepositoryTest extends \PHPUnit\Framework\TestCase
     {
         $labelType = $this->labelTypeFactory->create();
         $labelType->setCode($code);
-        $labelType->setCategory(\MageSuite\Garan\Api\Data\LabelTypeInterface::CATEGORY_STATUTORY);
-        $labelType->setDurationMonths(24);
+        $labelType->setDurationYears(2);
         $labelType->setIsActive(true);
         $labelType->setSortOrder(10);
         $labelType->setTitle($title);
-        $labelType->setImage(null);
         $labelType->setStoreIds([\Magento\Store\Model\Store::DEFAULT_STORE_ID]);
 
         return $labelType;

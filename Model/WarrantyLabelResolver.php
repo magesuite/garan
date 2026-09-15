@@ -6,8 +6,6 @@ namespace MageSuite\Garan\Model;
 
 class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolverInterface
 {
-    public const IMAGE_MEDIA_PATH = 'garan/label_type/';
-
     protected array $resolvedLabels = [];
 
     protected array $labelTypeWarrantyLabels = [];
@@ -56,8 +54,7 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
             return $this->resolvedLabels[$cacheKey];
         }
 
-        $labelTypeId = $this->resolveLabelTypeIdFromOverride($product)
-            ?? $this->resolveLabelTypeIdFromRules($product, $storeId);
+        $labelTypeId = $this->resolveLabelTypeIdFromRules($product, $storeId);
 
         if (!$labelTypeId) {
             return $this->resolvedLabels[$cacheKey] = null;
@@ -91,13 +88,6 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
 
             return null;
         }
-    }
-
-    protected function resolveLabelTypeIdFromOverride(\Magento\Catalog\Api\Data\ProductInterface $product): ?int
-    {
-        $attributeValue = $product->getData(\MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelAttribute::ATTRIBUTE_CODE);
-
-        return $attributeValue ? (int)$attributeValue : null;
     }
 
     protected function resolveLabelTypeIdFromRules(\Magento\Catalog\Api\Data\ProductInterface $product, int $storeId): ?int
@@ -134,22 +124,11 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
 
         return $this->warrantyLabelFactory->create([
             'code' => $labelType->getCode(),
-            'category' => $labelType->getCategory(),
-            'durationMonths' => $labelType->getDurationMonths(),
+            'durationYears' => $labelType->getDurationYears(),
             'title' => $content['title'] ?: (string)$labelType->getCode(),
-            'imageUrl' => $this->buildImageUrl($content['image'], $storeId),
+            'imageUrl' => null,
             'url' => $this->buildLabelUrl($content['url'] ?? null, $storeId),
         ]);
-    }
-
-    protected function buildImageUrl(?string $image, int $storeId): ?string
-    {
-        if (!$image) {
-            return null;
-        }
-
-        return $this->storeManager->getStore($storeId)->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA)
-            . self::IMAGE_MEDIA_PATH . $image;
     }
 
     protected function buildLabelUrl(?string $url, int $storeId): ?string

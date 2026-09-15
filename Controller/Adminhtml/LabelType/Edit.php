@@ -22,12 +22,12 @@ class Edit extends \Magento\Backend\App\Action implements \Magento\Framework\App
         try {
             $labelType = $this->labelTypeRepository->getById($labelTypeId);
         } catch (\Magento\Framework\Exception\NoSuchEntityException $exception) {
-            throw new \Magento\Framework\Exception\NotFoundException(__('Label type does not exist.'));
+            throw new \Magento\Framework\Exception\NotFoundException(__('Label does not exist.'));
         }
 
         $resultPage = $this->resultFactory->create(\Magento\Framework\Controller\ResultFactory::TYPE_PAGE);
         $resultPage->setActiveMenu('MageSuite_Garan::label_type');
-        $resultPage->getConfig()->getTitle()->prepend(__('Edit Warranty Label Type "%1"', $labelType->getCode()));
+        $resultPage->getConfig()->getTitle()->prepend(__('Edit Warranty Label "%1"', $labelType->getCode()));
 
         return $resultPage;
     }

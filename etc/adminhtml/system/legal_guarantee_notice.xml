@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="legal_guarantee_notice" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Legal Guarantee Notice</label>
+        <field id="is_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Enabled</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Master switch for the harmonised EU legal guarantee notice; when off, none of the surfaces below are shown regardless of their own settings. Independent of the "General &gt; Enabled" setting above, which only controls the per-product warranty label feature.</comment>
+        </field>
+        <field id="image" translate="label comment" type="image" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Notice Image</label>
+            <backend_model>MageSuite\Garan\Model\Config\Backend\WarrantyLabelImage</backend_model>
+            <upload_dir config="system/filesystem/media" scope_info="1">garan/legal_guarantee_notice</upload_dir>
+            <base_url type="media" scope_info="1">garan/legal_guarantee_notice</base_url>
+            <comment>Official harmonised EU legal guarantee notice artwork is not bundled with the module and must be provided by an administrator.</comment>
+            <depends>
+                <field id="is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="external_url" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>External URL</label>
+            <frontend_class>validate-url</frontend_class>
+            <comment>Destination opened when the notice image is clicked, e.g. https://europa.eu/youreurope/guarantees</comment>
+            <depends>
+                <field id="is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="show_in_top_bar" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show in Top Bar Header</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Show the "Your legal guarantee rights" link in the site header.</comment>
+            <depends>
+                <field id="is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="show_in_checkout" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show in Checkout</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Show the "Your legal guarantee rights" link in checkout, on the payment step.</comment>
+            <depends>
+                <field id="is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="show_in_email" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show in Order Confirmation Email</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Show the legal guarantee notice in order confirmation emails.</comment>
+            <depends>
+                <field id="is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="show_in_description" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show in Product Description</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Show the notice image in its own collapsible section near the product description on the product page.</comment>
+            <depends>
+                <field id="is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="show_in_buybox" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show in Buybox</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Show a clickable link to the notice, styled like the warranty label, in the product page buybox. Shown independently of whether a warranty label is assigned to the product.</comment>
+            <depends>
+                <field id="is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="buybox_link_text" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Buybox Link Text</label>
+            <comment>Clickable text shown in the buybox, e.g. "Your Warranty Rights".</comment>
+            <depends>
+                <field id="is_enabled">1</field>
+                <field id="show_in_buybox">1</field>
+            </depends>
+        </field>
+    </group>
+</include>

@@ -27,7 +27,7 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         $connection = $this->getConnection();
 
         $select = $connection->select()
-            ->from($this->getTable('garan_label_type_store'), ['title', 'image', 'url'])
+            ->from($this->getTable('garan_label_type_store'), ['title', 'url'])
             ->where('label_type_id = :label_type_id')
             ->where('store_id IN (?)', [$storeId, \Magento\Store\Model\Store::DEFAULT_STORE_ID])
             ->order('store_id DESC')
@@ -36,10 +36,10 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         $row = $connection->fetchRow($select, ['label_type_id' => $labelTypeId]);
 
         if (!$row) {
-            return ['title' => null, 'image' => null, 'url' => null];
+            return ['title' => null, 'url' => null];
         }
 
-        return ['title' => $row['title'], 'image' => $row['image'], 'url' => $row['url']];
+        return ['title' => $row['title'], 'url' => $row['url']];
     }
 
     public function getStoreContentRows(int $labelTypeId): array
@@ -73,7 +73,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
             $requestedStoreId = $this->resolveRequestedStoreId($object);
             $content = $this->getContentForStore($labelTypeId, $requestedStoreId);
             $object->setTitle((string)$content['title']);
-            $object->setImage($content['image']);
             $object->setUrl($content['url']);
 
             $object->setOrigData('title', (string)$content['title']);
@@ -88,7 +87,7 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         if ($object->hasData('store_content')) {
             $rows = $this->mergeFlattenedFieldsIntoTargetRow($object, (array)$object->getData('store_content'));
 
-            $this->saveStoreContentRows((int)$object->getId(), $rows, $object->getImage());
+            $this->saveStoreContentRows((int)$object->getId(), $rows);
 
             return parent::_afterSave($object);
         }
@@ -97,7 +96,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
 
         $this->saveStoreContent((int)$object->getId(), $targetStoreIds, [
             'title' => (string)$object->getTitle(),
-            'image' => $object->getImage(),
             'url' => $object->getUrl(),
         ]);
 
@@ -149,7 +147,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
                 'label_type_id' => $labelTypeId,
                 'store_id' => (int)$storeId,
                 'title' => $content['title'],
-                'image' => $content['image'],
                 'url' => $content['url'],
             ];
         }
@@ -157,7 +154,7 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         $this->persistStoreContentRows($labelTypeId, $rows);
     }
 
-    protected function saveStoreContentRows(int $labelTypeId, array $rows, ?string $image): void
+    protected function saveStoreContentRows(int $labelTypeId, array $rows): void
     {
         $normalizedRows = [];
 
@@ -172,7 +169,6 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
                 'label_type_id' => $labelTypeId,
                 'store_id' => $storeId,
                 'title' => (string)($row['title'] ?? ''),
-                'image' => $image,
                 'url' => $row['url'] ?? null,
             ];
         }
@@ -198,7 +194,7 @@ class LabelType extends \Magento\Framework\Model\ResourceModel\Db\AbstractDb
         }
 
         if ($rows) {
-            $connection->insertOnDuplicate($table, $rows, ['title', 'image', 'url']);
+            $connection->insertOnDuplicate($table, $rows, ['title', 'url']);
         }
     }
 }

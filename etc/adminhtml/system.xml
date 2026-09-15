@@ -10,12 +10,15 @@
             <resource>MageSuite_Garan::config</resource>
             <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>General</label>
-                <field id="is_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <field id="is_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1"  canRestore="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
-                    <comment>Enable or disable warranty label display across storefront, checkout and order emails.</comment>
+                    <comment>Enable or disable the per-product warranty label across the storefront (product page, cart) and order confirmation emails.</comment>
                 </field>
             </group>
+            <include path="MageSuite_Garan::system/voluntary_label.xml"/>
+            <include path="MageSuite_Garan::system/legal_guarantee_notice.xml"/>
+            <include path="MageSuite_Garan::system/pdp_design.xml"/>
         </section>
     </system>
 </config>

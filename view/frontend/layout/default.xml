@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="MageSuite_Garan::css/fonts.css"/>
+    </head>
+    <body>
+        <referenceBlock name="fonts">
+            <arguments>
+                <argument name="local_fonts_file" xsi:type="array">
+                    <item name="local.fonts.inter" xsi:type="string">MageSuite_Garan::fonts/inter/inter-v20-latin.woff2</item>
+                    <item name="local.fonts.inter_ext" xsi:type="string">MageSuite_Garan::fonts/inter/inter-v20-latin-ext.woff2</item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="top.bar.container.wrapper">
+            <container name="top.bar.legal-guarantee-notice" htmlTag="div" htmlClass="cs-topbar__item cs-topbar__item--legal-guarantee-notice" before="top.bar.authorization_link.container">
+                <block class="Magento\Framework\View\Element\Template" name="garan.header.legal-guarantee-notice-link" template="MageSuite_Garan::header/legal-guarantee-notice-link.phtml">
+                    <arguments>
+                        <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\LegalGuaranteeNotice</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+    </body>
+</page>

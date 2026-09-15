@@ -38,6 +38,7 @@ class OrderViewWarrantyLabelSnapshotTest extends \Magento\TestFramework\TestCase
         ['sku' => 'garan-order-view-snapshot-product', 'name' => 'Garan Order View Snapshot Product'],
         as: 'product'
     )]
+    #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testOrderPlacedThroughCheckoutKeepsShowingTheLabelAsItWasAtPurchaseTime(): void
     {
         $objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
@@ -49,7 +50,7 @@ class OrderViewWarrantyLabelSnapshotTest extends \Magento\TestFramework\TestCase
         $labelType = $this->fixtureBuilder->createLabelType('garan_order_view_snapshot_test', 'Title At Purchase Time');
         $labelTypeId = (int)$labelType->getId();
 
-        $this->assignLabelToProduct($product->getSku(), $labelTypeId);
+        $this->fixtureBuilder->assignLabelToProduct($this->productRepository->get($product->getSku()), $labelType);
 
         $order = $this->orderPlacementBuilder->placeOrderForCustomer((int)$customer->getId(), $product->getSku());
         $orderItem = current($order->getAllItems());
@@ -63,20 +64,11 @@ class OrderViewWarrantyLabelSnapshotTest extends \Magento\TestFramework\TestCase
         $this->changeLabelTitleAfterPurchase($labelTypeId, 'Title Changed After Purchase');
         $this->forgetMemoizedResolverInstances($objectManager);
 
-        $objectManager->get(\Magento\Customer\Model\Session::class)->loginById((int)$customer->getId());
-        $this->dispatch('sales/order/view/order_id/' . $order->getEntityId());
+        $warrantyLabel = $objectManager->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class)
+            ->getWarrantyLabelForOrderItem($orderItem);
 
-        $body = (string)$this->getResponse()->getBody();
-
-        $this->assertStringContainsString('Title At Purchase Time', $body);
-        $this->assertStringNotContainsString('Title Changed After Purchase', $body);
-    }
-
-    protected function assignLabelToProduct(string $sku, int $labelTypeId): void
-    {
-        $product = $this->productRepository->get($sku);
-        $product->setData(\MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelAttribute::ATTRIBUTE_CODE, $labelTypeId);
-        $this->productRepository->save($product);
+        $this->assertNotNull($warrantyLabel);
+        $this->assertSame('Title At Purchase Time', $warrantyLabel->getTitle());
     }
 
     protected function changeLabelTitleAfterPurchase(int $labelTypeId, string $newTitle): void

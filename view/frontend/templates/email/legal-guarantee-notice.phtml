@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \MageSuite\Garan\Block\Email\LegalGuaranteeNotice $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\LegalGuaranteeNotice $viewModel */
+
+$viewModel = $block->getViewModel();
+$storeId = $block->getOrderStoreId();
+
+if (!$viewModel->isEnabled($storeId) || !$viewModel->isVisibleInEmail($storeId)) {
+    return '';
+}
+
+$imageUrl = $viewModel->getImageUrl($storeId);
+
+if (!$imageUrl) {
+    return '';
+}
+
+$externalUrl = $viewModel->getExternalUrl($storeId);
+?>
+<table class="garan-legal-guarantee-notice" role="presentation">
+    <tr>
+        <td>
+            <?php if ($externalUrl): ?>
+            <a href="<?= $escaper->escapeUrl($externalUrl) ?>" target="_blank" rel="noopener">
+            <?php endif; ?>
+                <img class="garan-legal-guarantee-notice__image"
+                     src="<?= $escaper->escapeUrl($imageUrl) ?>"
+                     alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"
+                     style="max-width:100%;"/>
+            <?php if ($externalUrl): ?>
+            </a>
+            <?php endif; ?>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <?php if ($externalUrl): ?>
+            <a class="garan-legal-guarantee-notice__link" href="<?= $escaper->escapeUrl($externalUrl) ?>" target="_blank" rel="noopener"><?= $escaper->escapeHtml(__('Your legal guarantee rights')) ?></a>
+            <?php else: ?>
+            <span class="garan-legal-guarantee-notice__link"><?= $escaper->escapeHtml(__('Your legal guarantee rights')) ?></span>
+            <?php endif; ?>
+        </td>
+    </tr>
+</table>

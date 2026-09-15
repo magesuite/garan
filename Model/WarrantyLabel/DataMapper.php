@@ -10,8 +10,7 @@ class DataMapper
     {
         return [
             'code' => $warrantyLabel->getCode(),
-            'category' => $warrantyLabel->getCategory(),
-            'durationMonths' => $warrantyLabel->getDurationMonths(),
+            'durationYears' => $warrantyLabel->getDurationYears(),
             'title' => $warrantyLabel->getTitle(),
             'imageUrl' => $warrantyLabel->getImageUrl(),
             'url' => $warrantyLabel->getUrl(),

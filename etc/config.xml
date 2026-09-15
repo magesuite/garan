@@ -2,9 +2,25 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
     <default>
         <garan>
-            <general>
-                <is_enabled>1</is_enabled>
-            </general>
+            <voluntary_label>
+                <identifier_attribute>sku</identifier_attribute>
+                <brand_attribute>manufacturer</brand_attribute>
+                <external_url>https://europa.eu/youreurope/commercial-guarantee-durability/index.htm</external_url>
+                <show_on_product_page>1</show_on_product_page>
+                <show_in_cart>1</show_in_cart>
+                <show_in_email>1</show_in_email>
+            </voluntary_label>
+            <pdp_design>
+                <headline>Warranty</headline>
+            </pdp_design>
+            <legal_guarantee_notice>
+                <show_in_description>0</show_in_description>
+                <show_in_buybox>1</show_in_buybox>
+                <buybox_link_text>Your Warranty Rights</buybox_link_text>
+                <show_in_top_bar>1</show_in_top_bar>
+                <show_in_checkout>1</show_in_checkout>
+                <show_in_email>1</show_in_email>
+            </legal_guarantee_notice>
         </garan>
     </default>
 </config>

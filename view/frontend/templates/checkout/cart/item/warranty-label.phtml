@@ -7,6 +7,11 @@ declare(strict_types=1);
 /** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
 
 $viewModel = $block->getViewModel();
+
+if (!$viewModel->isVisibleInCart()) {
+    return '';
+}
+
 $parentBlock = $block->getParentBlock();
 
 if (!$parentBlock instanceof \Magento\Checkout\Block\Cart\Item\Renderer) {
@@ -22,14 +27,11 @@ if (!$warrantyLabel) {
 ?>
 <div class="cs-cart-item__warranty-label garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
     <div class="garan-warranty-label__content">
-        <?php if ($warrantyLabel->getImageUrl()): ?>
-            <img class="garan-warranty-label__icon"
-                 src="<?= $escaper->escapeUrl($warrantyLabel->getImageUrl()) ?>"
-                 alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"/>
-        <?php endif; ?>
         <div class="garan-warranty-label__label">
             <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml(__('Warranty')) ?></span>
-            <span class="garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+            <a href="<?= $escaper->escapeUrl($block->getUrl('garan/product/label', ['id' => (int) $product->getId()])) ?>" target="_blank">
+                <span class="garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+            </a>
         </div>
     </div>
 </div>

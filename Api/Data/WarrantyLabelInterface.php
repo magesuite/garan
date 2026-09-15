@@ -15,14 +15,9 @@ interface WarrantyLabelInterface
     public function getCode(): string;
 
     /**
-     * @return string
-     */
-    public function getCategory(): string;
-
-    /**
      * @return int|null
      */
-    public function getDurationMonths(): ?int;
+    public function getDurationYears(): ?int;
 
     /**
      * @return string

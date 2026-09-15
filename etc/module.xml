@@ -14,7 +14,6 @@
             <module name="Magento_Bundle"/>
             <module name="Magento_Downloadable"/>
             <module name="Magento_GroupedProduct"/>
-            <module name="MageSuite_QuoteAdditionalData"/>
         </sequence>
     </module>
 </config>

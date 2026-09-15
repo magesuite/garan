@@ -23,26 +23,16 @@ class LabelType extends \Magento\Framework\Model\AbstractModel implements \MageS
         return $this->setData('code', $code);
     }
 
-    public function getCategory(): ?string
+    public function getDurationYears(): ?int
     {
-        return $this->_getData('category');
+        $durationYears = $this->_getData('duration_years');
+
+        return $durationYears !== null ? (int)$durationYears : null;
     }
 
-    public function setCategory(string $category): self
+    public function setDurationYears(?int $durationYears): self
     {
-        return $this->setData('category', $category);
-    }
-
-    public function getDurationMonths(): ?int
-    {
-        $durationMonths = $this->_getData('duration_months');
-
-        return $durationMonths !== null ? (int)$durationMonths : null;
-    }
-
-    public function setDurationMonths(?int $durationMonths): self
-    {
-        return $this->setData('duration_months', $durationMonths);
+        return $this->setData('duration_years', $durationYears);
     }
 
     public function isActive(): bool
@@ -73,16 +63,6 @@ class LabelType extends \Magento\Framework\Model\AbstractModel implements \MageS
     public function setTitle(string $title): self
     {
         return $this->setData('title', $title);
-    }
-
-    public function getImage(): ?string
-    {
-        return $this->_getData('image');
-    }
-
-    public function setImage(?string $image): self
-    {
-        return $this->setData('image', $image);
     }
 
     public function getUrl(): ?string

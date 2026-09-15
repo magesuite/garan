@@ -57,7 +57,6 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
 
         $content = $this->pickDefaultContentRow($rows);
         $labelType->setTitle((string)($content['title'] ?? ''));
-        $labelType->setImage($content['image'] ?? null);
         $labelType->setUrl($content['url'] ?? null);
     }
 
