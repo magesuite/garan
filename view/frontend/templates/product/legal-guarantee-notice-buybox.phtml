@@ -20,6 +20,8 @@ if (!$linkText) {
 
 $pdpIconUrl = $viewModel->getPdpIconUrl();
 $pdpHeadline = $viewModel->getPdpHeadline();
+$noticeImageUrl = $viewModel->getLegalGuaranteeNoticeImageUrl();
+$noticeExternalUrl = $viewModel->getLegalGuaranteeNoticeExternalUrl();
 ?>
 <a class="garan-warranty-label garan-legal-guarantee-notice-buybox"
    href="#"
@@ -39,6 +41,22 @@ $pdpHeadline = $viewModel->getPdpHeadline();
         </div>
     </div>
 </a>
+<?php if ($noticeImageUrl): ?>
+<!-- Rendered here too (not just by header/legal-guarantee-notice-link.phtml) so the buybox trigger above has a
+     modal to open even when "Show in Top Bar Header" is disabled. Shares the same data-role as the header's
+     modal; MageSuite_Garan/js/legal-guarantee-notice-modal only ever operates on the first one found. -->
+<div class="garan-legal-guarantee-notice-modal" data-role="garan-legal-guarantee-notice-modal" style="display:none">
+    <?php if ($noticeExternalUrl): ?>
+    <a class="garan-legal-guarantee-notice-modal-link" href="<?= $escaper->escapeUrl($noticeExternalUrl) ?>" target="_blank" rel="noopener">
+    <?php endif; ?>
+        <img class="garan-legal-guarantee-notice-modal__image"
+             src="<?= $escaper->escapeUrl($noticeImageUrl) ?>"
+             alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"/>
+    <?php if ($noticeExternalUrl): ?>
+    </a>
+    <?php endif; ?>
+</div>
+<?php endif; ?>
 <script type="text/x-magento-init">
     {"*": {"MageSuite_Garan/js/legal-guarantee-notice-modal": {}}}
 </script>

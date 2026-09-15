@@ -5,7 +5,10 @@ define(['jquery', 'Magento_Ui/js/modal/modal', 'mage/translate'], function ($, m
     'use strict';
 
     return function () {
-        var $modal = $('[data-role="garan-legal-guarantee-notice-modal"]');
+        // Both the header link and the buybox notice trigger can render their own copy of this modal (so each
+        // works independently of whether the other surface is enabled) - only the first one found on the page
+        // is bound, since their content is always identical (both come from the same configuration).
+        var $modal = $('[data-role="garan-legal-guarantee-notice-modal"]').first();
 
         if (!$modal.length) {
             return;

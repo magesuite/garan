@@ -15,7 +15,8 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
         protected \Magento\Framework\Registry $registry,
         protected \MageSuite\Garan\Model\VoluntaryLabel\SvgRenderer $voluntaryLabelSvgRenderer,
         protected \Magento\Store\Model\StoreManagerInterface $storeManager,
-        protected \MageSuite\Garan\Model\Product\ImageOverrideUrlResolver $imageOverrideUrlResolver
+        protected \MageSuite\Garan\Model\Product\ImageOverrideUrlResolver $imageOverrideUrlResolver,
+        protected \MageSuite\Garan\ViewModel\LegalGuaranteeNotice $legalGuaranteeNotice
     ) {
     }
 
@@ -82,6 +83,16 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
     public function getLegalGuaranteeNoticeBuyboxLinkText(?int $storeId = null): ?string
     {
         return $this->configuration->getLegalGuaranteeNoticeBuyboxLinkText($storeId);
+    }
+
+    public function getLegalGuaranteeNoticeImageUrl(?int $storeId = null): ?string
+    {
+        return $this->legalGuaranteeNotice->getImageUrl($storeId);
+    }
+
+    public function getLegalGuaranteeNoticeExternalUrl(?int $storeId = null): ?string
+    {
+        return $this->legalGuaranteeNotice->getExternalUrl($storeId);
     }
 
     public function getVoluntaryLabelSvg(): ?string

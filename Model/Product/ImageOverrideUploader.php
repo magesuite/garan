@@ -14,7 +14,8 @@ class ImageOverrideUploader
         protected \Magento\MediaStorage\Model\File\UploaderFactory $uploaderFactory,
         protected \Magento\Framework\Filesystem $filesystem,
         protected \Magento\Framework\UrlInterface $urlBuilder,
-        protected \Psr\Log\LoggerInterface $logger
+        protected \Psr\Log\LoggerInterface $logger,
+        protected \MageSuite\Garan\Model\Svg\Sanitizer $svgSanitizer
     ) {
     }
 
@@ -31,6 +32,11 @@ class ImageOverrideUploader
             $fileName = $this->buildFileName($uploader->getFileExtension());
 
             $result = $uploader->save($targetPath, $fileName);
+
+            if ($this->svgSanitizer->isSvgFile((string) $result['file'])) {
+                $this->svgSanitizer->sanitizeFile(rtrim((string) $result['path'], '/') . '/' . $result['file']);
+            }
+
             unset($result['tmp_name'], $result['path']);
 
             $result['url'] = $this->urlBuilder->getBaseUrl(['_type' => \Magento\Framework\UrlInterface::URL_TYPE_MEDIA])

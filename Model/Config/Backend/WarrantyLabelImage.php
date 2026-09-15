@@ -14,8 +14,7 @@ class WarrantyLabelImage extends \Magento\Config\Model\Config\Backend\Image
         \Magento\MediaStorage\Model\File\UploaderFactory $uploaderFactory,
         \Magento\Config\Model\Config\Backend\File\RequestData\RequestDataInterface $requestData,
         \Magento\Framework\Filesystem $filesystem,
-        protected \Magento\Framework\Filesystem\Io\File $fileIo,
-        protected \Magento\Framework\Filesystem\Driver\File $fileDriver,
+        protected \MageSuite\Garan\Model\Svg\Sanitizer $svgSanitizer,
         ?\Magento\Framework\Model\ResourceModel\AbstractResource $resource = null,
         ?\Magento\Framework\Data\Collection\AbstractDb $resourceCollection = null,
         array $data = []
@@ -43,30 +42,10 @@ class WarrantyLabelImage extends \Magento\Config\Model\Config\Backend\Image
     {
         $file = $this->getFileData();
 
-        if (!empty($file['tmp_name']) && $this->isSvgFile((string)($file['name'] ?? ''))) {
-            $this->sanitizeSvgFile($file['tmp_name']);
+        if (!empty($file['tmp_name']) && $this->svgSanitizer->isSvgFile((string)($file['name'] ?? ''))) {
+            $this->svgSanitizer->sanitizeFile($file['tmp_name']);
         }
 
         return parent::beforeSave();
-    }
-
-    protected function isSvgFile(string $fileName): bool
-    {
-        return strtolower((string)($this->fileIo->getPathInfo($fileName)['extension'] ?? '')) === 'svg';
-    }
-
-    protected function sanitizeSvgFile(string $filePath): void
-    {
-        $dirtyContent = $this->fileDriver->fileGetContents($filePath);
-
-        $sanitizer = new \enshrined\svgSanitize\Sanitizer();
-        $sanitizer->removeRemoteReferences(true);
-        $cleanContent = $sanitizer->sanitize($dirtyContent);
-
-        if ($cleanContent === false || $cleanContent === '') {
-            throw new \Magento\Framework\Exception\LocalizedException(__('The uploaded SVG file is invalid and could not be sanitized.'));
-        }
-
-        $this->fileDriver->filePutContents($filePath, $cleanContent);
     }
 }

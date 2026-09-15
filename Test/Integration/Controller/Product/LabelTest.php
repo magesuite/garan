@@ -165,6 +165,41 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
         );
     }
 
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/show_on_product_page', '0', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\DbIsolation(false)]
+    public function testRedirectsToProductOverrideImageWhenProductPageSurfaceDisabled(): void
+    {
+        $objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
+        $fixtures = $objectManager->get(\Magento\TestFramework\Fixture\DataFixtureStorageManager::class)->getStorage();
+        $product = $fixtures->get('product');
+
+        $labelType = $this->fixtureBuilder->createLabelType(
+            'garan_product_label_image_pdp_surface_disabled_test',
+            'Product Label Image PDP Surface Disabled Test'
+        );
+
+        $product = $this->productRepository->get($product->getSku());
+        $this->fixtureBuilder->assignLabelToProduct($product, $labelType);
+
+        $product = $this->productRepository->get($product->getSku());
+        $product->setData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelOverrideAttributes::IMAGE_OVERRIDE_ATTRIBUTE_CODE,
+            'https://example.com/garan-pdp-surface-disabled.png'
+        );
+        $this->productRepository->save($product);
+
+        $this->dispatch('garan/product/label/id/' . $product->getId());
+
+        $response = $this->getResponse();
+
+        $this->assertSame(302, $response->getHttpResponseCode());
+        $this->assertStringContainsString(
+            'https://example.com/garan-pdp-surface-disabled.png',
+            (string) $response->getHeader('Location')
+        );
+    }
+
     public function testReturns404WhenProductDoesNotExist(): void
     {
         $this->dispatch('garan/product/label/id/999999999');

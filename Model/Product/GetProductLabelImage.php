@@ -14,9 +14,12 @@ class GetProductLabelImage
     ) {
     }
 
+    // Shared by the product page, cart and order confirmation email templates alike - each links to
+    // garan/product/label independently of the others, so this must only respect the module's master
+    // switch, not the "Show on Product Page" toggle, which controls the PDP block specifically.
     public function execute(int $productId): ?\Magento\Framework\DataObject
     {
-        if (!$this->configuration->isEnabled() || !$this->configuration->isVisibleOnProductPage()) {
+        if (!$this->configuration->isEnabled()) {
             return null;
         }
 
