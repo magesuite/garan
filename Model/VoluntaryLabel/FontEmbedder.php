@@ -63,7 +63,7 @@ class FontEmbedder
 
         return $css;
     }
-    
+
     protected function readFontAsBase64(string $fileName): ?string
     {
         $path = $this->getSourceDirectory() . $fileName;
