@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace MageSuite\Garan\Test\Integration;
 
+/**
+ * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
+ */
 class GaranTestFixtureBuilder
 {
     /** @var callable[] */

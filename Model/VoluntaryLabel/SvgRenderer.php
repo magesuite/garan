@@ -26,22 +26,11 @@ class SvgRenderer
             return null;
         }
 
-        $svg = $this->substitutePlaceholders($svg, $product, $warrantyLabel, $storeId);
-
-        return $this->fontEmbedder->embed($svg);
-    }
-
-    protected function substitutePlaceholders(
-        string $svg,
-        \Magento\Catalog\Api\Data\ProductInterface $product,
-        \MageSuite\Garan\Api\Data\WarrantyLabelInterface $warrantyLabel,
-        ?int $storeId
-    ): string {
         $svg = $this->replaceDuration($svg, $warrantyLabel);
         $svg = $this->replaceIdentifier($svg, $product, $storeId);
         $svg = $this->replaceBrand($svg, $product, $storeId);
 
-        return $svg;
+        return $this->fontEmbedder->embed($svg);
     }
 
     protected function replaceDuration(string $svg, \MageSuite\Garan\Api\Data\WarrantyLabelInterface $warrantyLabel): string

@@ -6,6 +6,11 @@ namespace MageSuite\Garan\Plugin\Magento\Catalog\Model\ResourceModel\Product;
 
 class FlattenImageOverrideOnSave
 {
+    public function __construct(
+        protected \Magento\Framework\Filesystem\Io\File $fileIo
+    ) {
+    }
+
     public function beforeSave(
         \Magento\Catalog\Model\ResourceModel\Product $subject,
         \Magento\Framework\Model\AbstractModel $object
@@ -33,7 +38,7 @@ class FlattenImageOverrideOnSave
         }
 
         if (!empty($firstEntry['url'])) {
-            return basename((string) $firstEntry['url']);
+            return (string) ($this->fileIo->getPathInfo((string) $firstEntry['url'])['basename'] ?? null);
         }
 
         return null;

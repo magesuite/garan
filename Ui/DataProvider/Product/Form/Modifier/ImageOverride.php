@@ -12,7 +12,8 @@ class ImageOverride implements \Magento\Ui\DataProvider\Modifier\ModifierInterfa
         protected \Magento\Catalog\Model\Locator\LocatorInterface $locator,
         protected \Magento\Framework\Stdlib\ArrayManager $arrayManager,
         protected \Magento\Framework\UrlInterface $urlBuilder,
-        protected \Magento\Store\Model\StoreManagerInterface $storeManager
+        protected \Magento\Store\Model\StoreManagerInterface $storeManager,
+        protected \Magento\Framework\Filesystem\Io\File $fileIo
     ) {
     }
 
@@ -65,7 +66,7 @@ class ImageOverride implements \Magento\Ui\DataProvider\Modifier\ModifierInterfa
         $data[$productId]['product'][\MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelOverrideAttributes::IMAGE_OVERRIDE_ATTRIBUTE_CODE] = [
             [
                 'file' => $value,
-                'name' => basename($value),
+                'name' => (string) ($this->fileIo->getPathInfo($value)['basename'] ?? null),
                 'url' => $this->buildImageUrl($value),
             ],
         ];

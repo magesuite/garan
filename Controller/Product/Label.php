@@ -13,7 +13,7 @@ class Label implements \Magento\Framework\App\ActionInterface, \Magento\Framewor
     ) {
     }
 
-    public function execute()
+    public function execute(): \Magento\Framework\Controller\ResultInterface
     {
         $productId = (int) $this->request->getParam('id');
         $labelImage = $this->getProductLabelImage->execute($productId);

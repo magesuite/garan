@@ -6,6 +6,9 @@ namespace MageSuite\Garan\Test\Integration\Block;
 
 #[\Magento\TestFramework\Fixture\AppArea('frontend')]
 #[\Magento\TestFramework\Fixture\DbIsolation(true)]
+/**
+ * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
+ */
 class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
 {
     protected ?\Magento\Framework\View\LayoutInterface $layout = null;
