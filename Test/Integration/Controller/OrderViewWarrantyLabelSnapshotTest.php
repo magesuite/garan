@@ -72,6 +72,49 @@ class OrderViewWarrantyLabelSnapshotTest extends \Magento\TestFramework\TestCase
         $this->assertSame('Title At Purchase Time', $warrantyLabel->getTitle());
     }
 
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Customer\Test\Fixture\Customer::class, as: 'customer')]
+    #[\Magento\TestFramework\Fixture\DataFixture(
+        \Magento\Catalog\Test\Fixture\Product::class,
+        ['sku' => 'garan-order-view-snapshot-override-product', 'name' => 'Garan Order View Snapshot Override Product'],
+        as: 'product'
+    )]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\DbIsolation(false)]
+    public function testOrderPlacedThroughCheckoutCapturesProductLevelOverridesInSnapshot(): void
+    {
+        $objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
+        $fixtures = $objectManager->get(\Magento\TestFramework\Fixture\DataFixtureStorageManager::class)->getStorage();
+
+        $customer = $fixtures->get('customer');
+        $product = $fixtures->get('product');
+
+        $labelType = $this->fixtureBuilder->createLabelType('garan_order_view_snapshot_override_test', 'Label Without Override');
+        $product = $this->productRepository->get($product->getSku());
+        $this->fixtureBuilder->assignLabelToProduct($product, $labelType);
+
+        $product = $this->productRepository->get($product->getSku());
+        $product->setData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelTitleOverrideAttribute::TITLE_OVERRIDE_ATTRIBUTE_CODE,
+            'Overridden Title At Purchase Time'
+        );
+        $product->setData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelOverrideAttributes::DURATION_YEARS_OVERRIDE_ATTRIBUTE_CODE,
+            9
+        );
+        $this->productRepository->save($product);
+
+        $order = $this->orderPlacementBuilder->placeOrderForCustomer((int)$customer->getId(), $product->getSku());
+        $orderItem = current($order->getAllItems());
+
+        $this->assertNotFalse($orderItem, 'Order was placed without an item.');
+
+        $snapshot = $objectManager->get(\MageSuite\Garan\Model\WarrantyLabel\OrderItemSnapshot::class)->read($orderItem);
+
+        $this->assertNotNull($snapshot, 'The warranty label snapshot was not captured at checkout.');
+        $this->assertSame('Overridden Title At Purchase Time', $snapshot->getTitle());
+        $this->assertSame(9, $snapshot->getDurationYears());
+    }
+
     protected function changeLabelTitleAfterPurchase(int $labelTypeId, string $newTitle): void
     {
         $labelTypeRepository = \Magento\TestFramework\Helper\Bootstrap::getObjectManager()
