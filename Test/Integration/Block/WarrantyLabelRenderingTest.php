@@ -79,6 +79,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductPageBlockRendersResolvedWarrantyLabel(): void
     {
@@ -137,6 +138,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         ['sku' => 'garan-voluntary-label-test-sku'],
         as: 'product'
     )]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/identifier_attribute', 'sku', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/brand_attribute', 'sku', 'store', 'default')]
@@ -187,6 +189,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         ['sku' => 'garan-voluntary-label-no-external-url-test-sku'],
         as: 'product'
     )]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/external_url', '', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
@@ -223,6 +226,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         ['sku' => 'garan-voluntary-label-override-test-sku'],
         as: 'product'
     )]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductPageBlockRendersImageOverrideInsteadOfVoluntaryLabelSvgWhenOverrideSet(): void

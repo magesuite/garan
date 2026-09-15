@@ -38,6 +38,7 @@ class OrderViewWarrantyLabelSnapshotTest extends \Magento\TestFramework\TestCase
         ['sku' => 'garan-order-view-snapshot-product', 'name' => 'Garan Order View Snapshot Product'],
         as: 'product'
     )]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testOrderPlacedThroughCheckoutKeepsShowingTheLabelAsItWasAtPurchaseTime(): void
     {

@@ -99,6 +99,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/pdp_design/icon', 'garan-pdp-icon-test.png', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testShowsConfiguredPdpIconInBuybox(): void
@@ -117,6 +118,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testHidesIconButKeepsTextWhenNoPdpIconConfigured(): void
     {
@@ -131,6 +133,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/pdp_design/headline', 'Our Warranty Promise', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testShowsConfiguredPdpHeadlineInBuybox(): void
@@ -147,6 +150,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/pdp_design/headline', '', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testHidesHeadlineButKeepsTextWhenHeadlineIsEmpty(): void

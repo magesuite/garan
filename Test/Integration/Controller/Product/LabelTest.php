@@ -58,6 +58,7 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config(
         'garan/voluntary_label/svg_template',
         'garan-product-label-image-test.svg',
@@ -90,6 +91,7 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testRedirectsToProductOverrideImageWhenNoVoluntaryTemplateConfigured(): void
     {
@@ -124,6 +126,7 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config(
         'garan/voluntary_label/svg_template',
         'garan-product-label-image-override-priority-test.svg',
@@ -166,6 +169,7 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/show_on_product_page', '0', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testRedirectsToProductOverrideImageWhenProductPageSurfaceDisabled(): void

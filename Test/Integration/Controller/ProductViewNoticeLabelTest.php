@@ -28,6 +28,7 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.png', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '1', 'store', 'default')]
     public function testProductViewPageShowsNoticeLabelInDetailsGroup(): void
     {
         $objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
@@ -43,8 +44,10 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.png', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductViewPageShowsBothBuyboxLabelAndNoticeSectionTogether(): void
     {
@@ -70,6 +73,7 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_buybox', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/buybox_link_text', 'Your Warranty Rights', 'store', 'default')]

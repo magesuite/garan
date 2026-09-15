@@ -25,6 +25,7 @@ class AddWarrantyLabelExtensionAttributeTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testGetByIdPopulatesTheWarrantyLabelExtensionAttribute(): void
     {
