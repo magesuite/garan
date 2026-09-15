@@ -6,9 +6,9 @@ namespace MageSuite\Garan\Model\VoluntaryLabel;
 
 class FontEmbedder
 {
-    public const MEDIA_DIRECTORY = '/garan/fonts/inter/';
+    protected const string SOURCE_DIRECTORY = 'view/frontend/web/fonts/inter/';
 
-    protected const FONT_FACES = [
+    protected const array FONT_FACES = [
         [
             'file' => 'inter-v20-latin.woff2',
             'unicodeRange' => 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,'
@@ -22,14 +22,11 @@ class FontEmbedder
         ],
     ];
 
-    protected \Magento\Framework\Filesystem\Directory\ReadInterface $mediaDirectory;
-
     public function __construct(
         protected \Magento\Framework\Filesystem\Driver\File $fileDriver,
         protected \Psr\Log\LoggerInterface $logger,
-        \Magento\Framework\Filesystem $filesystem
+        protected \Magento\Framework\Component\ComponentRegistrarInterface $componentRegistrar
     ) {
-        $this->mediaDirectory = $filesystem->getDirectoryRead(\Magento\Framework\App\Filesystem\DirectoryList::MEDIA);
     }
 
     public function embed(string $svg): string
@@ -66,10 +63,10 @@ class FontEmbedder
 
         return $css;
     }
-
+    
     protected function readFontAsBase64(string $fileName): ?string
     {
-        $path = $this->mediaDirectory->getAbsolutePath(self::MEDIA_DIRECTORY . $fileName);
+        $path = $this->getSourceDirectory() . $fileName;
 
         if (!$this->fileDriver->isExists($path)) {
             $this->logger->warning(sprintf('Garan Inter font file is missing on disk: %s', $path));
@@ -78,5 +75,16 @@ class FontEmbedder
         }
 
         return base64_encode($this->fileDriver->fileGetContents($path));
+    }
+
+    protected function getSourceDirectory(): string
+    {
+        return rtrim(
+            (string) $this->componentRegistrar->getPath(
+                \Magento\Framework\Component\ComponentRegistrar::MODULE,
+                'MageSuite_Garan'
+            ),
+            '/'
+        ) . '/' . self::SOURCE_DIRECTORY;
     }
 }
