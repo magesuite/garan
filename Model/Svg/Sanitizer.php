@@ -8,8 +8,14 @@ class Sanitizer
 {
     public function __construct(
         protected \Magento\Framework\Filesystem\Driver\File $fileDriver,
+        protected \Magento\Framework\Filesystem\Io\File $fileIo,
         protected \enshrined\svgSanitize\SanitizerFactory $sanitizerFactory
     ) {
+    }
+
+    public function hasSvgExtension(string $fileName): bool
+    {
+        return strtolower((string) ($this->fileIo->getPathInfo($fileName)['extension'] ?? '')) === 'svg';
     }
 
     public function sanitizeIfSvgContent(string $filePath): void
