@@ -56,7 +56,7 @@ class LegalGuaranteeNoticeBuyboxRenderingTest extends \PHPUnit\Framework\TestCas
             \Magento\Framework\View\Element\Template::class,
             'garan.product.legal-guarantee-notice-buybox.test.' . uniqid()
         );
-        $block->setTemplate('MageSuite_Garan::product/legal-guarantee-notice-buybox.phtml');
+        $block->setTemplate('MageSuite_Garan::product/warranty-label.phtml');
         $block->setData(
             'view_model',
             \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class)
@@ -78,9 +78,8 @@ class LegalGuaranteeNoticeBuyboxRenderingTest extends \PHPUnit\Framework\TestCas
 
         $html = $this->renderBlock($product);
 
-        $this->assertStringContainsString('garan-warranty-label', $html);
-        $this->assertStringContainsString('garan-legal-guarantee-notice-buybox', $html);
-        $this->assertStringContainsString('garan-warranty-label__icon', $html);
+        $this->assertStringContainsString('cs-warranty-label', $html);
+        $this->assertStringContainsString('cs-warranty-label__icon', $html);
         $this->assertStringContainsString('garan/garan-notice-buybox-icon-test.png', $html);
         $this->assertStringContainsString('>Your Warranty Rights<', $html);
         $this->assertStringContainsString('data-role="garan-legal-guarantee-notice-trigger"', $html);

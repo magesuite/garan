@@ -20,11 +20,11 @@ if (!$imageUrl) {
 
 $url = $viewModel->getExternalUrl();
 ?>
-<div class="garan-notice-label">
+<div class="cs-notice-label">
     <?php if ($url): ?>
     <a href="<?= $escaper->escapeUrl($url) ?>" target="_blank" rel="noopener">
     <?php endif; ?>
-        <img class="garan-notice-label__image"
+        <img class="cs-notice-label__image"
              src="<?= $escaper->escapeUrl($imageUrl) ?>"
              alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"/>
     <?php if ($url): ?>

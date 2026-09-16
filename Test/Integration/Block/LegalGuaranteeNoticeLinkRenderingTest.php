@@ -44,12 +44,12 @@ class LegalGuaranteeNoticeLinkRenderingTest extends \PHPUnit\Framework\TestCase
     {
         $html = $this->renderBlock();
 
-        $this->assertStringContainsString('garan-legal-guarantee-notice-link', $html);
+        $this->assertStringContainsString('cs-topbar__legal-guarantee-notice-link', $html);
         $this->assertStringContainsString('cs-topbar__link', $html);
         $this->assertStringContainsString('>Your legal guarantee rights<', $html);
         $this->assertStringContainsString('garan/legal_guarantee_notice/notice.svg', $html);
         $this->assertStringContainsString('href="https://europa.eu/youreurope/guarantees"', $html);
-        $this->assertStringContainsString('garan-legal-guarantee-notice-modal-link', $html);
+        $this->assertStringContainsString('cs-legal-guarantee-notice-modal-link', $html);
     }
 
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '0', 'store', 'default')]
@@ -72,7 +72,7 @@ class LegalGuaranteeNoticeLinkRenderingTest extends \PHPUnit\Framework\TestCase
         $html = $this->renderBlock();
 
         $this->assertStringContainsString('garan/legal_guarantee_notice/notice.svg', $html);
-        $this->assertStringNotContainsString('garan-legal-guarantee-notice-modal-link', $html);
+        $this->assertStringNotContainsString('cs-legal-guarantee-notice-modal-link', $html);
     }
 
     #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]

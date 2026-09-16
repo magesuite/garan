@@ -181,7 +181,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
             'href="https://europa.eu/youreurope/commercial-guarantee-durability/index.htm"',
             $html
         );
-        $this->assertStringContainsString('garan-voluntary-label-modal-link', $html);
+        $this->assertStringContainsString('cs-voluntary-label-modal-link', $html);
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(
@@ -218,7 +218,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         $html = $block->toHtml();
 
         $this->assertStringContainsString('data-role="garan-voluntary-label-modal"', $html);
-        $this->assertStringNotContainsString('garan-voluntary-label-modal-link', $html);
+        $this->assertStringNotContainsString('cs-voluntary-label-modal-link', $html);
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(
@@ -262,9 +262,9 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
 
         $this->assertStringContainsString('data-role="garan-voluntary-label-trigger"', $html);
         $this->assertStringContainsString('data-role="garan-voluntary-label-modal"', $html);
-        $this->assertStringContainsString('garan-voluntary-label-modal__image', $html);
+        $this->assertStringContainsString('cs-voluntary-label-modal__image', $html);
         $this->assertStringContainsString('https://example.com/garan-voluntary-override.png', $html);
-        $this->assertStringContainsString('garan-voluntary-label-modal-link', $html);
+        $this->assertStringContainsString('cs-voluntary-label-modal-link', $html);
         $this->assertStringNotContainsString('<svg', $html);
     }
 }

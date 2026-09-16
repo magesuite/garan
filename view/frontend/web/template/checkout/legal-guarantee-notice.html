@@ -1,16 +1,16 @@
 <!-- ko if: isVisible -->
-<div class="cs-checkout__place-order garan-checkout-legal-guarantee-notice">
-    <a href="#" class="garan-checkout-legal-guarantee-notice__link" data-bind="click: openModal">
+<div class="cs-checkout__place-order cs-checkout-legal-guarantee-notice">
+    <a href="#" class="cs-checkout-legal-guarantee-notice__link" data-bind="click: openModal">
         <span data-bind="i18n: 'Your legal guarantee rights'"></span>
     </a>
-    <div class="garan-legal-guarantee-notice-modal" data-role="garan-checkout-legal-guarantee-notice-modal" style="display:none">
+    <div class="cs-legal-guarantee-notice-modal" data-role="garan-checkout-legal-guarantee-notice-modal" style="display:none">
         <!-- ko if: externalUrl -->
-        <a class="garan-legal-guarantee-notice-modal-link" data-bind="attr: { href: externalUrl }" target="_blank" rel="noopener">
-            <img class="garan-legal-guarantee-notice-modal__image" data-bind="attr: { src: imageUrl }" alt=""/>
+        <a class="cs-legal-guarantee-notice-modal-link" data-bind="attr: { href: externalUrl }" target="_blank" rel="noopener">
+            <img class="cs-legal-guarantee-notice-modal__image" data-bind="attr: { src: imageUrl }" alt=""/>
         </a>
         <!-- /ko -->
         <!-- ko ifnot: externalUrl -->
-        <img class="garan-legal-guarantee-notice-modal__image" data-bind="attr: { src: imageUrl }" alt=""/>
+        <img class="cs-legal-guarantee-notice-modal__image" data-bind="attr: { src: imageUrl }" alt=""/>
         <!-- /ko -->
     </div>
 </div>

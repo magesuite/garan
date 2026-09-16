@@ -12,7 +12,7 @@ define(['jquery', 'Magento_Ui/js/modal/modal', 'mage/translate'], function ($, m
 
         $modal.modal({
             type: 'popup',
-            modalClass: 'garan-voluntary-label-modal-wrapper',
+            modalClass: 'cs-voluntary-label-modal-wrapper',
             title: $t('Warranty Label'),
             responsive: true,
             innerScroll: true,

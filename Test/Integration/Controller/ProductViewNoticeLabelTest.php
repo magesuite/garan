@@ -39,7 +39,7 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
 
         $body = (string) $this->getResponse()->getBody();
 
-        $this->assertStringContainsString('garan-notice-label__image', $body);
+        $this->assertStringContainsString('cs-notice-label__image', $body);
         $this->assertStringContainsString('garan/legal_guarantee_notice/notice.png', $body);
     }
 
@@ -66,9 +66,9 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
 
         $body = (string) $this->getResponse()->getBody();
 
-        $this->assertStringContainsString('garan-warranty-label', $body);
+        $this->assertStringContainsString('cs-warranty-label', $body);
         $this->assertStringContainsString('Combined Label Category', $body);
-        $this->assertStringContainsString('garan-notice-label__image', $body);
+        $this->assertStringContainsString('cs-notice-label__image', $body);
         $this->assertStringContainsString('garan/legal_guarantee_notice/notice.png', $body);
     }
 
@@ -95,15 +95,15 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
 
         $body = (string) $this->getResponse()->getBody();
 
-        $warrantyLabelPosition = strpos($body, 'class="garan-warranty-label"');
-        $buyboxNoticePosition = strpos($body, 'class="garan-warranty-label garan-legal-guarantee-notice-buybox"');
+        $warrantyLabelTextPosition = strpos($body, 'Buybox Order Test Label');
+        $noticeLinkPosition = strpos($body, 'Your Warranty Rights');
 
-        $this->assertNotFalse($warrantyLabelPosition, 'Warranty label block was not rendered.');
-        $this->assertNotFalse($buyboxNoticePosition, 'Legal guarantee notice buybox block was not rendered.');
+        $this->assertNotFalse($warrantyLabelTextPosition, 'Warranty label row was not rendered.');
+        $this->assertNotFalse($noticeLinkPosition, 'Legal guarantee notice buybox link was not rendered.');
         $this->assertLessThan(
-            $buyboxNoticePosition,
-            $warrantyLabelPosition,
-            'Legal guarantee notice buybox must render immediately after the warranty label, not before it.'
+            $noticeLinkPosition,
+            $warrantyLabelTextPosition,
+            'The legal guarantee notice link must render after the warranty label row, not before it.'
         );
     }
 }

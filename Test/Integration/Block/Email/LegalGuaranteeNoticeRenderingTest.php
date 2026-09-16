@@ -69,7 +69,7 @@ class LegalGuaranteeNoticeRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBlock((int) $order->getEntityId());
 
-        $this->assertStringContainsString('garan-legal-guarantee-notice', $html);
+        $this->assertStringContainsString('cs-legal-guarantee-notice', $html);
         $this->assertStringContainsString('>Your legal guarantee rights<', $html);
         $this->assertStringContainsString('garan/legal_guarantee_notice/notice.svg', $html);
         $this->assertStringContainsString('href="https://europa.eu/youreurope/guarantees"', $html);

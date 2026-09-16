@@ -45,7 +45,7 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
     {
         $html = $this->renderBlock();
 
-        $this->assertStringContainsString('garan-notice-label__image', $html);
+        $this->assertStringContainsString('cs-notice-label__image', $html);
         $this->assertStringContainsString('garan/legal_guarantee_notice/notice.svg', $html);
         $this->assertStringContainsString('<a href="https://europa.eu/youreurope/guarantees" target="_blank" rel="noopener">', $html);
     }
@@ -57,7 +57,7 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
     {
         $html = $this->renderBlock();
 
-        $this->assertStringContainsString('garan-notice-label__image', $html);
+        $this->assertStringContainsString('cs-notice-label__image', $html);
         $this->assertStringNotContainsString('<a ', $html);
     }
 

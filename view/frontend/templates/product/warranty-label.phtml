@@ -20,61 +20,74 @@ if (!$product) {
 
 $warrantyLabel = $viewModel->getWarrantyLabelForProduct((int)$product->getId());
 
-if (!$warrantyLabel) {
+$legalGuaranteeNoticeLinkText = $viewModel->isLegalGuaranteeNoticeVisibleInBuybox()
+    ? $viewModel->getLegalGuaranteeNoticeBuyboxLinkText()
+    : null;
+
+if (!$warrantyLabel && !$legalGuaranteeNoticeLinkText) {
     return '';
 }
 
-$voluntaryLabelImageOverrideUrl = $viewModel->getVoluntaryLabelImageOverrideUrl();
-$voluntaryLabelSvg = $voluntaryLabelImageOverrideUrl === null ? $viewModel->getVoluntaryLabelSvg() : null;
-$hasVoluntaryLabelModal = $voluntaryLabelImageOverrideUrl !== null || $voluntaryLabelSvg !== null;
-$voluntaryLabelExternalUrl = $viewModel->getVoluntaryLabelExternalUrl();
-$triggerAttribute = $hasVoluntaryLabelModal ? ' data-role="garan-voluntary-label-trigger"' : '';
 $pdpIconUrl = $viewModel->getPdpIconUrl();
 $pdpHeadline = $viewModel->getPdpHeadline();
+
+$voluntaryLabelImageOverrideUrl = $warrantyLabel ? $viewModel->getVoluntaryLabelImageOverrideUrl() : null;
+$voluntaryLabelSvg = $warrantyLabel && $voluntaryLabelImageOverrideUrl === null
+    ? $viewModel->getVoluntaryLabelSvg()
+    : null;
+$hasVoluntaryLabelModal = $voluntaryLabelImageOverrideUrl !== null || $voluntaryLabelSvg !== null;
+$voluntaryLabelExternalUrl = $viewModel->getVoluntaryLabelExternalUrl();
+$voluntaryLabelTriggerAttribute = $hasVoluntaryLabelModal ? ' data-role="garan-voluntary-label-trigger"' : '';
+
+$noticeImageUrl = $legalGuaranteeNoticeLinkText ? $viewModel->getLegalGuaranteeNoticeImageUrl() : null;
+$noticeExternalUrl = $viewModel->getLegalGuaranteeNoticeExternalUrl();
 ?>
-<?php $url = $warrantyLabel->getUrl(); ?>
-<?php if ($url): ?>
-<a class="garan-warranty-label" href="<?= $escaper->escapeUrl($url) ?>" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"<?= /* @noEscape */ $triggerAttribute ?>>
-    <div class="garan-warranty-label__content">
+<div class="cs-warranty-label">
+    <div class="cs-warranty-label__content">
         <?php if ($pdpIconUrl): ?>
-            <img class="garan-warranty-label__icon"
+            <img class="cs-warranty-label__icon"
                  src="<?= $escaper->escapeUrl($pdpIconUrl) ?>"
-                 alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"/>
+                 alt="<?= $escaper->escapeHtmlAttr((string) $pdpHeadline) ?>"/>
         <?php endif; ?>
-        <div class="garan-warranty-label__label">
+        <div class="cs-warranty-label__label">
             <?php if ($pdpHeadline): ?>
-                <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml($pdpHeadline) ?></span>
+                <span class="cs-warranty-label__headline"><?= $escaper->escapeHtml($pdpHeadline) ?></span>
             <?php endif; ?>
-            <span class="garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
-        </div>
-    </div>
-</a>
-<?php else: ?>
-<div class="garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"<?= /* @noEscape */ $triggerAttribute ?>>
-    <div class="garan-warranty-label__content">
-        <?php if ($pdpIconUrl): ?>
-            <img class="garan-warranty-label__icon"
-                 src="<?= $escaper->escapeUrl($pdpIconUrl) ?>"
-                 alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"/>
-        <?php endif; ?>
-        <div class="garan-warranty-label__label">
-            <?php if ($pdpHeadline): ?>
-                <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml($pdpHeadline) ?></span>
+            <?php if ($warrantyLabel): ?>
+                <?php $url = $warrantyLabel->getUrl(); ?>
+                <?php if ($url): ?>
+                <a class="cs-warranty-label__link"
+                   href="<?= $escaper->escapeUrl($url) ?>"
+                   title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"<?= /* @noEscape */ $voluntaryLabelTriggerAttribute ?>>
+                    <span class="cs-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+                </a>
+                <?php else: ?>
+                <div class="cs-warranty-label__link"
+                     title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"<?= /* @noEscape */ $voluntaryLabelTriggerAttribute ?>>
+                    <span class="cs-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+                </div>
+                <?php endif; ?>
             <?php endif; ?>
-            <span class="garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+            <?php if ($legalGuaranteeNoticeLinkText): ?>
+                <a class="cs-warranty-label__link"
+                   href="#"
+                   title="<?= $escaper->escapeHtmlAttr($legalGuaranteeNoticeLinkText) ?>"
+                   data-role="garan-legal-guarantee-notice-trigger">
+                    <span class="cs-warranty-label__text"><?= $escaper->escapeHtml($legalGuaranteeNoticeLinkText) ?></span>
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 </div>
-<?php endif; ?>
-<?php if ($hasVoluntaryLabelModal): ?>
-<div class="garan-voluntary-label-modal" data-role="garan-voluntary-label-modal" style="display: none;">
+<?php if ($warrantyLabel && $hasVoluntaryLabelModal): ?>
+<div class="cs-voluntary-label-modal" data-role="garan-voluntary-label-modal" style="display: none;">
     <?php if ($voluntaryLabelExternalUrl): ?>
-    <a class="garan-voluntary-label-modal-link" href="<?= $escaper->escapeUrl($voluntaryLabelExternalUrl) ?>" target="_blank" rel="noopener">
+    <a class="cs-voluntary-label-modal-link" href="<?= $escaper->escapeUrl($voluntaryLabelExternalUrl) ?>" target="_blank" rel="noopener">
     <?php endif; ?>
         <?php if ($voluntaryLabelImageOverrideUrl !== null): ?>
             <img src="<?= $escaper->escapeUrl($voluntaryLabelImageOverrideUrl) ?>"
                  alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"
-                 class="garan-voluntary-label-modal__image"/>
+                 class="cs-voluntary-label-modal__image"/>
         <?php else: ?>
             <?= /* @noEscape */ $voluntaryLabelSvg ?>
         <?php endif; ?>
@@ -88,5 +101,26 @@ $pdpHeadline = $viewModel->getPdpHeadline();
         "MageSuite_Garan/js/voluntary-label-modal": {}
     }
 }
+</script>
+<?php endif; ?>
+<?php if ($legalGuaranteeNoticeLinkText): ?>
+<!-- Rendered here too (not just by header/legal-guarantee-notice-link.phtml) so the buybox trigger above has a
+     modal to open even when "Show in Top Bar Header" is disabled. Shares the same data-role as the header's
+     modal; MageSuite_Garan/js/legal-guarantee-notice-modal only ever operates on the first one found. -->
+<?php if ($noticeImageUrl): ?>
+<div class="cs-legal-guarantee-notice-modal" data-role="garan-legal-guarantee-notice-modal" style="display:none">
+    <?php if ($noticeExternalUrl): ?>
+    <a class="cs-legal-guarantee-notice-modal-link" href="<?= $escaper->escapeUrl($noticeExternalUrl) ?>" target="_blank" rel="noopener">
+    <?php endif; ?>
+        <img class="cs-legal-guarantee-notice-modal__image"
+             src="<?= $escaper->escapeUrl($noticeImageUrl) ?>"
+             alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"/>
+    <?php if ($noticeExternalUrl): ?>
+    </a>
+    <?php endif; ?>
+</div>
+<?php endif; ?>
+<script type="text/x-magento-init">
+    {"*": {"MageSuite_Garan/js/legal-guarantee-notice-modal": {}}}
 </script>
 <?php endif; ?>

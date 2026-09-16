@@ -112,7 +112,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBuybox($product);
 
-        $this->assertStringContainsString('garan-warranty-label__icon', $html);
+        $this->assertStringContainsString('cs-warranty-label__icon', $html);
         $this->assertStringContainsString('garan/garan-pdp-icon-test.png', $html);
         $this->assertStringContainsString('PDP Icon Shown Test', $html);
     }
@@ -128,7 +128,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBuybox($product);
 
-        $this->assertStringNotContainsString('garan-warranty-label__icon', $html);
+        $this->assertStringNotContainsString('cs-warranty-label__icon', $html);
         $this->assertStringContainsString('PDP Icon Hidden Test', $html);
     }
 
@@ -144,7 +144,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBuybox($product);
 
-        $this->assertStringContainsString('garan-warranty-label__headline', $html);
+        $this->assertStringContainsString('cs-warranty-label__headline', $html);
         $this->assertStringContainsString('Our Warranty Promise', $html);
         $this->assertStringContainsString('PDP Headline Shown Test', $html);
     }
@@ -161,7 +161,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBuybox($product);
 
-        $this->assertStringNotContainsString('garan-warranty-label__headline', $html);
+        $this->assertStringNotContainsString('cs-warranty-label__headline', $html);
         $this->assertStringContainsString('PDP Headline Hidden Test', $html);
     }
 }

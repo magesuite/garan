@@ -46,7 +46,7 @@ define([
 
             $modal.modal({
                 type: 'popup',
-                modalClass: 'garan-legal-guarantee-notice-modal-wrapper',
+                modalClass: 'cs-legal-guarantee-notice-modal-wrapper',
                 title: $t('Legal Guarantee'),
                 responsive: true,
                 innerScroll: true,

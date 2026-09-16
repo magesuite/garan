@@ -2,12 +2,9 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceContainer name="product.info.form.content">
+            <!-- Renders both the per-product warranty label and the Legal Guarantee Notice buybox link
+                 together, sharing one icon/headline, so they don't need separate move/positioning below. -->
             <block class="Magento\Framework\View\Element\Template" name="garan.product.warranty-label" template="MageSuite_Garan::product/warranty-label.phtml" after="-">
-                <arguments>
-                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
-                </arguments>
-            </block>
-            <block class="Magento\Framework\View\Element\Template" name="garan.product.legal-guarantee-notice" template="MageSuite_Garan::product/legal-guarantee-notice-buybox.phtml" after="garan.product.warranty-label">
                 <arguments>
                     <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
                 </arguments>

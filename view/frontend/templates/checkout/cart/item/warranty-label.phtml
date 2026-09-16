@@ -25,12 +25,12 @@ if (!$warrantyLabel) {
     return '';
 }
 ?>
-<div class="cs-cart-item__warranty-label garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
-    <div class="garan-warranty-label__content">
-        <div class="garan-warranty-label__label">
-            <span class="garan-warranty-label__headline"><?= $escaper->escapeHtml(__('Warranty')) ?></span>
+<div class="cs-cart-item__warranty-label cs-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
+    <div class="cs-warranty-label__content">
+        <div class="cs-warranty-label__label">
+            <span class="cs-warranty-label__headline"><?= $escaper->escapeHtml(__('Warranty')) ?></span>
             <a href="<?= $escaper->escapeUrl($block->getUrl('garan/product/label', ['id' => (int) $product->getId()])) ?>" target="_blank">
-                <span class="garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+                <span class="cs-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
             </a>
         </div>
     </div>
