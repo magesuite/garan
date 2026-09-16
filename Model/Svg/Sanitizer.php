@@ -18,6 +18,17 @@ class Sanitizer
         return strtolower((string) ($this->fileIo->getPathInfo($fileName)['extension'] ?? '')) === 'svg';
     }
 
+    public function sanitizeUploadedFile(string $fileName, string $filePath): void
+    {
+        if ($this->hasSvgExtension($fileName)) {
+            $this->sanitizeSvgFile($filePath);
+
+            return;
+        }
+
+        $this->sanitizeIfSvgContent($filePath);
+    }
+
     public function sanitizeIfSvgContent(string $filePath): void
     {
         $cleanContent = $this->sanitize($this->fileDriver->fileGetContents($filePath));
