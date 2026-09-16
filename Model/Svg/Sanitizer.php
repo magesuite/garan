@@ -12,60 +12,60 @@ class Sanitizer
     ) {
     }
 
-    public function looksLikeSvgContent(string $content): bool
-    {
-        return (bool) preg_match('/^\s*(<\?xml\b[^>]*>\s*)?(<!--.*?-->\s*)*<svg\b/is', $content);
-    }
-
     public function sanitizeIfSvgContent(string $filePath): void
     {
-        $content = $this->fileDriver->fileGetContents($filePath);
+        $cleanContent = $this->sanitize($this->fileDriver->fileGetContents($filePath));
 
-        if (!$this->looksLikeSvgContent($content)) {
+        if ($cleanContent === null) {
             return;
         }
 
-        $this->fileDriver->filePutContents($filePath, $this->sanitizeOrFail($content));
+        $this->fileDriver->filePutContents($filePath, $cleanContent);
     }
 
     public function sanitizeSvgFile(string $filePath): void
     {
-        $content = $this->fileDriver->fileGetContents($filePath);
+        $cleanContent = $this->sanitize($this->fileDriver->fileGetContents($filePath));
 
-        if (!$this->looksLikeSvgContent($content)) {
+        if ($cleanContent === null) {
             throw new \Magento\Framework\Exception\LocalizedException(
                 __('The uploaded file is not a valid SVG template.')
             );
         }
 
-        $this->fileDriver->filePutContents($filePath, $this->sanitizeOrFail($content));
+        $this->fileDriver->filePutContents($filePath, $cleanContent);
     }
 
     public function sanitizeForRendering(string $content): ?string
     {
-        $cleanContent = $this->createSanitizer()->sanitize($content);
-
-        return $cleanContent !== false && $cleanContent !== '' ? $cleanContent : null;
+        return $this->sanitize($content);
     }
 
-    protected function sanitizeOrFail(string $dirtyContent): string
+    protected function sanitize(string $dirtyContent): ?string
     {
-        $cleanContent = $this->createSanitizer()->sanitize($dirtyContent);
+        $sanitizer = $this->sanitizerFactory->create();
+        $sanitizer->removeRemoteReferences(true);
+        $cleanContent = $sanitizer->sanitize($dirtyContent);
 
-        if ($cleanContent === false || $cleanContent === '') {
-            throw new \Magento\Framework\Exception\LocalizedException(
-                __('The uploaded SVG file is invalid and could not be sanitized.')
-            );
+        if ($cleanContent === false || $cleanContent === '' || !$this->hasSvgRoot($cleanContent)) {
+            return null;
         }
 
         return $cleanContent;
     }
 
-    protected function createSanitizer(): \enshrined\svgSanitize\Sanitizer
+    protected function hasSvgRoot(string $xml): bool
     {
-        $sanitizer = $this->sanitizerFactory->create();
-        $sanitizer->removeRemoteReferences(true);
+        $previousSetting = libxml_use_internal_errors(true);
 
-        return $sanitizer;
+        try {
+            $document = new \DOMDocument();
+
+            return $document->loadXML($xml) !== false
+                && $document->documentElement !== null
+                && strtolower($document->documentElement->localName) === 'svg';
+        } finally {
+            libxml_use_internal_errors($previousSetting);
+        }
     }
 }
