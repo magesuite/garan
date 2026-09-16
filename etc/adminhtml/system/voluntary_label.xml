@@ -4,7 +4,7 @@
         <label>Voluntary Label</label>
         <field id="svg_template" translate="label comment" type="image" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
             <label>Label Template (SVG)</label>
-            <backend_model>MageSuite\Garan\Model\Config\Backend\WarrantyLabelImage</backend_model>
+            <backend_model>MageSuite\Garan\Model\Config\Backend\VoluntaryLabelSvgTemplate</backend_model>
             <upload_dir config="system/filesystem/media" scope_info="1">garan/voluntary_label</upload_dir>
             <base_url type="media" scope_info="1">garan/voluntary_label</base_url>
             <comment>Official EU / national voluntary warranty label artwork (SVG) is not bundled with the module and must be provided by an administrator. Used as the label's popup artwork whenever the product has no image override set.</comment>

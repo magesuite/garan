@@ -17,6 +17,7 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
         protected \MageSuite\Garan\Model\ResourceModel\ProductLabelIndex $productLabelIndex,
         protected \MageSuite\Garan\Api\Data\WarrantyLabelInterfaceFactory $warrantyLabelFactory,
         protected \Magento\Store\Model\StoreManagerInterface $storeManager,
+        protected \MageSuite\Garan\Model\Product\ImageOverrideUrlResolver $imageOverrideUrlResolver,
         protected \Psr\Log\LoggerInterface $logger
     ) {
     }
@@ -60,7 +61,9 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
             return $this->resolvedLabels[$cacheKey] = null;
         }
 
-        return $this->resolvedLabels[$cacheKey] = $this->buildWarrantyLabel($labelTypeId, $storeId);
+        $warrantyLabel = $this->buildWarrantyLabel($labelTypeId, $storeId);
+
+        return $this->resolvedLabels[$cacheKey] = $this->applyProductOverrides($warrantyLabel, $product);
     }
 
     public function forgetProduct(int $productId): void
@@ -129,6 +132,49 @@ class WarrantyLabelResolver implements \MageSuite\Garan\Api\WarrantyLabelResolve
             'imageUrl' => null,
             'url' => $this->buildLabelUrl($content['url'] ?? null, $storeId),
         ]);
+    }
+
+    protected function applyProductOverrides(
+        ?\MageSuite\Garan\Api\Data\WarrantyLabelInterface $warrantyLabel,
+        \Magento\Catalog\Api\Data\ProductInterface $product
+    ): ?\MageSuite\Garan\Api\Data\WarrantyLabelInterface {
+        if ($warrantyLabel === null) {
+            return null;
+        }
+
+        $imageOverride = $this->imageOverrideUrlResolver->resolve($product);
+        $durationOverride = $this->resolveDurationOverride($product);
+        $titleOverride = $this->resolveTitleOverride($product);
+
+        if ($imageOverride === null && $durationOverride === null && $titleOverride === null) {
+            return $warrantyLabel;
+        }
+
+        return $this->warrantyLabelFactory->create([
+            'code' => $warrantyLabel->getCode(),
+            'durationYears' => $durationOverride ?? $warrantyLabel->getDurationYears(),
+            'title' => $titleOverride ?? $warrantyLabel->getTitle(),
+            'imageUrl' => $imageOverride ?? $warrantyLabel->getImageUrl(),
+            'url' => $warrantyLabel->getUrl(),
+        ]);
+    }
+
+    protected function resolveDurationOverride(\Magento\Catalog\Api\Data\ProductInterface $product): ?int
+    {
+        $value = $product->getData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelOverrideAttributes::DURATION_YEARS_OVERRIDE_ATTRIBUTE_CODE
+        );
+
+        return $value !== null && $value !== '' ? (int)$value : null;
+    }
+
+    protected function resolveTitleOverride(\Magento\Catalog\Api\Data\ProductInterface $product): ?string
+    {
+        $value = $product->getData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelTitleOverrideAttribute::TITLE_OVERRIDE_ATTRIBUTE_CODE
+        );
+
+        return $value !== null && $value !== '' ? (string)$value : null;
     }
 
     protected function buildLabelUrl(?string $url, int $storeId): ?string

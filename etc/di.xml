@@ -47,10 +47,4 @@
                 type="MageSuite\Garan\Plugin\Magento\Catalog\Model\ProductCategoryList\UseCategoryMembershipCache"
                 sortOrder="10"/>
     </type>
-
-    <type name="MageSuite\Garan\Api\WarrantyLabelResolverInterface">
-        <plugin name="MageSuite_Garan::applyProductWarrantyOverrides"
-                type="MageSuite\Garan\Plugin\Api\WarrantyLabelResolverInterface\ApplyProductWarrantyOverrides"
-                sortOrder="10"/>
-    </type>
 </config>

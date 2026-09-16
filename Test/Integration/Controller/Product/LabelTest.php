@@ -88,6 +88,11 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
         $this->assertStringContainsString('<tspan x="65" y="0">2</tspan>', $body);
         $this->assertStringContainsString('@font-face', $body);
         $this->assertStringContainsString('font-family:"Inter"', $body);
+        $this->assertSame(
+            \Magento\Catalog\Model\Product::CACHE_TAG . '_' . $product->getId(),
+            $response->getHeader('X-Magento-Tags')->getFieldValue()
+        );
+        $this->assertStringContainsString('public', $response->getHeader('Cache-Control')->getFieldValue());
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
@@ -123,6 +128,11 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
             'https://example.com/garan-badge-override.png',
             (string) $response->getHeader('Location')
         );
+        $this->assertSame(
+            \Magento\Catalog\Model\Product::CACHE_TAG . '_' . $product->getId(),
+            $response->getHeader('X-Magento-Tags')->getFieldValue()
+        );
+        $this->assertStringContainsString('public', $response->getHeader('Cache-Control')->getFieldValue());
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]

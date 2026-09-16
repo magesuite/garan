@@ -25,8 +25,12 @@ class ImageOverrideUrlResolver
             return $value;
         }
 
-        return $this->urlBuilder->getBaseUrl(['_type' => \Magento\Framework\UrlInterface::URL_TYPE_MEDIA])
-            . \MageSuite\Garan\Model\Product\ImageOverrideUploader::UPLOAD_DIR . ltrim($value, '/');
+        return sprintf(
+            '%s%s%s',
+            $this->urlBuilder->getBaseUrl(['_type' => \Magento\Framework\UrlInterface::URL_TYPE_MEDIA]),
+            \MageSuite\Garan\Model\Product\ImageOverrideUploader::UPLOAD_DIR,
+            ltrim($value, '/')
+        );
     }
 
     protected function hasScheme(string $url): bool

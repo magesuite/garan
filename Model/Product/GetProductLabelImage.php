@@ -10,7 +10,8 @@ class GetProductLabelImage
         protected \Magento\Catalog\Api\ProductRepositoryInterface $productRepository,
         protected \MageSuite\Garan\Api\WarrantyLabelResolverInterface $warrantyLabelResolver,
         protected \MageSuite\Garan\Model\VoluntaryLabel\SvgRenderer $svgRenderer,
-        protected \MageSuite\Garan\Helper\Configuration $configuration
+        protected \MageSuite\Garan\Helper\Configuration $configuration,
+        protected \Magento\Framework\DataObjectFactory $dataObjectFactory
     ) {
     }
 
@@ -58,13 +59,13 @@ class GetProductLabelImage
         $imageUrl = $warrantyLabel->getImageUrl();
 
         if ($imageUrl) {
-            return new \Magento\Framework\DataObject(['redirect_url' => $imageUrl]);
+            return $this->dataObjectFactory->create(['data' => ['redirect_url' => $imageUrl]]);
         }
 
         $svgContent = $this->svgRenderer->render($product, $warrantyLabel);
 
         if ($svgContent !== null) {
-            return new \Magento\Framework\DataObject(['svg_content' => $svgContent]);
+            return $this->dataObjectFactory->create(['data' => ['svg_content' => $svgContent]]);
         }
 
         return null;

@@ -9,7 +9,8 @@ class Label implements \Magento\Framework\App\ActionInterface, \Magento\Framewor
     public function __construct(
         protected \Magento\Framework\App\RequestInterface $request,
         protected \MageSuite\Garan\Model\Product\GetProductLabelImage $getProductLabelImage,
-        protected \Magento\Framework\Controller\ResultFactory $resultFactory
+        protected \Magento\Framework\Controller\ResultFactory $resultFactory,
+        protected \Magento\PageCache\Model\Config $pageCacheConfig
     ) {
     }
 
@@ -23,13 +24,25 @@ class Label implements \Magento\Framework\App\ActionInterface, \Magento\Framewor
         }
 
         if ($labelImage->getRedirectUrl()) {
-            return $this->resultFactory->create(\Magento\Framework\Controller\ResultFactory::TYPE_REDIRECT)
+            $result = $this->resultFactory->create(\Magento\Framework\Controller\ResultFactory::TYPE_REDIRECT)
                 ->setUrl((string) $labelImage->getRedirectUrl());
+
+            return $this->applyCacheHeaders($result, $productId);
         }
 
         $result = $this->resultFactory->create(\Magento\Framework\Controller\ResultFactory::TYPE_RAW);
         $result->setHeader('Content-Type', 'image/svg+xml', true);
         $result->setContents((string) $labelImage->getSvgContent());
+
+        return $this->applyCacheHeaders($result, $productId);
+    }
+
+    protected function applyCacheHeaders(
+        \Magento\Framework\Controller\ResultInterface $result,
+        int $productId
+    ): \Magento\Framework\Controller\ResultInterface {
+        $result->setHeader('X-Magento-Tags', \Magento\Catalog\Model\Product::CACHE_TAG . '_' . $productId, true);
+        $result->setHeader('Cache-Control', 'public, max-age=' . $this->pageCacheConfig->getTtl(), true);
 
         return $result;
     }

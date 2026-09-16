@@ -14,6 +14,7 @@ class SvgTemplateReader
         protected \MageSuite\Garan\Helper\Configuration $configuration,
         protected \Magento\Framework\Filesystem\Driver\File $fileDriver,
         protected \Psr\Log\LoggerInterface $logger,
+        protected \MageSuite\Garan\Model\Svg\Sanitizer $svgSanitizer,
         \Magento\Framework\Filesystem $filesystem
     ) {
         $this->mediaDirectory = $filesystem->getDirectoryRead(\Magento\Framework\App\Filesystem\DirectoryList::MEDIA);
@@ -35,6 +36,13 @@ class SvgTemplateReader
             return null;
         }
 
-        return $this->fileDriver->fileGetContents($path);
+        $content = $this->fileDriver->fileGetContents($path);
+        $sanitizedContent = $this->svgSanitizer->sanitizeForRendering($content);
+
+        if ($sanitizedContent === null) {
+            $this->logger->warning(sprintf('Garan voluntary label template failed sanitization: %s', $path));
+        }
+
+        return $sanitizedContent;
     }
 }

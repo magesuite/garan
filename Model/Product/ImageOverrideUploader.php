@@ -33,9 +33,7 @@ class ImageOverrideUploader
 
             $result = $uploader->save($targetPath, $fileName);
 
-            if ($this->svgSanitizer->isSvgFile((string) $result['file'])) {
-                $this->svgSanitizer->sanitizeFile(rtrim((string) $result['path'], '/') . '/' . $result['file']);
-            }
+            $this->svgSanitizer->sanitizeIfSvgContent(rtrim((string) $result['path'], '/') . '/' . $result['file']);
 
             unset($result['tmp_name'], $result['path']);
 

@@ -42,8 +42,8 @@ class WarrantyLabelImage extends \Magento\Config\Model\Config\Backend\Image
     {
         $file = $this->getFileData();
 
-        if (!empty($file['tmp_name']) && $this->svgSanitizer->isSvgFile((string)($file['name'] ?? ''))) {
-            $this->svgSanitizer->sanitizeFile($file['tmp_name']);
+        if (!empty($file['tmp_name'])) {
+            $this->svgSanitizer->sanitizeIfSvgContent($file['tmp_name']);
         }
 
         return parent::beforeSave();
