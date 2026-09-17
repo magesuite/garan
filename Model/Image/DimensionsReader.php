@@ -7,7 +7,9 @@ namespace MageSuite\Garan\Model\Image;
 class DimensionsReader
 {
     public function __construct(
-        protected \Magento\Framework\Filesystem\Driver\File $fileDriver
+        protected \Magento\Framework\Filesystem\Driver\File $fileDriver,
+        protected \Magento\Framework\Image\Factory $imageFactory,
+        protected \Psr\Log\LoggerInterface $logger
     ) {
     }
 
@@ -17,12 +19,22 @@ class DimensionsReader
             return null;
         }
 
-        $size = @getimagesize($absolutePath);
+        try {
+            $image = $this->imageFactory->create($absolutePath);
+            $width = (int) $image->getOriginalWidth();
+            $height = (int) $image->getOriginalHeight();
+        } catch (\Throwable $exception) {
+            $this->logger->warning(
+                sprintf('Garan could not read image dimensions from %s: %s', $absolutePath, $exception->getMessage())
+            );
 
-        if ($size === false || !$size[0] || !$size[1]) {
             return null;
         }
 
-        return ['width' => (int) $size[0], 'height' => (int) $size[1]];
+        if (!$width || !$height) {
+            return null;
+        }
+
+        return ['width' => $width, 'height' => $height];
     }
 }
