@@ -40,7 +40,8 @@ $warrantyLabelExternalUrl = $viewModel->getWarrantyLabelExternalUrl();
         <?php if ($warrantyLabelImageOverrideUrl !== null): ?>
             <img src="<?= $escaper->escapeUrl($warrantyLabelImageOverrideUrl) ?>"
                  alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"
-                 class="cs-garan-warranty-label-modal__image"/>
+                 class="cs-garan-warranty-label-modal__image"
+                 loading="lazy"/>
         <?php else: ?>
             <?= /* @noEscape */ $warrantyLabelSvg ?>
         <?php endif; ?>

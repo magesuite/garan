@@ -1,21 +1,13 @@
+// Trigger init for static-HTML triggers (topbar, PDP), bound via data-mage-init. Opens the single
+// shared notice modal instance (js/model/notice-modal.js) regardless of which trigger was clicked.
 define(['jquery', 'MageSuite_Garan/js/model/notice-modal'], function ($, noticeModal) {
     'use strict';
 
-    $.widget('mgs.noticeLabelModal', {
-        _create: function () {
-            this.element.on('click', this._onTriggerClick.bind(this));
-        },
-
-        _onTriggerClick: function (event) {
-            var $modal = noticeModal.getModal();
-
+    return function (config, element) {
+        $(element).on('click', function (event) {
             event.preventDefault();
 
-            if ($modal) {
-                $modal.modal('openModal');
-            }
-        },
-    });
-
-    return $.mgs.noticeLabelModal;
+            noticeModal.openModal();
+        });
+    };
 });

@@ -14,7 +14,7 @@ define([
         initialize: function () {
             this._super();
 
-            var config = window.checkoutConfig.garanNoticeLabel || {};
+            let config = window.checkoutConfig.garanNoticeLabel || {};
 
             this.hasContent = !!(config.enabled && config.imageUrl);
 
@@ -36,11 +36,7 @@ define([
                 event.preventDefault();
             }
 
-            var $modal = noticeModal.getModal();
-
-            if ($modal) {
-                $modal.modal('openModal');
-            }
+            noticeModal.openModal();
         },
     });
 });

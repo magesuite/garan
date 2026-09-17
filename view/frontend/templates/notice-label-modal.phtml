@@ -25,7 +25,8 @@ $externalUrl = $viewModel->getExternalUrl();
     <?php endif; ?>
         <img class="cs-garan-notice-label-modal__image"
              src="<?= $escaper->escapeUrl($imageUrl) ?>"
-             alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"/>
+             alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"
+             loading="lazy"/>
     <?php if ($externalUrl): ?>
     </a>
     <?php endif; ?>

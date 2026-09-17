@@ -1,48 +1,13 @@
-define(['jquery', 'Magento_Ui/js/modal/modal', 'mage/translate'], function ($, modal, $t) {
+// Trigger init for the PDP warranty label link, bound via data-mage-init. Opens the shared warranty
+// label modal instance (js/model/warranty-modal.js).
+define(['jquery', 'MageSuite_Garan/js/model/warranty-modal'], function ($, warrantyModal) {
     'use strict';
 
-    var $modalInstance = null;
-
-    function getModal() {
-        if ($modalInstance) {
-            return $modalInstance;
-        }
-
-        var $element = $('[data-role="garan-warranty-label-modal"]');
-
-        if (!$element.length) {
-            return null;
-        }
-
-        $element.modal({
-            type: 'popup',
-            modalClass: 'cs-garan-warranty-label-modal-wrapper',
-            title: $t('Warranty Label'),
-            responsive: true,
-            innerScroll: true,
-            buttons: [],
-        });
-
-        $modalInstance = $element;
-
-        return $modalInstance;
-    }
-
-    $.widget('mgs.warrantyLabelModal', {
-        _create: function () {
-            this.element.on('click', this._onTriggerClick.bind(this));
-        },
-
-        _onTriggerClick: function (event) {
-            var $modal = getModal();
-
+    return function (config, element) {
+        $(element).on('click', function (event) {
             event.preventDefault();
 
-            if ($modal) {
-                $modal.modal('openModal');
-            }
-        },
-    });
-
-    return $.mgs.warrantyLabelModal;
+            warrantyModal.openModal();
+        });
+    };
 });
