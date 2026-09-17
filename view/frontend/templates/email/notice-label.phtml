@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-/** @var \MageSuite\Garan\Block\Email\LegalGuaranteeNotice $block */
+/** @var \MageSuite\Garan\Block\Email\NoticeLabel $block */
 /** @var \Magento\Framework\Escaper $escaper */
-/** @var \MageSuite\Garan\ViewModel\LegalGuaranteeNotice $viewModel */
+/** @var \MageSuite\Garan\ViewModel\NoticeLabel $viewModel */
 
 $viewModel = $block->getViewModel();
 $storeId = $block->getOrderStoreId();
@@ -21,13 +21,13 @@ if (!$imageUrl) {
 
 $externalUrl = $viewModel->getExternalUrl($storeId);
 ?>
-<table class="cs-legal-guarantee-notice" role="presentation">
+<table class="cs-garan-notice-label" role="presentation">
     <tr>
         <td>
             <?php if ($externalUrl): ?>
             <a href="<?= $escaper->escapeUrl($externalUrl) ?>" target="_blank" rel="noopener">
             <?php endif; ?>
-                <img class="cs-legal-guarantee-notice__image"
+                <img class="cs-garan-notice-label__image"
                      src="<?= $escaper->escapeUrl($imageUrl) ?>"
                      alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"
                      style="max-width:100%;"/>
@@ -39,9 +39,9 @@ $externalUrl = $viewModel->getExternalUrl($storeId);
     <tr>
         <td>
             <?php if ($externalUrl): ?>
-            <a class="cs-legal-guarantee-notice__link" href="<?= $escaper->escapeUrl($externalUrl) ?>" target="_blank" rel="noopener"><?= $escaper->escapeHtml(__('Your legal guarantee rights')) ?></a>
+            <a class="cs-garan-notice-label__link" href="<?= $escaper->escapeUrl($externalUrl) ?>" target="_blank" rel="noopener"><?= $escaper->escapeHtml(__('Your legal guarantee rights')) ?></a>
             <?php else: ?>
-            <span class="cs-legal-guarantee-notice__link"><?= $escaper->escapeHtml(__('Your legal guarantee rights')) ?></span>
+            <span class="cs-garan-notice-label__link"><?= $escaper->escapeHtml(__('Your legal guarantee rights')) ?></span>
             <?php endif; ?>
         </td>
     </tr>

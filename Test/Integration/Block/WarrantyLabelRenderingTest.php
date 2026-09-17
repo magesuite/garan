@@ -41,7 +41,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
     protected function tearDown(): void
     {
         foreach ($this->fixtureSvgFileNames as $fileName) {
-            $this->mediaDirectory->delete(\MageSuite\Garan\Model\VoluntaryLabel\SvgTemplateReader::UPLOAD_DIR . $fileName);
+            $this->mediaDirectory->delete(\MageSuite\Garan\Model\WarrantyLabel\SvgTemplateReader::UPLOAD_DIR . $fileName);
         }
 
         $this->fixtureSvgFileNames = [];
@@ -62,7 +62,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
             . '</text>'
             . '</svg>';
 
-        $this->mediaDirectory->writeFile(\MageSuite\Garan\Model\VoluntaryLabel\SvgTemplateReader::UPLOAD_DIR . $fileName, $svg);
+        $this->mediaDirectory->writeFile(\MageSuite\Garan\Model\WarrantyLabel\SvgTemplateReader::UPLOAD_DIR . $fileName, $svg);
         $this->fixtureSvgFileNames[] = $fileName;
 
         return $fileName;
@@ -76,6 +76,35 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         \Magento\TestFramework\Helper\Bootstrap::getObjectManager()
             ->get(\Magento\Store\Model\StoreManagerInterface::class)
             ->setCurrentStore(1);
+    }
+
+    protected function getViewModel(): \MageSuite\Garan\ViewModel\WarrantyLabel
+    {
+        return \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class);
+    }
+
+    protected function renderTrigger(): string
+    {
+        $block = $this->layout->createBlock(
+            \Magento\Framework\View\Element\Template::class,
+            'garan.product.label.warranty.test.' . uniqid()
+        );
+        $block->setTemplate('MageSuite_Garan::product/label/warranty.phtml');
+        $block->setData('view_model', $this->getViewModel());
+
+        return $block->toHtml();
+    }
+
+    protected function renderModal(): string
+    {
+        $block = $this->layout->createBlock(
+            \Magento\Framework\View\Element\Template::class,
+            'garan.product.label.warranty-modal.test.' . uniqid()
+        );
+        $block->setTemplate('MageSuite_Garan::product/label/warranty-modal.phtml');
+        $block->setData('view_model', $this->getViewModel());
+
+        return $block->toHtml();
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
@@ -93,20 +122,11 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
 
         $this->registry->register('product', $product);
 
-        $block = $this->layout->createBlock(
-            \Magento\Framework\View\Element\Template::class,
-            'garan.product.warranty-label.test'
-        );
-        $block->setTemplate('MageSuite_Garan::product/warranty-label.phtml');
-        $block->setData('view_model', \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class));
-
-        $html = $block->toHtml();
-
-        $this->assertStringContainsString('PDP Rendered Warranty Label', $html);
+        $this->assertStringContainsString('PDP Rendered Warranty Label', $this->renderTrigger());
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
-    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/show_on_product_page', '0', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/show_on_product_page', '0', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductPageBlockRendersNothingWhenSurfaceDisabled(): void
     {
@@ -121,16 +141,8 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         $this->registry->unregister('product');
         $this->registry->register('product', $product);
 
-        $block = $this->layout->createBlock(
-            \Magento\Framework\View\Element\Template::class,
-            'garan.product.warranty-label.disabled.test'
-        );
-        $block->setTemplate('MageSuite_Garan::product/warranty-label.phtml');
-        $block->setData('view_model', \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class));
-
-        $html = $block->toHtml();
-
-        $this->assertSame('', $html);
+        $this->assertSame('', $this->renderTrigger());
+        $this->assertSame('', $this->renderModal());
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(
@@ -139,9 +151,9 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         as: 'product'
     )]
     #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/identifier_attribute', 'sku', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/brand_attribute', 'sku', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/identifier_attribute', 'sku', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/brand_attribute', 'sku', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductPageBlockRendersVoluntaryLabelPopupWithSubstitutedValues(): void
     {
@@ -158,30 +170,28 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         $this->registry->unregister('product');
         $this->registry->register('product', $product);
 
-        $block = $this->layout->createBlock(
-            \Magento\Framework\View\Element\Template::class,
-            'garan.product.warranty-label.voluntary.test'
+        $triggerHtml = $this->renderTrigger();
+
+        $this->assertStringContainsString(
+            'data-mage-init=\'{"MageSuite_Garan/js/warranty-label-modal": {}}\'',
+            $triggerHtml
         );
-        $block->setTemplate('MageSuite_Garan::product/warranty-label.phtml');
-        $block->setData('view_model', \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class));
 
-        $html = $block->toHtml();
+        $modalHtml = $this->renderModal();
 
-        $this->assertStringContainsString('data-role="garan-voluntary-label-trigger"', $html);
-        $this->assertStringContainsString('data-role="garan-voluntary-label-modal"', $html);
-        $this->assertStringContainsString('MageSuite_Garan/js/voluntary-label-modal', $html);
-        $this->assertStringContainsString('>2<', $html);
-        $this->assertStringContainsString('garan-voluntary-label-test-sku', $html);
-        $this->assertStringContainsString('@font-face', $html);
-        $this->assertStringContainsString('font-family:"Inter"', $html);
-        $this->assertStringNotContainsString('>XX<', $html);
-        $this->assertStringNotContainsString('Model identifier', $html);
-        $this->assertStringNotContainsString('Brand/</tspan>', $html);
+        $this->assertStringContainsString('data-role="garan-warranty-label-modal"', $modalHtml);
+        $this->assertStringContainsString('>2<', $modalHtml);
+        $this->assertStringContainsString('garan-voluntary-label-test-sku', $modalHtml);
+        $this->assertStringContainsString('@font-face', $modalHtml);
+        $this->assertStringContainsString('font-family:"Inter"', $modalHtml);
+        $this->assertStringNotContainsString('>XX<', $modalHtml);
+        $this->assertStringNotContainsString('Model identifier', $modalHtml);
+        $this->assertStringNotContainsString('Brand/</tspan>', $modalHtml);
         $this->assertStringContainsString(
             'href="https://europa.eu/youreurope/commercial-guarantee-durability/index.htm"',
-            $html
+            $modalHtml
         );
-        $this->assertStringContainsString('cs-voluntary-label-modal-link', $html);
+        $this->assertStringContainsString('cs-garan-warranty-label-modal__link', $modalHtml);
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(
@@ -190,8 +200,8 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         as: 'product'
     )]
     #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/external_url', '', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/external_url', '', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductPageBlockOmitsExternalLinkWrapperWhenNoUrlConfigured(): void
     {
@@ -208,17 +218,10 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         $this->registry->unregister('product');
         $this->registry->register('product', $product);
 
-        $block = $this->layout->createBlock(
-            \Magento\Framework\View\Element\Template::class,
-            'garan.product.warranty-label.no-external-url.test'
-        );
-        $block->setTemplate('MageSuite_Garan::product/warranty-label.phtml');
-        $block->setData('view_model', \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class));
+        $modalHtml = $this->renderModal();
 
-        $html = $block->toHtml();
-
-        $this->assertStringContainsString('data-role="garan-voluntary-label-modal"', $html);
-        $this->assertStringNotContainsString('cs-voluntary-label-modal-link', $html);
+        $this->assertStringContainsString('data-role="garan-warranty-label-modal"', $modalHtml);
+        $this->assertStringNotContainsString('cs-garan-warranty-label-modal__link', $modalHtml);
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(
@@ -227,7 +230,7 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         as: 'product'
     )]
     #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/svg_template', 'garan-voluntary-label-rendering-test.svg', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductPageBlockRendersImageOverrideInsteadOfVoluntaryLabelSvgWhenOverrideSet(): void
     {
@@ -251,20 +254,19 @@ class WarrantyLabelRenderingTest extends \PHPUnit\Framework\TestCase
         $this->registry->unregister('product');
         $this->registry->register('product', $product);
 
-        $block = $this->layout->createBlock(
-            \Magento\Framework\View\Element\Template::class,
-            'garan.product.warranty-label.voluntary.override.test'
+        $triggerHtml = $this->renderTrigger();
+
+        $this->assertStringContainsString(
+            'data-mage-init=\'{"MageSuite_Garan/js/warranty-label-modal": {}}\'',
+            $triggerHtml
         );
-        $block->setTemplate('MageSuite_Garan::product/warranty-label.phtml');
-        $block->setData('view_model', \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class));
 
-        $html = $block->toHtml();
+        $modalHtml = $this->renderModal();
 
-        $this->assertStringContainsString('data-role="garan-voluntary-label-trigger"', $html);
-        $this->assertStringContainsString('data-role="garan-voluntary-label-modal"', $html);
-        $this->assertStringContainsString('cs-voluntary-label-modal__image', $html);
-        $this->assertStringContainsString('https://example.com/garan-voluntary-override.png', $html);
-        $this->assertStringContainsString('cs-voluntary-label-modal-link', $html);
-        $this->assertStringNotContainsString('<svg', $html);
+        $this->assertStringContainsString('data-role="garan-warranty-label-modal"', $modalHtml);
+        $this->assertStringContainsString('cs-garan-warranty-label-modal__image', $modalHtml);
+        $this->assertStringContainsString('https://example.com/garan-voluntary-override.png', $modalHtml);
+        $this->assertStringContainsString('cs-garan-warranty-label-modal__link', $modalHtml);
+        $this->assertStringNotContainsString('<svg', $modalHtml);
     }
 }

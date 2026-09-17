@@ -85,17 +85,27 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
         $this->registry->unregister('product');
         $this->registry->register('product', $product);
 
-        $block = $this->layout->createBlock(
-            \Magento\Framework\View\Element\Template::class,
-            'garan.product.warranty-label.pdp-design.test.' . uniqid()
-        );
-        $block->setTemplate('MageSuite_Garan::product/warranty-label.phtml');
-        $block->setData(
-            'view_model',
-            \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class)
-        );
+        $viewModel = \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\WarrantyLabel::class);
 
-        return $block->toHtml();
+        // Icon/headline are rendered by the parent label.phtml shell, shared across the warranty and
+        // notice sub-blocks - wire up a real child block the same way layout XML does, so getChildHtml()
+        // in the parent template resolves it.
+        $parentBlock = $this->layout->createBlock(
+            \Magento\Framework\View\Element\Template::class,
+            'garan.product.label.pdp-design.test.' . uniqid()
+        );
+        $parentBlock->setTemplate('MageSuite_Garan::product/label.phtml');
+        $parentBlock->setData('view_model', $viewModel);
+
+        $warrantyBlock = $this->layout->createBlock(
+            \Magento\Framework\View\Element\Template::class,
+            'garan.product.label.warranty.pdp-design.test.' . uniqid()
+        );
+        $warrantyBlock->setTemplate('MageSuite_Garan::product/label/warranty.phtml');
+        $warrantyBlock->setData('view_model', $viewModel);
+        $parentBlock->setChild('warranty', $warrantyBlock);
+
+        return $parentBlock->toHtml();
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
@@ -112,7 +122,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBuybox($product);
 
-        $this->assertStringContainsString('cs-warranty-label__icon', $html);
+        $this->assertStringContainsString('cs-garan-warranty-label__icon', $html);
         $this->assertStringContainsString('garan/garan-pdp-icon-test.png', $html);
         $this->assertStringContainsString('PDP Icon Shown Test', $html);
     }
@@ -128,7 +138,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBuybox($product);
 
-        $this->assertStringNotContainsString('cs-warranty-label__icon', $html);
+        $this->assertStringNotContainsString('cs-garan-warranty-label__icon', $html);
         $this->assertStringContainsString('PDP Icon Hidden Test', $html);
     }
 
@@ -144,7 +154,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBuybox($product);
 
-        $this->assertStringContainsString('cs-warranty-label__headline', $html);
+        $this->assertStringContainsString('cs-garan-warranty-label__headline', $html);
         $this->assertStringContainsString('Our Warranty Promise', $html);
         $this->assertStringContainsString('PDP Headline Shown Test', $html);
     }
@@ -161,7 +171,7 @@ class WarrantyLabelPdpDesignRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBuybox($product);
 
-        $this->assertStringNotContainsString('cs-warranty-label__headline', $html);
+        $this->assertStringNotContainsString('cs-garan-warranty-label__headline', $html);
         $this->assertStringContainsString('PDP Headline Hidden Test', $html);
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
-    <group id="legal_guarantee_notice" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
-        <label>Legal Guarantee Notice</label>
+    <group id="notice_label" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Notice Label</label>
         <field id="is_enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
             <label>Enabled</label>
             <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
@@ -10,8 +10,8 @@
         <field id="image" translate="label comment" type="image" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
             <label>Notice Image</label>
             <backend_model>MageSuite\Garan\Model\Config\Backend\WarrantyLabelImage</backend_model>
-            <upload_dir config="system/filesystem/media" scope_info="1">garan/legal_guarantee_notice</upload_dir>
-            <base_url type="media" scope_info="1">garan/legal_guarantee_notice</base_url>
+            <upload_dir config="system/filesystem/media" scope_info="1">garan/notice_label</upload_dir>
+            <base_url type="media" scope_info="1">garan/notice_label</base_url>
             <comment>Official harmonised EU legal guarantee notice artwork is not bundled with the module and must be provided by an administrator.</comment>
             <depends>
                 <field id="is_enabled">1</field>

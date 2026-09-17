@@ -26,9 +26,9 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.png', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.png', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_description', '1', 'store', 'default')]
     public function testProductViewPageShowsNoticeLabelInDetailsGroup(): void
     {
         $objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
@@ -39,15 +39,15 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
 
         $body = (string) $this->getResponse()->getBody();
 
-        $this->assertStringContainsString('cs-notice-label__image', $body);
-        $this->assertStringContainsString('garan/legal_guarantee_notice/notice.png', $body);
+        $this->assertStringContainsString('cs-garan-notice-label__image', $body);
+        $this->assertStringContainsString('garan/notice_label/notice.png', $body);
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
     #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.png', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.png', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_description', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductViewPageShowsBothBuyboxLabelAndNoticeSectionTogether(): void
     {
@@ -66,17 +66,17 @@ class ProductViewNoticeLabelTest extends \Magento\TestFramework\TestCase\Abstrac
 
         $body = (string) $this->getResponse()->getBody();
 
-        $this->assertStringContainsString('cs-warranty-label', $body);
+        $this->assertStringContainsString('cs-garan-warranty-label', $body);
         $this->assertStringContainsString('Combined Label Category', $body);
-        $this->assertStringContainsString('cs-notice-label__image', $body);
-        $this->assertStringContainsString('garan/legal_guarantee_notice/notice.png', $body);
+        $this->assertStringContainsString('cs-garan-notice-label__image', $body);
+        $this->assertStringContainsString('garan/notice_label/notice.png', $body);
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
     #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_buybox', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/buybox_link_text', 'Your Warranty Rights', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_buybox', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/buybox_link_text', 'Your Warranty Rights', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testProductViewPageRendersLegalGuaranteeNoticeBuyboxRightAfterWarrantyLabel(): void
     {

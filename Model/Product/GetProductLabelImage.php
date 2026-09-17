@@ -9,7 +9,7 @@ class GetProductLabelImage
     public function __construct(
         protected \Magento\Catalog\Api\ProductRepositoryInterface $productRepository,
         protected \MageSuite\Garan\Api\WarrantyLabelResolverInterface $warrantyLabelResolver,
-        protected \MageSuite\Garan\Model\VoluntaryLabel\SvgRenderer $svgRenderer,
+        protected \MageSuite\Garan\Model\WarrantyLabel\SvgRenderer $svgRenderer,
         protected \MageSuite\Garan\Helper\Configuration $configuration,
         protected \Magento\Framework\DataObjectFactory $dataObjectFactory
     ) {

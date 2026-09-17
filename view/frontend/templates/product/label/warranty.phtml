@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
+
+$viewModel = $block->getViewModel();
+
+if (!$viewModel->isVisibleOnProductPage()) {
+    return '';
+}
+
+$product = $viewModel->getCurrentProduct();
+
+if (!$product) {
+    return '';
+}
+
+$warrantyLabel = $viewModel->getWarrantyLabelForProduct((int)$product->getId());
+
+if (!$warrantyLabel) {
+    return '';
+}
+
+$hasWarrantyLabelModal = $viewModel->getWarrantyLabelImageOverrideUrl() !== null
+    || $viewModel->getWarrantyLabelSvg() !== null;
+$warrantyLabelTriggerAttribute = $hasWarrantyLabelModal
+    ? ' data-mage-init=\'{"MageSuite_Garan/js/warranty-label-modal": {}}\''
+    : '';
+
+$url = $warrantyLabel->getUrl();
+?>
+<?php if ($url): ?>
+<a class="cs-garan-warranty-label__link"
+   href="<?= $escaper->escapeUrl($url) ?>"
+   title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"<?= /* @noEscape */ $warrantyLabelTriggerAttribute ?>>
+    <span class="cs-garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+</a>
+<?php else: ?>
+<div class="cs-garan-warranty-label__link"
+     title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"<?= /* @noEscape */ $warrantyLabelTriggerAttribute ?>>
+    <span class="cs-garan-warranty-label__text"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></span>
+</div>
+<?php endif; ?>

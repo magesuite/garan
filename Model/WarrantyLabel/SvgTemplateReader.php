@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MageSuite\Garan\Model\VoluntaryLabel;
+namespace MageSuite\Garan\Model\WarrantyLabel;
 
 class SvgTemplateReader
 {
-    public const UPLOAD_DIR = '/garan/voluntary_label/';
+    public const UPLOAD_DIR = '/garan/warranty_label/';
 
     protected \Magento\Framework\Filesystem\Directory\ReadInterface $mediaDirectory;
 
@@ -22,7 +22,7 @@ class SvgTemplateReader
 
     public function read(?int $storeId = null): ?string
     {
-        $fileName = $this->configuration->getVoluntaryLabelTemplatePath($storeId);
+        $fileName = $this->configuration->getWarrantyLabelTemplatePath($storeId);
 
         if ($fileName === null) {
             return null;

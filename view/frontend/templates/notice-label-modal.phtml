@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\NoticeLabel $viewModel */
+$viewModel = $block->getViewModel();
+
+if (!$viewModel->isEnabled()) {
+    return '';
+}
+
+$imageUrl = $viewModel->getImageUrl();
+
+if (!$imageUrl) {
+    return '';
+}
+
+$externalUrl = $viewModel->getExternalUrl();
+?>
+<div class="cs-garan-notice-label-modal" data-role="garan-notice-modal">
+    <?php if ($externalUrl): ?>
+    <a class="cs-garan-notice-label-modal__link" href="<?= $escaper->escapeUrl($externalUrl) ?>" target="_blank" rel="noopener">
+    <?php endif; ?>
+        <img class="cs-garan-notice-label-modal__image"
+             src="<?= $escaper->escapeUrl($imageUrl) ?>"
+             alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"/>
+    <?php if ($externalUrl): ?>
+    </a>
+    <?php endif; ?>
+</div>

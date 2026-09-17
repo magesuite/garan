@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MageSuite\Garan\Block\Email;
 
-class LegalGuaranteeNotice extends \Magento\Framework\View\Element\Template
+class NoticeLabel extends \Magento\Framework\View\Element\Template
 {
     public function __construct(
         \Magento\Framework\View\Element\Template\Context $context,

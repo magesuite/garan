@@ -8,15 +8,17 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
 {
     public const PDP_ICON_MEDIA_PATH = 'garan/';
 
+    protected array $warrantyLabelSvgCache = [];
+
     public function __construct(
         protected \MageSuite\Garan\Api\WarrantyLabelResolverInterface $warrantyLabelResolver,
         protected \MageSuite\Garan\Model\WarrantyLabel\OrderItemSnapshot $orderItemSnapshot,
         protected \MageSuite\Garan\Helper\Configuration $configuration,
         protected \Magento\Framework\Registry $registry,
-        protected \MageSuite\Garan\Model\VoluntaryLabel\SvgRenderer $voluntaryLabelSvgRenderer,
+        protected \MageSuite\Garan\Model\WarrantyLabel\SvgRenderer $warrantyLabelSvgRenderer,
         protected \Magento\Store\Model\StoreManagerInterface $storeManager,
         protected \MageSuite\Garan\Model\Product\ImageOverrideUrlResolver $imageOverrideUrlResolver,
-        protected \MageSuite\Garan\ViewModel\LegalGuaranteeNotice $legalGuaranteeNotice
+        protected \MageSuite\Garan\ViewModel\NoticeLabel $noticeLabel
     ) {
     }
 
@@ -75,27 +77,27 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
         return $this->configuration->getPdpHeadline($storeId);
     }
 
-    public function isLegalGuaranteeNoticeVisibleInBuybox(?int $storeId = null): bool
+    public function isNoticeLabelVisibleInBuybox(?int $storeId = null): bool
     {
-        return $this->configuration->isLegalGuaranteeNoticeVisibleInBuybox($storeId);
+        return $this->configuration->isNoticeLabelVisibleInBuybox($storeId);
     }
 
-    public function getLegalGuaranteeNoticeBuyboxLinkText(?int $storeId = null): ?string
+    public function getNoticeLabelBuyboxLinkText(?int $storeId = null): ?string
     {
-        return $this->configuration->getLegalGuaranteeNoticeBuyboxLinkText($storeId);
+        return $this->configuration->getNoticeLabelBuyboxLinkText($storeId);
     }
 
-    public function getLegalGuaranteeNoticeImageUrl(?int $storeId = null): ?string
+    public function getNoticeLabelImageUrl(?int $storeId = null): ?string
     {
-        return $this->legalGuaranteeNotice->getImageUrl($storeId);
+        return $this->noticeLabel->getImageUrl($storeId);
     }
 
-    public function getLegalGuaranteeNoticeExternalUrl(?int $storeId = null): ?string
+    public function getNoticeLabelExternalUrl(?int $storeId = null): ?string
     {
-        return $this->legalGuaranteeNotice->getExternalUrl($storeId);
+        return $this->noticeLabel->getExternalUrl($storeId);
     }
 
-    public function getVoluntaryLabelSvg(): ?string
+    public function getWarrantyLabelSvg(): ?string
     {
         $product = $this->getCurrentProduct();
 
@@ -103,16 +105,25 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
             return null;
         }
 
-        $warrantyLabel = $this->getWarrantyLabelForProduct((int)$product->getId());
+        $productId = (int)$product->getId();
 
-        if (!$warrantyLabel) {
-            return null;
+        // The trigger and its modal are rendered by two separate blocks (the modal moved to
+        // before.body.end so its inline SVG/base64-font payload doesn't sit ahead of the page's real
+        // content) - both call this method, so memoize per product to avoid rendering the SVG twice.
+        if (array_key_exists($productId, $this->warrantyLabelSvgCache)) {
+            return $this->warrantyLabelSvgCache[$productId];
         }
 
-        return $this->voluntaryLabelSvgRenderer->render($product, $warrantyLabel);
+        $warrantyLabel = $this->getWarrantyLabelForProduct($productId);
+
+        if (!$warrantyLabel) {
+            return $this->warrantyLabelSvgCache[$productId] = null;
+        }
+
+        return $this->warrantyLabelSvgCache[$productId] = $this->warrantyLabelSvgRenderer->render($product, $warrantyLabel);
     }
 
-    public function getVoluntaryLabelImageOverrideUrl(): ?string
+    public function getWarrantyLabelImageOverrideUrl(): ?string
     {
         $product = $this->getCurrentProduct();
 
@@ -123,9 +134,9 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
         return $this->imageOverrideUrlResolver->resolve($product);
     }
 
-    public function getVoluntaryLabelExternalUrl(?int $storeId = null): ?string
+    public function getWarrantyLabelExternalUrl(?int $storeId = null): ?string
     {
-        return $this->configuration->getVoluntaryLabelExternalUrl($storeId);
+        return $this->configuration->getWarrantyLabelExternalUrl($storeId);
     }
 
     public function getWarrantyLabelForOrderItem(

@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
+
+$viewModel = $block->getViewModel();
+
+$warrantyHtml = $block->getChildHtml('warranty');
+$noticeHtml = $block->getChildHtml('notice');
+
+if ($warrantyHtml === '' && $noticeHtml === '') {
+    return '';
+}
+
+$pdpIconUrl = $viewModel->getPdpIconUrl();
+$pdpHeadline = $viewModel->getPdpHeadline();
+?>
+<div class="cs-garan-warranty-label">
+    <div class="cs-garan-warranty-label__content">
+        <?php if ($pdpIconUrl): ?>
+            <img class="cs-garan-warranty-label__icon"
+                 src="<?= $escaper->escapeUrl($pdpIconUrl) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr((string) $pdpHeadline) ?>"/>
+        <?php endif; ?>
+        <div class="cs-garan-warranty-label__label">
+            <?php if ($pdpHeadline): ?>
+                <span class="cs-garan-warranty-label__headline"><?= $escaper->escapeHtml($pdpHeadline) ?></span>
+            <?php endif; ?>
+            <?= /* @noEscape */ $warrantyHtml ?>
+            <?= /* @noEscape */ $noticeHtml ?>
+        </div>
+    </div>
+</div>

@@ -6,7 +6,7 @@ namespace MageSuite\Garan\Test\Integration\Block\Email;
 
 #[\Magento\TestFramework\Fixture\DbIsolation(true)]
 #[\Magento\TestFramework\Fixture\AppArea('frontend')]
-class LegalGuaranteeNoticeRenderingTest extends \PHPUnit\Framework\TestCase
+class NoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
 {
     protected ?\Magento\Framework\View\LayoutInterface $layout = null;
 
@@ -20,14 +20,14 @@ class LegalGuaranteeNoticeRenderingTest extends \PHPUnit\Framework\TestCase
     protected function renderBlock(int $orderId): string
     {
         $block = $this->layout->createBlock(
-            \MageSuite\Garan\Block\Email\LegalGuaranteeNotice::class,
-            'garan.email.legal-guarantee-notice.test.' . uniqid()
+            \MageSuite\Garan\Block\Email\NoticeLabel::class,
+            'garan.email.notice-label.test.' . uniqid()
         );
-        $block->setTemplate('MageSuite_Garan::email/legal-guarantee-notice.phtml');
+        $block->setTemplate('MageSuite_Garan::email/notice-label.phtml');
         $block->setData('order_id', $orderId);
         $block->setData(
             'view_model',
-            \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\LegalGuaranteeNotice::class)
+            \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\NoticeLabel::class)
         );
 
         return $block->toHtml();
@@ -55,10 +55,10 @@ class LegalGuaranteeNoticeRenderingTest extends \PHPUnit\Framework\TestCase
         ['sku' => 'garan-legal-guarantee-notice-email-product'],
         as: 'product'
     )]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config(
-        'garan/legal_guarantee_notice/external_url',
+        'garan/notice_label/external_url',
         'https://europa.eu/youreurope/guarantees',
         'store',
         'default'
@@ -69,9 +69,9 @@ class LegalGuaranteeNoticeRenderingTest extends \PHPUnit\Framework\TestCase
 
         $html = $this->renderBlock((int) $order->getEntityId());
 
-        $this->assertStringContainsString('cs-legal-guarantee-notice', $html);
+        $this->assertStringContainsString('cs-garan-notice-label', $html);
         $this->assertStringContainsString('>Your legal guarantee rights<', $html);
-        $this->assertStringContainsString('garan/legal_guarantee_notice/notice.svg', $html);
+        $this->assertStringContainsString('garan/notice_label/notice.svg', $html);
         $this->assertStringContainsString('href="https://europa.eu/youreurope/guarantees"', $html);
     }
 
@@ -80,8 +80,8 @@ class LegalGuaranteeNoticeRenderingTest extends \PHPUnit\Framework\TestCase
         ['sku' => 'garan-legal-guarantee-notice-email-disabled-product'],
         as: 'product'
     )]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '0', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '0', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
     public function testRendersNothingWhenDisabled(): void
     {
         $order = $this->placeOrder();
@@ -99,9 +99,9 @@ class LegalGuaranteeNoticeRenderingTest extends \PHPUnit\Framework\TestCase
         ['sku' => 'garan-legal-guarantee-notice-email-surface-disabled-product'],
         as: 'product'
     )]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_email', '0', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_email', '0', 'store', 'default')]
     public function testRendersNothingWhenEmailSurfaceDisabled(): void
     {
         $order = $this->placeOrder();

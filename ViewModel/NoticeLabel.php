@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace MageSuite\Garan\ViewModel;
 
-class LegalGuaranteeNotice implements \Magento\Framework\View\Element\Block\ArgumentInterface
+class NoticeLabel implements \Magento\Framework\View\Element\Block\ArgumentInterface
 {
-    public const IMAGE_MEDIA_PATH = 'garan/legal_guarantee_notice/';
+    public const IMAGE_MEDIA_PATH = 'garan/notice_label/';
 
     public function __construct(
         protected \MageSuite\Garan\Helper\Configuration $configuration,
@@ -16,12 +16,12 @@ class LegalGuaranteeNotice implements \Magento\Framework\View\Element\Block\Argu
 
     public function isEnabled(?int $storeId = null): bool
     {
-        return $this->configuration->isLegalGuaranteeNoticeEnabled($storeId);
+        return $this->configuration->isNoticeLabelEnabled($storeId);
     }
 
     public function getImageUrl(?int $storeId = null): ?string
     {
-        $image = $this->configuration->getLegalGuaranteeNoticeImage($storeId);
+        $image = $this->configuration->getNoticeLabelImage($storeId);
 
         if (!$image) {
             return null;
@@ -35,26 +35,26 @@ class LegalGuaranteeNotice implements \Magento\Framework\View\Element\Block\Argu
 
     public function getExternalUrl(?int $storeId = null): ?string
     {
-        return $this->configuration->getLegalGuaranteeNoticeExternalUrl($storeId);
+        return $this->configuration->getNoticeLabelExternalUrl($storeId);
     }
 
     public function isVisibleInDescription(?int $storeId = null): bool
     {
-        return $this->configuration->isLegalGuaranteeNoticeVisibleInDescription($storeId);
+        return $this->configuration->isNoticeLabelVisibleInDescription($storeId);
     }
 
     public function isVisibleInTopBar(?int $storeId = null): bool
     {
-        return $this->configuration->isLegalGuaranteeNoticeVisibleInTopBar($storeId);
+        return $this->configuration->isNoticeLabelVisibleInTopBar($storeId);
     }
 
     public function isVisibleInCheckout(?int $storeId = null): bool
     {
-        return $this->configuration->isLegalGuaranteeNoticeVisibleInCheckout($storeId);
+        return $this->configuration->isNoticeLabelVisibleInCheckout($storeId);
     }
 
     public function isVisibleInEmail(?int $storeId = null): bool
     {
-        return $this->configuration->isLegalGuaranteeNoticeVisibleInEmail($storeId);
+        return $this->configuration->isNoticeLabelVisibleInEmail($storeId);
     }
 }

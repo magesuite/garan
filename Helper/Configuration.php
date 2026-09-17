@@ -7,22 +7,22 @@ namespace MageSuite\Garan\Helper;
 class Configuration
 {
     public const XML_PATH_IS_ENABLED = 'garan/general/is_enabled';
-    public const XML_PATH_SHOW_ON_PRODUCT_PAGE = 'garan/voluntary_label/show_on_product_page';
-    public const XML_PATH_SHOW_IN_CART = 'garan/voluntary_label/show_in_cart';
-    public const XML_PATH_SHOW_IN_EMAIL = 'garan/voluntary_label/show_in_email';
-    public const XML_PATH_VOLUNTARY_LABEL_TEMPLATE = 'garan/voluntary_label/svg_template';
-    public const XML_PATH_VOLUNTARY_LABEL_IDENTIFIER_ATTRIBUTE = 'garan/voluntary_label/identifier_attribute';
-    public const XML_PATH_VOLUNTARY_LABEL_BRAND_ATTRIBUTE = 'garan/voluntary_label/brand_attribute';
-    public const XML_PATH_VOLUNTARY_LABEL_EXTERNAL_URL = 'garan/voluntary_label/external_url';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_ENABLED = 'garan/legal_guarantee_notice/is_enabled';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_IMAGE = 'garan/legal_guarantee_notice/image';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_EXTERNAL_URL = 'garan/legal_guarantee_notice/external_url';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_BUYBOX = 'garan/legal_guarantee_notice/show_in_buybox';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_BUYBOX_LINK_TEXT = 'garan/legal_guarantee_notice/buybox_link_text';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_DESCRIPTION = 'garan/legal_guarantee_notice/show_in_description';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_TOP_BAR = 'garan/legal_guarantee_notice/show_in_top_bar';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_CHECKOUT = 'garan/legal_guarantee_notice/show_in_checkout';
-    public const XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_EMAIL = 'garan/legal_guarantee_notice/show_in_email';
+    public const XML_PATH_SHOW_ON_PRODUCT_PAGE = 'garan/warranty_label/show_on_product_page';
+    public const XML_PATH_SHOW_IN_CART = 'garan/warranty_label/show_in_cart';
+    public const XML_PATH_SHOW_IN_EMAIL = 'garan/warranty_label/show_in_email';
+    public const XML_PATH_WARRANTY_LABEL_TEMPLATE = 'garan/warranty_label/svg_template';
+    public const XML_PATH_WARRANTY_LABEL_IDENTIFIER_ATTRIBUTE = 'garan/warranty_label/identifier_attribute';
+    public const XML_PATH_WARRANTY_LABEL_BRAND_ATTRIBUTE = 'garan/warranty_label/brand_attribute';
+    public const XML_PATH_WARRANTY_LABEL_EXTERNAL_URL = 'garan/warranty_label/external_url';
+    public const XML_PATH_NOTICE_LABEL_ENABLED = 'garan/notice_label/is_enabled';
+    public const XML_PATH_NOTICE_LABEL_IMAGE = 'garan/notice_label/image';
+    public const XML_PATH_NOTICE_LABEL_EXTERNAL_URL = 'garan/notice_label/external_url';
+    public const XML_PATH_NOTICE_LABEL_SHOW_IN_BUYBOX = 'garan/notice_label/show_in_buybox';
+    public const XML_PATH_NOTICE_LABEL_BUYBOX_LINK_TEXT = 'garan/notice_label/buybox_link_text';
+    public const XML_PATH_NOTICE_LABEL_SHOW_IN_DESCRIPTION = 'garan/notice_label/show_in_description';
+    public const XML_PATH_NOTICE_LABEL_SHOW_IN_TOP_BAR = 'garan/notice_label/show_in_top_bar';
+    public const XML_PATH_NOTICE_LABEL_SHOW_IN_CHECKOUT = 'garan/notice_label/show_in_checkout';
+    public const XML_PATH_NOTICE_LABEL_SHOW_IN_EMAIL = 'garan/notice_label/show_in_email';
     public const XML_PATH_PDP_ICON = 'garan/pdp_design/icon';
     public const XML_PATH_PDP_HEADLINE = 'garan/pdp_design/headline';
 
@@ -67,10 +67,10 @@ class Configuration
         );
     }
 
-    public function getVoluntaryLabelTemplatePath(?int $storeId = null): ?string
+    public function getWarrantyLabelTemplatePath(?int $storeId = null): ?string
     {
         $value = $this->scopeConfig->getValue(
-            self::XML_PATH_VOLUNTARY_LABEL_TEMPLATE,
+            self::XML_PATH_WARRANTY_LABEL_TEMPLATE,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
@@ -78,28 +78,28 @@ class Configuration
         return $value !== null && $value !== '' ? (string)$value : null;
     }
 
-    public function getVoluntaryLabelIdentifierAttributeCode(?int $storeId = null): string
+    public function getWarrantyLabelIdentifierAttributeCode(?int $storeId = null): string
     {
         return (string)$this->scopeConfig->getValue(
-            self::XML_PATH_VOLUNTARY_LABEL_IDENTIFIER_ATTRIBUTE,
+            self::XML_PATH_WARRANTY_LABEL_IDENTIFIER_ATTRIBUTE,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
     }
 
-    public function getVoluntaryLabelBrandAttributeCode(?int $storeId = null): string
+    public function getWarrantyLabelBrandAttributeCode(?int $storeId = null): string
     {
         return (string)$this->scopeConfig->getValue(
-            self::XML_PATH_VOLUNTARY_LABEL_BRAND_ATTRIBUTE,
+            self::XML_PATH_WARRANTY_LABEL_BRAND_ATTRIBUTE,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
     }
 
-    public function getVoluntaryLabelExternalUrl(?int $storeId = null): ?string
+    public function getWarrantyLabelExternalUrl(?int $storeId = null): ?string
     {
         $value = $this->scopeConfig->getValue(
-            self::XML_PATH_VOLUNTARY_LABEL_EXTERNAL_URL,
+            self::XML_PATH_WARRANTY_LABEL_EXTERNAL_URL,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
@@ -107,19 +107,19 @@ class Configuration
         return $value !== null && $value !== '' ? (string)$value : null;
     }
 
-    public function isLegalGuaranteeNoticeEnabled(?int $storeId = null): bool
+    public function isNoticeLabelEnabled(?int $storeId = null): bool
     {
         return $this->scopeConfig->isSetFlag(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_ENABLED,
+            self::XML_PATH_NOTICE_LABEL_ENABLED,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
     }
 
-    public function getLegalGuaranteeNoticeImage(?int $storeId = null): ?string
+    public function getNoticeLabelImage(?int $storeId = null): ?string
     {
         $value = $this->scopeConfig->getValue(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_IMAGE,
+            self::XML_PATH_NOTICE_LABEL_IMAGE,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
@@ -127,10 +127,10 @@ class Configuration
         return $value !== null && $value !== '' ? (string)$value : null;
     }
 
-    public function getLegalGuaranteeNoticeExternalUrl(?int $storeId = null): ?string
+    public function getNoticeLabelExternalUrl(?int $storeId = null): ?string
     {
         $value = $this->scopeConfig->getValue(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_EXTERNAL_URL,
+            self::XML_PATH_NOTICE_LABEL_EXTERNAL_URL,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
@@ -138,19 +138,19 @@ class Configuration
         return $value !== null && $value !== '' ? (string)$value : null;
     }
 
-    public function isLegalGuaranteeNoticeVisibleInBuybox(?int $storeId = null): bool
+    public function isNoticeLabelVisibleInBuybox(?int $storeId = null): bool
     {
-        return $this->isLegalGuaranteeNoticeEnabled($storeId) && $this->scopeConfig->isSetFlag(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_BUYBOX,
+        return $this->isNoticeLabelEnabled($storeId) && $this->scopeConfig->isSetFlag(
+            self::XML_PATH_NOTICE_LABEL_SHOW_IN_BUYBOX,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
     }
 
-    public function getLegalGuaranteeNoticeBuyboxLinkText(?int $storeId = null): ?string
+    public function getNoticeLabelBuyboxLinkText(?int $storeId = null): ?string
     {
         $value = $this->scopeConfig->getValue(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_BUYBOX_LINK_TEXT,
+            self::XML_PATH_NOTICE_LABEL_BUYBOX_LINK_TEXT,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
@@ -158,37 +158,37 @@ class Configuration
         return $value !== null && $value !== '' ? (string)$value : null;
     }
 
-    public function isLegalGuaranteeNoticeVisibleInDescription(?int $storeId = null): bool
+    public function isNoticeLabelVisibleInDescription(?int $storeId = null): bool
     {
-        return $this->isLegalGuaranteeNoticeEnabled($storeId) && $this->scopeConfig->isSetFlag(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_DESCRIPTION,
+        return $this->isNoticeLabelEnabled($storeId) && $this->scopeConfig->isSetFlag(
+            self::XML_PATH_NOTICE_LABEL_SHOW_IN_DESCRIPTION,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
     }
 
-    public function isLegalGuaranteeNoticeVisibleInTopBar(?int $storeId = null): bool
+    public function isNoticeLabelVisibleInTopBar(?int $storeId = null): bool
     {
-        return $this->isLegalGuaranteeNoticeEnabled($storeId) && $this->scopeConfig->isSetFlag(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_TOP_BAR,
+        return $this->isNoticeLabelEnabled($storeId) && $this->scopeConfig->isSetFlag(
+            self::XML_PATH_NOTICE_LABEL_SHOW_IN_TOP_BAR,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
     }
 
-    public function isLegalGuaranteeNoticeVisibleInCheckout(?int $storeId = null): bool
+    public function isNoticeLabelVisibleInCheckout(?int $storeId = null): bool
     {
-        return $this->isLegalGuaranteeNoticeEnabled($storeId) && $this->scopeConfig->isSetFlag(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_CHECKOUT,
+        return $this->isNoticeLabelEnabled($storeId) && $this->scopeConfig->isSetFlag(
+            self::XML_PATH_NOTICE_LABEL_SHOW_IN_CHECKOUT,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );
     }
 
-    public function isLegalGuaranteeNoticeVisibleInEmail(?int $storeId = null): bool
+    public function isNoticeLabelVisibleInEmail(?int $storeId = null): bool
     {
-        return $this->isLegalGuaranteeNoticeEnabled($storeId) && $this->scopeConfig->isSetFlag(
-            self::XML_PATH_LEGAL_GUARANTEE_NOTICE_SHOW_IN_EMAIL,
+        return $this->isNoticeLabelEnabled($storeId) && $this->scopeConfig->isSetFlag(
+            self::XML_PATH_NOTICE_LABEL_SHOW_IN_EMAIL,
             \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
             $storeId
         );

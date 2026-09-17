@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace MageSuite\Garan\Model\VoluntaryLabel;
+namespace MageSuite\Garan\Model\WarrantyLabel;
 
 class SvgRenderer
 {
     public function __construct(
-        protected \MageSuite\Garan\Model\VoluntaryLabel\SvgTemplateReader $svgTemplateReader,
+        protected \MageSuite\Garan\Model\WarrantyLabel\SvgTemplateReader $svgTemplateReader,
         protected \MageSuite\Garan\Model\Product\AttributeValueResolver $attributeValueResolver,
         protected \MageSuite\Garan\Helper\Configuration $configuration,
         protected \Magento\Framework\Escaper $escaper,
-        protected \MageSuite\Garan\Model\VoluntaryLabel\FontEmbedder $fontEmbedder
+        protected \MageSuite\Garan\Model\WarrantyLabel\FontEmbedder $fontEmbedder
     ) {
     }
 
@@ -48,19 +48,15 @@ class SvgRenderer
 
     protected function replaceIdentifier(string $svg, \Magento\Catalog\Api\Data\ProductInterface $product, ?int $storeId): string
     {
-        $attributeCode = $this->configuration->getVoluntaryLabelIdentifierAttributeCode($storeId);
+        $attributeCode = $this->configuration->getWarrantyLabelIdentifierAttributeCode($storeId);
         $value = $this->attributeValueResolver->resolve($product, $attributeCode) ?? '';
 
         return str_replace('Model identifier', $this->escaper->escapeHtml($value), $svg);
     }
 
-    // Matches the "Brand/Trademark" placeholder's <text> node by its transform attribute rather than the
-    // serialized markup: svg-sanitize (run on every uploaded template) reformats whitespace between the
-    // element's child <tspan> tags, so a verbatim string match against the original markup silently stops
-    // matching once the template has gone through the sanitizer.
     protected function replaceBrand(string $svg, \Magento\Catalog\Api\Data\ProductInterface $product, ?int $storeId): string
     {
-        $attributeCode = $this->configuration->getVoluntaryLabelBrandAttributeCode($storeId);
+        $attributeCode = $this->configuration->getWarrantyLabelBrandAttributeCode($storeId);
         $value = $this->attributeValueResolver->resolve($product, $attributeCode) ?? '';
 
         return $this->replaceTextNodeContent($svg, 'translate(6.32 74.52)', $value) ?? $svg;

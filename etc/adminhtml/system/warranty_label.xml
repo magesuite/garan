@@ -1,12 +1,12 @@
 <?xml version="1.0"?>
 <include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
-    <group id="voluntary_label" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
-        <label>Voluntary Label</label>
+    <group id="warranty_label" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Warranty Label</label>
         <field id="svg_template" translate="label comment" type="image" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
             <label>Label Template (SVG)</label>
-            <backend_model>MageSuite\Garan\Model\Config\Backend\VoluntaryLabelSvgTemplate</backend_model>
-            <upload_dir config="system/filesystem/media" scope_info="1">garan/voluntary_label</upload_dir>
-            <base_url type="media" scope_info="1">garan/voluntary_label</base_url>
+            <backend_model>MageSuite\Garan\Model\Config\Backend\WarrantyLabelSvgTemplate</backend_model>
+            <upload_dir config="system/filesystem/media" scope_info="1">garan/warranty_label</upload_dir>
+            <base_url type="media" scope_info="1">garan/warranty_label</base_url>
             <comment>Official EU / national voluntary warranty label artwork (SVG) is not bundled with the module and must be provided by an administrator. Used as the label's popup artwork whenever the product has no image override set.</comment>
             <depends>
                 <field id="general/is_enabled">1</field>

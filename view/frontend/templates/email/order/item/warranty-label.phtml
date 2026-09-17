@@ -24,6 +24,6 @@ if (!$warrantyLabel) {
     return '';
 }
 ?>
-<p class="cs-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
+<p class="cs-garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
     <a href="<?= $escaper->escapeUrl($block->getUrl('garan/product/label', ['id' => (int) $orderItem->getProductId()])) ?>" target="_blank"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></a>
 </p>

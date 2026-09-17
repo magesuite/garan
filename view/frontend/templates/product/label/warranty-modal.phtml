@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
+
+$viewModel = $block->getViewModel();
+
+if (!$viewModel->isVisibleOnProductPage()) {
+    return '';
+}
+
+$product = $viewModel->getCurrentProduct();
+
+if (!$product) {
+    return '';
+}
+
+$warrantyLabel = $viewModel->getWarrantyLabelForProduct((int)$product->getId());
+
+if (!$warrantyLabel) {
+    return '';
+}
+
+$warrantyLabelImageOverrideUrl = $viewModel->getWarrantyLabelImageOverrideUrl();
+$warrantyLabelSvg = $warrantyLabelImageOverrideUrl === null ? $viewModel->getWarrantyLabelSvg() : null;
+
+if ($warrantyLabelImageOverrideUrl === null && $warrantyLabelSvg === null) {
+    return '';
+}
+
+$warrantyLabelExternalUrl = $viewModel->getWarrantyLabelExternalUrl();
+?>
+<div class="cs-garan-warranty-label-modal" data-role="garan-warranty-label-modal">
+    <?php if ($warrantyLabelExternalUrl): ?>
+    <a class="cs-garan-warranty-label-modal__link" href="<?= $escaper->escapeUrl($warrantyLabelExternalUrl) ?>" target="_blank" rel="noopener">
+    <?php endif; ?>
+        <?php if ($warrantyLabelImageOverrideUrl !== null): ?>
+            <img src="<?= $escaper->escapeUrl($warrantyLabelImageOverrideUrl) ?>"
+                 alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"
+                 class="cs-garan-warranty-label-modal__image"/>
+        <?php else: ?>
+            <?= /* @noEscape */ $warrantyLabelSvg ?>
+        <?php endif; ?>
+    <?php if ($warrantyLabelExternalUrl): ?>
+    </a>
+    <?php endif; ?>
+</div>

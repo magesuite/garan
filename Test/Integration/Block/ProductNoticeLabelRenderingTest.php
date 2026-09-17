@@ -26,17 +26,17 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
         $block->setTemplate('MageSuite_Garan::product/notice-label.phtml');
         $block->setData(
             'view_model',
-            \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\LegalGuaranteeNotice::class)
+            \Magento\TestFramework\Helper\Bootstrap::getObjectManager()->get(\MageSuite\Garan\ViewModel\NoticeLabel::class)
         );
 
         return $block->toHtml();
     }
 
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_description', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config(
-        'garan/legal_guarantee_notice/external_url',
+        'garan/notice_label/external_url',
         'https://europa.eu/youreurope/guarantees',
         'store',
         'default'
@@ -45,38 +45,38 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
     {
         $html = $this->renderBlock();
 
-        $this->assertStringContainsString('cs-notice-label__image', $html);
-        $this->assertStringContainsString('garan/legal_guarantee_notice/notice.svg', $html);
+        $this->assertStringContainsString('cs-garan-notice-label__image', $html);
+        $this->assertStringContainsString('garan/notice_label/notice.svg', $html);
         $this->assertStringContainsString('<a href="https://europa.eu/youreurope/guarantees" target="_blank" rel="noopener">', $html);
     }
 
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_description', '1', 'store', 'default')]
     public function testOmitsLinkWrapperWhenNoExternalUrlConfigured(): void
     {
         $html = $this->renderBlock();
 
-        $this->assertStringContainsString('cs-notice-label__image', $html);
+        $this->assertStringContainsString('cs-garan-notice-label__image', $html);
         $this->assertStringNotContainsString('<a ', $html);
     }
 
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '0', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '0', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
     public function testRendersNothingWhenDisabled(): void
     {
         $this->assertSame('', $this->renderBlock());
     }
 
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
     public function testRendersNothingWhenNoImageConfigured(): void
     {
         $this->assertSame('', $this->renderBlock());
     }
 
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/image', 'notice.svg', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/legal_guarantee_notice/show_in_description', '0', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_description', '0', 'store', 'default')]
     public function testRendersNothingWhenShowInDescriptionDisabled(): void
     {
         $this->assertSame('', $this->renderBlock());

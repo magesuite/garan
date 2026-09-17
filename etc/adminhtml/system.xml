@@ -16,8 +16,8 @@
                     <comment>Enable or disable the per-product warranty label across the storefront (product page, cart) and order confirmation emails.</comment>
                 </field>
             </group>
-            <include path="MageSuite_Garan::system/voluntary_label.xml"/>
-            <include path="MageSuite_Garan::system/legal_guarantee_notice.xml"/>
+            <include path="MageSuite_Garan::system/warranty_label.xml"/>
+            <include path="MageSuite_Garan::system/notice_label.xml"/>
             <include path="MageSuite_Garan::system/pdp_design.xml"/>
         </section>
     </system>

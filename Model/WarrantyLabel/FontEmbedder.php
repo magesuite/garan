@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MageSuite\Garan\Model\VoluntaryLabel;
+namespace MageSuite\Garan\Model\WarrantyLabel;
 
 class FontEmbedder
 {
+    protected const string CACHE_KEY = 'garan_warranty_label_font_face_css';
     protected const string SOURCE_DIRECTORY = 'view/frontend/web/fonts/inter/';
 
     protected const array FONT_FACES = [
@@ -25,13 +26,14 @@ class FontEmbedder
     public function __construct(
         protected \Magento\Framework\Filesystem\Driver\File $fileDriver,
         protected \Psr\Log\LoggerInterface $logger,
-        protected \Magento\Framework\Component\ComponentRegistrarInterface $componentRegistrar
+        protected \Magento\Framework\Component\ComponentRegistrarInterface $componentRegistrar,
+        protected \Magento\Framework\App\CacheInterface $cache
     ) {
     }
 
     public function embed(string $svg): string
     {
-        $fontFaceCss = $this->buildFontFaceCss();
+        $fontFaceCss = $this->getFontFaceCss();
 
         if ($fontFaceCss === '') {
             return $svg;
@@ -40,6 +42,21 @@ class FontEmbedder
         $result = preg_replace('/(<svg[^>]*>)/', '$1<style>' . $fontFaceCss . '</style>', $svg, 1);
 
         return $result ?? $svg;
+    }
+
+    protected function getFontFaceCss(): string
+    {
+        $cached = $this->cache->load(self::CACHE_KEY);
+
+        if ($cached !== false) {
+            return $cached;
+        }
+
+        $fontFaceCss = $this->buildFontFaceCss();
+
+        $this->cache->save($fontFaceCss, self::CACHE_KEY, [], null);
+
+        return $fontFaceCss;
     }
 
     protected function buildFontFaceCss(): string

@@ -3,7 +3,7 @@
     <type name="Magento\Checkout\Model\CompositeConfigProvider">
         <arguments>
             <argument name="configProviders" xsi:type="array">
-                <item name="garan_legal_guarantee_notice" xsi:type="object">MageSuite\Garan\Model\Checkout\ConfigProvider</item>
+                <item name="garan_notice_label" xsi:type="object">MageSuite\Garan\Model\Checkout\ConfigProvider</item>
             </argument>
         </arguments>
     </type>

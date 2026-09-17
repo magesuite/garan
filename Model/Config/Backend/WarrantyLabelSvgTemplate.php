@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace MageSuite\Garan\Model\Config\Backend;
 
-class VoluntaryLabelSvgTemplate extends \Magento\Config\Model\Config\Backend\Image
+class WarrantyLabelSvgTemplate extends \Magento\Config\Model\Config\Backend\Image
 {
     public function __construct(
         \Magento\Framework\Model\Context $context,

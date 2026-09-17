@@ -11,12 +11,12 @@
                                     <item name="children" xsi:type="array">
                                         <item name="summary" xsi:type="array">
                                             <item name="children" xsi:type="array">
-                                                <item name="garan-legal-guarantee-notice" xsi:type="array">
+                                                <item name="garan-notice-label" xsi:type="array">
                                                     <item name="sortOrder" xsi:type="string">18</item>
-                                                    <item name="component" xsi:type="string">MageSuite_Garan/js/view/checkout/legal-guarantee-notice</item>
-                                                    <item name="displayArea" xsi:type="string">garan-legal-guarantee-notice</item>
+                                                    <item name="component" xsi:type="string">MageSuite_Garan/js/view/checkout/notice-label</item>
+                                                    <item name="displayArea" xsi:type="string">garan-notice-label</item>
                                                     <item name="config" xsi:type="array">
-                                                        <item name="template" xsi:type="string">MageSuite_Garan/checkout/legal-guarantee-notice</item>
+                                                        <item name="template" xsi:type="string">MageSuite_Garan/checkout/notice-label</item>
                                                     </item>
                                                 </item>
                                             </item>

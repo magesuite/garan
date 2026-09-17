@@ -7,17 +7,17 @@ namespace MageSuite\Garan\Model\Checkout;
 class ConfigProvider implements \Magento\Checkout\Model\ConfigProviderInterface
 {
     public function __construct(
-        protected \MageSuite\Garan\ViewModel\LegalGuaranteeNotice $legalGuaranteeNotice
+        protected \MageSuite\Garan\ViewModel\NoticeLabel $noticeLabel
     ) {
     }
 
     public function getConfig(): array
     {
         return [
-            'garanLegalGuaranteeNotice' => [
-                'enabled' => $this->legalGuaranteeNotice->isEnabled() && $this->legalGuaranteeNotice->isVisibleInCheckout(),
-                'imageUrl' => $this->legalGuaranteeNotice->getImageUrl(),
-                'externalUrl' => $this->legalGuaranteeNotice->getExternalUrl(),
+            'garanNoticeLabel' => [
+                'enabled' => $this->noticeLabel->isEnabled() && $this->noticeLabel->isVisibleInCheckout(),
+                'imageUrl' => $this->noticeLabel->getImageUrl(),
+                'externalUrl' => $this->noticeLabel->getExternalUrl(),
             ],
         ];
     }

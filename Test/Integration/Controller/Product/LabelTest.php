@@ -31,7 +31,7 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
     protected function tearDown(): void
     {
         foreach ($this->fixtureSvgFileNames as $fileName) {
-            $this->mediaDirectory->delete(\MageSuite\Garan\Model\VoluntaryLabel\SvgTemplateReader::UPLOAD_DIR . $fileName);
+            $this->mediaDirectory->delete(\MageSuite\Garan\Model\WarrantyLabel\SvgTemplateReader::UPLOAD_DIR . $fileName);
         }
 
         $this->fixtureSvgFileNames = [];
@@ -53,14 +53,14 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
             . '</text>'
             . '</svg>';
 
-        $this->mediaDirectory->writeFile(\MageSuite\Garan\Model\VoluntaryLabel\SvgTemplateReader::UPLOAD_DIR . $fileName, $svg);
+        $this->mediaDirectory->writeFile(\MageSuite\Garan\Model\WarrantyLabel\SvgTemplateReader::UPLOAD_DIR . $fileName, $svg);
         $this->fixtureSvgFileNames[] = $fileName;
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
     #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config(
-        'garan/voluntary_label/svg_template',
+        'garan/warranty_label/svg_template',
         'garan-product-label-image-test.svg',
         'store',
         'default'
@@ -138,7 +138,7 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
     #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config(
-        'garan/voluntary_label/svg_template',
+        'garan/warranty_label/svg_template',
         'garan-product-label-image-override-priority-test.svg',
         'store',
         'default'
@@ -180,7 +180,7 @@ class LabelTest extends \Magento\TestFramework\TestCase\AbstractController
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
     #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
-    #[\Magento\TestFramework\Fixture\Config('garan/voluntary_label/show_on_product_page', '0', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/show_on_product_page', '0', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testRedirectsToProductOverrideImageWhenProductPageSurfaceDisabled(): void
     {
