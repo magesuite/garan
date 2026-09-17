@@ -1,5 +1,3 @@
-// Lazily creates and caches the shared warranty label modal instance (see
-// product/label/warranty-modal.phtml, rendered in before.body.end on the product page).
 define(['jquery', 'Magento_Ui/js/modal/modal', 'mage/translate'], function ($, modal, $t) {
     'use strict';
 
