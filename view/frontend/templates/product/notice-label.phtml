@@ -19,6 +19,7 @@ if (!$imageUrl) {
 }
 
 $url = $viewModel->getExternalUrl();
+$imageDimensions = $viewModel->getImageDimensions();
 ?>
 <div class="cs-garan-notice-label">
     <?php if ($url): ?>
@@ -27,6 +28,10 @@ $url = $viewModel->getExternalUrl();
         <img class="cs-garan-notice-label__image"
              src="<?= $escaper->escapeUrl($imageUrl) ?>"
              alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"
+             <?php if ($imageDimensions): ?>
+             width="<?= (int) $imageDimensions['width'] ?>"
+             height="<?= (int) $imageDimensions['height'] ?>"
+             <?php endif; ?>
              loading="lazy"/>
     <?php if ($url): ?>
     </a>

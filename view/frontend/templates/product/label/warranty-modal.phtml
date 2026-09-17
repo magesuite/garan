@@ -32,6 +32,9 @@ if ($warrantyLabelImageOverrideUrl === null && $warrantyLabelSvg === null) {
 }
 
 $warrantyLabelExternalUrl = $viewModel->getWarrantyLabelExternalUrl();
+$warrantyLabelImageOverrideDimensions = $warrantyLabelImageOverrideUrl !== null
+    ? $viewModel->getWarrantyLabelImageOverrideDimensions()
+    : null;
 ?>
 <div class="cs-garan-warranty-label-modal" data-role="garan-warranty-label-modal">
     <?php if ($warrantyLabelExternalUrl): ?>
@@ -41,6 +44,10 @@ $warrantyLabelExternalUrl = $viewModel->getWarrantyLabelExternalUrl();
             <img src="<?= $escaper->escapeUrl($warrantyLabelImageOverrideUrl) ?>"
                  alt="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>"
                  class="cs-garan-warranty-label-modal__image"
+                 <?php if ($warrantyLabelImageOverrideDimensions): ?>
+                 width="<?= (int) $warrantyLabelImageOverrideDimensions['width'] ?>"
+                 height="<?= (int) $warrantyLabelImageOverrideDimensions['height'] ?>"
+                 <?php endif; ?>
                  loading="lazy"/>
         <?php else: ?>
             <?= /* @noEscape */ $warrantyLabelSvg ?>

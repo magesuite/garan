@@ -134,6 +134,17 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
         return $this->imageOverrideUrlResolver->resolve($product);
     }
 
+    public function getWarrantyLabelImageOverrideDimensions(): ?array
+    {
+        $product = $this->getCurrentProduct();
+
+        if (!$product) {
+            return null;
+        }
+
+        return $this->imageOverrideUrlResolver->resolveDimensions($product);
+    }
+
     public function getWarrantyLabelExternalUrl(?int $storeId = null): ?string
     {
         return $this->configuration->getWarrantyLabelExternalUrl($storeId);
