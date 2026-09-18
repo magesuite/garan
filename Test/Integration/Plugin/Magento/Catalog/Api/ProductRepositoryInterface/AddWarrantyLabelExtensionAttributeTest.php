@@ -25,15 +25,14 @@ class AddWarrantyLabelExtensionAttributeTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/general/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\DbIsolation(false)]
     public function testGetByIdPopulatesTheWarrantyLabelExtensionAttribute(): void
     {
         $product = $this->getProductFromFixture();
 
         $labelType = $this->fixtureBuilder->createLabelType('garan_product_ext_attr_test', 'Extension Attribute Warranty Label');
-
-        $product = $this->productRepository->get($product->getSku());
-        $product->setData(\MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelAttribute::ATTRIBUTE_CODE, $labelType->getId());
-        $this->productRepository->save($product);
+        $this->fixtureBuilder->assignLabelToProduct($product, $labelType);
 
         $loaded = $this->productRepository->getById((int)$product->getId(), false, null, true);
         $extensionAttributes = $loaded->getExtensionAttributes();

@@ -79,8 +79,7 @@ class RuleRepositoryTest extends \PHPUnit\Framework\TestCase
     {
         $labelType = $this->labelTypeFactory->create();
         $labelType->setCode($code);
-        $labelType->setCategory(\MageSuite\Garan\Api\Data\LabelTypeInterface::CATEGORY_STATUTORY);
-        $labelType->setDurationMonths(24);
+        $labelType->setDurationYears(2);
         $labelType->setIsActive(true);
         $labelType->setSortOrder(10);
         $labelType->setTitle('Test Label Type');

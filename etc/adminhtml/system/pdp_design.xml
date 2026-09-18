@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="pdp_design" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>PDP Design</label>
+        <field id="icon" translate="label comment" type="file" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Icon</label>
+            <backend_model>MageSuite\Garan\Model\Config\Backend\PdpIcon</backend_model>
+            <upload_dir config="system/filesystem/media" scope_info="1">garan</upload_dir>
+            <base_url type="media" scope_info="1">garan</base_url>
+            <comment>Icon shown next to the warranty label on the product page. If empty, only the label text is shown.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="headline" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Headline</label>
+            <comment>Small headline shown above the label title on the product page (e.g. "Warranty"). If empty, the headline is not shown.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+    </group>
+</include>

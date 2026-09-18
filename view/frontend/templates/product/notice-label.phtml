@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\NoticeLabel $viewModel */
+
+$viewModel = $block->getViewModel();
+
+if (!$viewModel->isVisibleInDescription()) {
+    return '';
+}
+
+$imageUrl = $viewModel->getImageUrl();
+
+if (!$imageUrl) {
+    return '';
+}
+
+$url = $viewModel->getExternalUrl();
+$imageDimensions = $viewModel->getImageDimensions();
+?>
+<div class="cs-garan-notice-label">
+    <?php if ($url): ?>
+    <a href="<?= $escaper->escapeUrl($url) ?>" target="_blank" rel="noopener">
+    <?php endif; ?>
+        <img class="cs-garan-notice-label__image"
+             src="<?= $escaper->escapeUrl($imageUrl) ?>"
+             alt="<?= $escaper->escapeHtmlAttr(__('Legal Guarantee Notice')) ?>"
+             <?php if ($imageDimensions): ?>
+             width="<?= (int) $imageDimensions['width'] ?>"
+             height="<?= (int) $imageDimensions['height'] ?>"
+             <?php endif; ?>
+             loading="lazy"/>
+    <?php if ($url): ?>
+    </a>
+    <?php endif; ?>
+</div>

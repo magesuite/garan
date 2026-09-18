@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="top.bar.container.wrapper">
+            <container name="top.bar.notice-label" htmlTag="div" htmlClass="cs-topbar__item cs-topbar__item--notice-label" before="top.bar.authorization_link.container">
+                <block class="Magento\Framework\View\Element\Template" name="garan.header.notice-label-link" template="MageSuite_Garan::header/notice-label-link.phtml">
+                    <arguments>
+                        <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\NoticeLabel</argument>
+                    </arguments>
+                </block>
+            </container>
+        </referenceContainer>
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template" name="garan.notice-label.modal" template="MageSuite_Garan::notice-label-modal.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\NoticeLabel</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

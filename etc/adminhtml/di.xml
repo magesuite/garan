@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Magento\Catalog\Ui\DataProvider\Product\Form\Modifier\Pool">
+        <arguments>
+            <argument name="modifiers" xsi:type="array">
+                <item name="garan-image-override" xsi:type="array">
+                    <item name="class" xsi:type="string">MageSuite\Garan\Ui\DataProvider\Product\Form\Modifier\ImageOverride</item>
+                    <item name="sortOrder" xsi:type="number">200</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!--
+        The imageUploader field renders zero form inputs when its value is empty (it has no hidden input
+        carrying an array value the way plain text fields do), so clearing the image on the admin product
+        form posts nothing at all for garan_image_override, indistinguishable from the field never having
+        been touched. This plugin treats "the key is entirely absent from the posted product data" as an
+        explicit clear, which is safe specifically here because the admin edit form always submits every
+        field together in one POST.
+    -->
+    <type name="Magento\Catalog\Controller\Adminhtml\Product\Initialization\Helper">
+        <plugin name="MageSuite_Garan::clearImageOverrideWhenNotSubmitted"
+                type="MageSuite\Garan\Plugin\Magento\Catalog\Controller\Adminhtml\Product\Initialization\Helper\ClearImageOverrideWhenNotSubmitted"
+                sortOrder="10"/>
+    </type>
+</config>

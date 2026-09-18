@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
+
+$viewModel = $block->getViewModel();
+
+if (!$viewModel->isNoticeLabelVisibleInBuybox()) {
+    return '';
+}
+
+$linkText = $viewModel->getNoticeLabelBuyboxLinkText();
+
+if (!$linkText) {
+    return '';
+}
+?>
+<a class="cs-garan-warranty-label__link"
+   href="#"
+   title="<?= $escaper->escapeHtmlAttr($linkText) ?>"
+   data-mage-init='{"MageSuite_Garan/js/notice-label-modal": {}}'>
+    <span class="cs-garan-warranty-label__text"><?= $escaper->escapeHtml($linkText) ?></span>
+</a>

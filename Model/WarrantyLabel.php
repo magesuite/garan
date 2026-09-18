@@ -8,8 +8,7 @@ class WarrantyLabel implements \MageSuite\Garan\Api\Data\WarrantyLabelInterface
 {
     public function __construct(
         protected string $code,
-        protected string $category,
-        protected ?int $durationMonths,
+        protected ?int $durationYears,
         protected string $title,
         protected ?string $imageUrl,
         protected ?string $url = null
@@ -21,14 +20,9 @@ class WarrantyLabel implements \MageSuite\Garan\Api\Data\WarrantyLabelInterface
         return $this->code;
     }
 
-    public function getCategory(): string
+    public function getDurationYears(): ?int
     {
-        return $this->category;
-    }
-
-    public function getDurationMonths(): ?int
-    {
-        return $this->durationMonths;
+        return $this->durationYears;
     }
 
     public function getTitle(): string

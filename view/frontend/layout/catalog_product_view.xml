@@ -2,11 +2,48 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceContainer name="product.info.form.content">
-            <block class="Magento\Framework\View\Element\Template" name="garan.product.warranty-label" template="MageSuite_Garan::product/warranty-label.phtml" after="-">
+            <!-- Shared icon/headline shell; the warranty and notice sub-blocks each decide their own
+                 visibility independently (one can show without the other) and contribute their own
+                 line item into the shared label list. -->
+            <block class="Magento\Framework\View\Element\Template" name="garan.product.label" template="MageSuite_Garan::product/label.phtml" after="-">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
+                </arguments>
+                <block class="Magento\Framework\View\Element\Template" name="garan.product.label.warranty" as="warranty" template="MageSuite_Garan::product/label/warranty.phtml">
+                    <arguments>
+                        <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
+                    </arguments>
+                </block>
+                <block class="Magento\Framework\View\Element\Template" name="garan.product.label.notice" as="notice" template="MageSuite_Garan::product/label/notice.phtml">
+                    <arguments>
+                        <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceContainer>
+
+        <!-- Modal content is per-product (registry-based), same as the trigger, but rendered at the
+             bottom of the page so its inline SVG/base64-font payload doesn't sit ahead of the page's
+             real content in the HTML source. -->
+        <referenceContainer name="before.body.end">
+            <block class="Magento\Framework\View\Element\Template" name="garan.product.label.warranty-modal" template="MageSuite_Garan::product/label/warranty-modal.phtml">
                 <arguments>
                     <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\WarrantyLabel</argument>
                 </arguments>
             </block>
         </referenceContainer>
+
+        <referenceBlock name="product.info.details">
+            <block class="Magento\Framework\View\Element\Template" name="garan.product.notice-label" as="garan-notice-label" template="MageSuite_Garan::product/notice-label.phtml" group="detailed_info">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">MageSuite\Garan\ViewModel\NoticeLabel</argument>
+                    <argument name="title" xsi:type="string" translate="true">Your Warranty Rights</argument>
+                    <argument name="sort_order" xsi:type="string">40</argument>
+                    <argument name="contain_content" xsi:type="boolean">true</argument>
+                    <argument name="is_collapsible" xsi:type="boolean">true</argument>
+                    <argument name="in_nav" xsi:type="boolean">true</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
     </body>
 </page>

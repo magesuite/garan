@@ -13,7 +13,6 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
         string $primaryFieldName,
         string $requestFieldName,
         \MageSuite\Garan\Model\ResourceModel\LabelType\CollectionFactory $collectionFactory,
-        protected \Magento\Framework\UrlInterface $urlBuilder,
         array $meta = [],
         array $data = []
     ) {
@@ -31,27 +30,9 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
         $this->loadedData = [];
 
         foreach ($this->collection->getItems() as $labelType) {
-            $itemData = $labelType->getData();
-            $itemData['image'] = $this->buildImageFieldValue($labelType->getImage());
-
-            $this->loadedData[$labelType->getId()] = $itemData;
+            $this->loadedData[$labelType->getId()] = $labelType->getData();
         }
 
         return $this->loadedData;
-    }
-
-    protected function buildImageFieldValue(?string $image): array
-    {
-        if (!$image) {
-            return [];
-        }
-
-        return [
-            [
-                'name' => $image,
-                'url' => $this->urlBuilder->getBaseUrl(['_type' => \Magento\Framework\UrlInterface::URL_TYPE_MEDIA])
-                    . \MageSuite\Garan\Model\WarrantyLabelResolver::IMAGE_MEDIA_PATH . $image,
-            ],
-        ];
     }
 }

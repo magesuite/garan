@@ -12,7 +12,7 @@ class NewAction extends \Magento\Backend\App\Action implements \Magento\Framewor
     {
         $resultPage = $this->resultFactory->create(\Magento\Framework\Controller\ResultFactory::TYPE_PAGE);
         $resultPage->setActiveMenu('MageSuite_Garan::label_type');
-        $resultPage->getConfig()->getTitle()->prepend(__('New Warranty Label Type'));
+        $resultPage->getConfig()->getTitle()->prepend(__('New Warranty Label'));
 
         return $resultPage;
     }

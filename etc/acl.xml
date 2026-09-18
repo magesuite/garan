@@ -14,7 +14,7 @@
                 <resource id="Magento_Backend::stores">
                     <resource id="Magento_Backend::stores_settings">
                         <resource id="Magento_Config::config">
-                            <resource id="MageSuite_Garan::config" title="MageSuite Garan Configuration"/>
+                            <resource id="MageSuite_Garan::config" title="Warranty Labels Configuration"/>
                         </resource>
                     </resource>
                 </resource>

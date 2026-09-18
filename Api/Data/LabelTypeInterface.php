@@ -9,9 +9,6 @@ namespace MageSuite\Garan\Api\Data;
  */
 interface LabelTypeInterface
 {
-    public const CATEGORY_STATUTORY = 'statutory';
-    public const CATEGORY_VOLUNTARY = 'voluntary';
-
     /**
      * @return int|null
      */
@@ -29,26 +26,15 @@ interface LabelTypeInterface
     public function setCode(string $code): self;
 
     /**
-     * @return string|null
-     */
-    public function getCategory(): ?string;
-
-    /**
-     * @param string $category
-     * @return $this
-     */
-    public function setCategory(string $category): self;
-
-    /**
      * @return int|null
      */
-    public function getDurationMonths(): ?int;
+    public function getDurationYears(): ?int;
 
     /**
-     * @param int|null $durationMonths
+     * @param int|null $durationYears
      * @return $this
      */
-    public function setDurationMonths(?int $durationMonths): self;
+    public function setDurationYears(?int $durationYears): self;
 
     /**
      * @return bool
@@ -82,17 +68,6 @@ interface LabelTypeInterface
      * @return $this
      */
     public function setTitle(string $title): self;
-
-    /**
-     * @return string|null
-     */
-    public function getImage(): ?string;
-
-    /**
-     * @param string|null $image
-     * @return $this
-     */
-    public function setImage(?string $image): self;
 
     /**
      * @return string|null

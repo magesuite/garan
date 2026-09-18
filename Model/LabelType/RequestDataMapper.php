@@ -9,11 +9,9 @@ class RequestDataMapper
     public function populate(array $data, \MageSuite\Garan\Api\Data\LabelTypeInterface $labelType): void
     {
         $labelType->setCode((string)$data['code']);
-        $labelType->setCategory((string)$data['category']);
-        $labelType->setDurationMonths($data['duration_months'] !== '' ? (int)$data['duration_months'] : null);
+        $labelType->setDurationYears($data['duration_years'] !== '' ? (int)$data['duration_years'] : null);
         $labelType->setIsActive((bool)($data['is_active'] ?? false));
         $labelType->setSortOrder((int)($data['sort_order'] ?? 0));
-        $labelType->setImage($this->extractImageFileName($data['image'] ?? null));
 
         $storeContent = $this->extractStoreContent($data['store_content'] ?? []);
         $labelType->setStoreContent($storeContent);
@@ -67,14 +65,5 @@ class RequestDataMapper
         $url = trim($url);
 
         return $url !== '' ? $url : null;
-    }
-
-    protected function extractImageFileName(mixed $image): ?string
-    {
-        if (is_array($image)) {
-            return $image[0]['file'] ?? $image[0]['name'] ?? null;
-        }
-
-        return $image !== null && $image !== '' ? (string)$image : null;
     }
 }

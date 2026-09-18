@@ -59,7 +59,7 @@
                     <rule name="required-entry" xsi:type="boolean">true</rule>
                 </validation>
                 <dataType>number</dataType>
-                <label translate="true">Warranty Label Type</label>
+                <label translate="true">Warranty Label</label>
                 <dataScope>label_type_id</dataScope>
                 <notice translate="true">Label to display when this rule matches a product.</notice>
             </settings>

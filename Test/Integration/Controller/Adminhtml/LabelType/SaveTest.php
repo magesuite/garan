@@ -33,8 +33,7 @@ class SaveTest extends \Magento\TestFramework\TestCase\AbstractBackendController
         $this->getRequest()->setPostValue([
             'label_type_id' => '',
             'code' => 'garan_save_test_store_content',
-            'category' => \MageSuite\Garan\Api\Data\LabelTypeInterface::CATEGORY_STATUTORY,
-            'duration_months' => '24',
+            'duration_years' => '2',
             'is_active' => '1',
             'sort_order' => '10',
             'store_content' => [
@@ -78,8 +77,7 @@ class SaveTest extends \Magento\TestFramework\TestCase\AbstractBackendController
     {
         $labelType = $this->labelTypeFactory->create();
         $labelType->setCode('garan_resave_test_store_content');
-        $labelType->setCategory(\MageSuite\Garan\Api\Data\LabelTypeInterface::CATEGORY_STATUTORY);
-        $labelType->setDurationMonths(24);
+        $labelType->setDurationYears(2);
         $labelType->setIsActive(true);
         $labelType->setSortOrder(10);
         $labelType->setStoreIds([\Magento\Store\Model\Store::DEFAULT_STORE_ID]);
@@ -94,8 +92,7 @@ class SaveTest extends \Magento\TestFramework\TestCase\AbstractBackendController
         $this->getRequest()->setPostValue([
             'label_type_id' => (string)$labelTypeId,
             'code' => 'garan_resave_test_store_content',
-            'category' => \MageSuite\Garan\Api\Data\LabelTypeInterface::CATEGORY_STATUTORY,
-            'duration_months' => '24',
+            'duration_years' => '2',
             'is_active' => '1',
             'sort_order' => '99',
             'store_content' => [

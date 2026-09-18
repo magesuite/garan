@@ -12,7 +12,7 @@ class Index extends \Magento\Backend\App\Action implements \Magento\Framework\Ap
     {
         $resultPage = $this->resultFactory->create(\Magento\Framework\Controller\ResultFactory::TYPE_PAGE);
         $resultPage->setActiveMenu('MageSuite_Garan::label_type');
-        $resultPage->getConfig()->getTitle()->prepend(__('Warranty Label Types'));
+        $resultPage->getConfig()->getTitle()->prepend(__('Warranty Label'));
 
         return $resultPage;
     }

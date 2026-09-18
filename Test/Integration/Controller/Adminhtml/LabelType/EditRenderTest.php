@@ -16,8 +16,7 @@ class EditRenderTest extends \Magento\TestFramework\TestCase\AbstractBackendCont
 
         $labelType = $labelTypeFactory->create();
         $labelType->setCode('garan_edit_render_test');
-        $labelType->setCategory(\MageSuite\Garan\Api\Data\LabelTypeInterface::CATEGORY_STATUTORY);
-        $labelType->setDurationMonths(24);
+        $labelType->setDurationYears(2);
         $labelType->setIsActive(true);
         $labelType->setSortOrder(10);
         $labelType->setTitle('Edit Render Test Title');

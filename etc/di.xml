@@ -15,12 +15,6 @@
         </arguments>
     </type>
 
-    <type name="Magento\Quote\Api\CartItemRepositoryInterface">
-        <plugin name="MageSuite_Garan::addWarrantyLabelToCartItems"
-                type="MageSuite\Garan\Plugin\Magento\Quote\Api\CartItemRepositoryInterface\AddWarrantyLabelToCartItems"
-                sortOrder="10"/>
-    </type>
-
     <type name="Magento\Quote\Model\Quote\Item\ToOrderItem">
         <plugin name="MageSuite_Garan::snapshotWarrantyLabel"
                 type="MageSuite\Garan\Plugin\Magento\Quote\Model\Quote\Item\ToOrderItem\SnapshotWarrantyLabel"
@@ -31,22 +25,26 @@
         <plugin name="MageSuite_Garan::addWarrantyLabelExtensionAttribute"
                 type="MageSuite\Garan\Plugin\Magento\Catalog\Api\ProductRepositoryInterface\AddWarrantyLabelExtensionAttribute"
                 sortOrder="10"/>
+    </type>
+
+    <!--
+        Plugged on the resource model rather than ProductRepositoryInterface: the admin product edit controller
+        (Magento\Catalog\Controller\Adminhtml\Product\Save) calls $product->save() directly on the model, which
+        never goes through the repository's save(). Both that path and ProductRepositoryInterface::save() converge
+        on Magento\Catalog\Model\ResourceModel\Product::save(), so plugging it there covers every save entry point.
+    -->
+    <type name="Magento\Catalog\Model\ResourceModel\Product">
         <plugin name="MageSuite_Garan::invalidateWarrantyLabelCacheOnSave"
-                type="MageSuite\Garan\Plugin\Magento\Catalog\Api\ProductRepositoryInterface\InvalidateWarrantyLabelCacheOnSave"
+                type="MageSuite\Garan\Plugin\Magento\Catalog\Model\ResourceModel\Product\InvalidateWarrantyLabelCacheOnSave"
                 sortOrder="10"/>
+        <plugin name="MageSuite_Garan::flattenImageOverrideOnSave"
+                type="MageSuite\Garan\Plugin\Magento\Catalog\Model\ResourceModel\Product\FlattenImageOverrideOnSave"
+                sortOrder="5"/>
     </type>
 
     <type name="Magento\Catalog\Model\ProductCategoryList">
         <plugin name="MageSuite_Garan::useCategoryMembershipCacheForRuleMatching"
                 type="MageSuite\Garan\Plugin\Magento\Catalog\Model\ProductCategoryList\UseCategoryMembershipCache"
                 sortOrder="10"/>
-    </type>
-
-    <type name="MageSuite\QuoteAdditionalData\Plugin\Checkout\CustomerData\AbstractItem\AddAdditionalDataToQuoteItem">
-        <arguments>
-            <argument name="additionalDataProcessors" xsi:type="array">
-                <item name="warrantyLabel" xsi:type="object">MageSuite\Garan\Model\Checkout\CustomerData\QuoteItemAdditionalDataProcessor\WarrantyLabel</item>
-            </argument>
-        </arguments>
     </type>
 </config>

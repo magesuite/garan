@@ -7,6 +7,11 @@ declare(strict_types=1);
 /** @var \MageSuite\Garan\ViewModel\WarrantyLabel $viewModel */
 
 $viewModel = $block->getViewModel();
+
+if (!$viewModel->isVisibleInEmail()) {
+    return '';
+}
+
 $orderItem = $block->getItem();
 
 if (!$orderItem) {
@@ -19,6 +24,6 @@ if (!$warrantyLabel) {
     return '';
 }
 ?>
-<p class="garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
-    <?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?>
+<p class="cs-garan-warranty-label" title="<?= $escaper->escapeHtmlAttr($warrantyLabel->getTitle()) ?>">
+    <a href="<?= $escaper->escapeUrl($block->getUrl('garan/product/label', ['id' => (int) $orderItem->getProductId()])) ?>" target="_blank"><?= $escaper->escapeHtml($warrantyLabel->getTitle()) ?></a>
 </p>

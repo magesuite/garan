@@ -1,10 +1,9 @@
 <?xml version="1.0"?>
 <schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
-    <table name="garan_label_type" resource="default" engine="innodb" comment="Garan Warranty Label Type">
+    <table name="garan_label_type" resource="default" engine="innodb" comment="Garan Warranty Label">
         <column xsi:type="int" name="label_type_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Label Type ID"/>
         <column xsi:type="varchar" name="code" nullable="false" length="64" comment="Code"/>
-        <column xsi:type="varchar" name="category" nullable="false" length="32" comment="Category"/>
-        <column xsi:type="int" name="duration_months" padding="10" unsigned="true" nullable="true" comment="Duration Months"/>
+        <column xsi:type="int" name="duration_years" padding="10" unsigned="true" nullable="true" comment="Duration Years"/>
         <column xsi:type="smallint" name="is_active" padding="5" unsigned="true" nullable="false" default="1" comment="Is Active"/>
         <column xsi:type="int" name="sort_order" padding="10" unsigned="true" nullable="false" default="0" comment="Sort Order"/>
         <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
@@ -17,12 +16,12 @@
         </constraint>
     </table>
 
-    <table name="garan_label_type_store" resource="default" engine="innodb" comment="Garan Warranty Label Type Store Content">
+    <table name="garan_label_type_store" resource="default" engine="innodb" comment="Garan Warranty Label Store Content">
         <column xsi:type="int" name="label_type_store_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Label Type Store ID"/>
         <column xsi:type="int" name="label_type_id" padding="10" unsigned="true" nullable="false" identity="false" comment="Label Type ID"/>
         <column xsi:type="smallint" name="store_id" padding="5" unsigned="true" nullable="false" identity="false" comment="Store ID"/>
         <column xsi:type="varchar" name="title" nullable="false" length="255" comment="Title"/>
-        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Image"/>
+        <column xsi:type="varchar" name="image" nullable="true" length="255" comment="Image" disabled="true"/>
         <column xsi:type="varchar" name="url" nullable="true" length="255" comment="Url"/>
         <constraint xsi:type="primary" referenceId="PRIMARY">
             <column name="label_type_store_id"/>

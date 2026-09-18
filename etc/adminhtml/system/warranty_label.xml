@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<include xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_include.xsd">
+    <group id="warranty_label" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>Warranty Label</label>
+        <field id="svg_template" translate="label comment" type="image" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Label Template (SVG)</label>
+            <backend_model>MageSuite\Garan\Model\Config\Backend\WarrantyLabelSvgTemplate</backend_model>
+            <upload_dir config="system/filesystem/media" scope_info="1">garan/warranty_label</upload_dir>
+            <base_url type="media" scope_info="1">garan/warranty_label</base_url>
+            <comment>Official EU / national voluntary warranty label artwork (SVG) is not bundled with the module and must be provided by an administrator. Used as the label's popup artwork whenever the product has no image override set.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="identifier_attribute" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Identifier Attribute</label>
+            <source_model>MageSuite\Garan\Model\Config\Source\ProductAttributes</source_model>
+            <comment>Product attribute whose value fills the "Model identifier" field of the voluntary label.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="brand_attribute" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Brand/Trademark Attribute</label>
+            <source_model>MageSuite\Garan\Model\Config\Source\ProductAttributes</source_model>
+            <comment>Product attribute whose value fills the "Brand/Trademark" field of the voluntary label. Works with text or select attributes.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="external_url" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>External URL</label>
+            <frontend_class>validate-url</frontend_class>
+            <comment>Destination opened when the label popup is clicked, e.g. https://europa.eu/youreurope/commercial-guarantee-durability/index.htm</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="show_on_product_page" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show on Product Page</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Show the warranty label on the product detail page.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="show_in_cart" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show in Cart</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Show the warranty label for each item on the cart page.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+        <field id="show_in_email" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Show in Order Confirmation Email</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>Show the warranty label for each item in order confirmation emails.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
+    </group>
+</include>

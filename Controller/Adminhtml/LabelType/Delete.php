@@ -22,7 +22,7 @@ class Delete extends \Magento\Backend\App\Action implements \Magento\Framework\A
 
         try {
             $this->labelTypeRepository->deleteById($labelTypeId);
-            $this->messageManager->addSuccessMessage(__('Warranty label type was deleted.'));
+            $this->messageManager->addSuccessMessage(__('Warranty label was deleted.'));
         } catch (\Exception $exception) {
             $this->messageManager->addErrorMessage(
                 __('There was an error while deleting the label type: %1', $exception->getMessage())

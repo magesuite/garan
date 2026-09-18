@@ -33,21 +33,53 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
-    public function testResolvesDirectProductOverride(): void
+    #[\Magento\TestFramework\Fixture\DbIsolation(false)]
+    public function testProductLevelImageAndDurationOverridesWinOverAssignedLabel(): void
     {
         $product = $this->fixtures->get('product');
 
-        $labelType = $this->fixtureBuilder->createLabelType('garan_override_test', 'Override Warranty Label');
+        $labelType = $this->fixtureBuilder->createLabelType('garan_product_override_test', 'Product Override Test Label');
+        $this->fixtureBuilder->assignLabelToProduct($product, $labelType);
 
         $product = $this->productRepository->get($product->getSku());
-        $product->setData(\MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelAttribute::ATTRIBUTE_CODE, $labelType->getId());
+        $product->setData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelOverrideAttributes::IMAGE_OVERRIDE_ATTRIBUTE_CODE,
+            '/g/a/garan-product-override-test.png'
+        );
+        $product->setData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelOverrideAttributes::DURATION_YEARS_OVERRIDE_ATTRIBUTE_CODE,
+            7
+        );
+        $product->setData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelTitleOverrideAttribute::TITLE_OVERRIDE_ATTRIBUTE_CODE,
+            'Custom Warranty Text'
+        );
         $this->productRepository->save($product);
 
         $warrantyLabel = $this->resolver->resolve((int)$product->getId());
 
         $this->assertNotNull($warrantyLabel);
-        $this->assertSame('garan_override_test', $warrantyLabel->getCode());
-        $this->assertSame('Override Warranty Label', $warrantyLabel->getTitle());
+        $this->assertSame('garan_product_override_test', $warrantyLabel->getCode());
+        $this->assertSame('Custom Warranty Text', $warrantyLabel->getTitle());
+        $this->assertSame(7, $warrantyLabel->getDurationYears());
+        $this->assertStringContainsString('garan/product_override/g/a/garan-product-override-test.png', (string) $warrantyLabel->getImageUrl());
+    }
+
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\DbIsolation(false)]
+    public function testResolveReturnsUnoverriddenLabelWhenNoProductOverridesSet(): void
+    {
+        $product = $this->fixtures->get('product');
+
+        $labelType = $this->fixtureBuilder->createLabelType('garan_no_override_test', 'No Override Test Label');
+        $this->fixtureBuilder->assignLabelToProduct($product, $labelType);
+
+        $warrantyLabel = $this->resolver->resolve((int)$product->getId());
+
+        $this->assertNotNull($warrantyLabel);
+        $this->assertSame('No Override Test Label', $warrantyLabel->getTitle());
+        $this->assertSame(2, $warrantyLabel->getDurationYears());
+        $this->assertNull($warrantyLabel->getImageUrl());
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Category::class, as: 'category')]
@@ -78,6 +110,11 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
         ]);
         $this->fixtureBuilder->reindexAll();
 
+        // Creating the product fixture above already loaded it once through ProductRepositoryInterface, which
+        // triggers AddWarrantyLabelExtensionAttribute and resolves (and in-request-caches) a "no label" result
+        // before the rules above existed. Forget it so the freshly indexed rules are actually picked up.
+        $this->resolver->forgetProduct((int)$product->getId());
+
         $warrantyLabel = $this->resolver->resolve((int)$product->getId(), 1);
 
         $this->assertNotNull($warrantyLabel);
@@ -106,6 +143,10 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
         ]);
         $this->fixtureBuilder->reindexAll();
 
+        // See the comment in testResolvesFirstMatchingActiveRuleBySortOrder(): the product fixture above already
+        // triggered and cached a "no label" resolution before the rule existed.
+        $this->resolver->forgetProduct((int)$product->getId());
+
         $warrantyLabel = $this->resolver->resolve((int)$product->getId(), 1);
 
         $this->assertNotNull($warrantyLabel);
@@ -119,4 +160,5 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
 
         $this->assertNull($this->resolver->resolve((int)$product->getId()));
     }
+
 }

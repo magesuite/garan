@@ -26,8 +26,7 @@ class InlineEditTest extends \Magento\TestFramework\TestCase\AbstractBackendCont
     {
         $labelType = $this->labelTypeFactory->create();
         $labelType->setCode('garan_inline_edit_test');
-        $labelType->setCategory(\MageSuite\Garan\Api\Data\LabelTypeInterface::CATEGORY_STATUTORY);
-        $labelType->setDurationMonths(24);
+        $labelType->setDurationYears(2);
         $labelType->setIsActive(true);
         $labelType->setSortOrder(10);
         $labelType->setTitle('Default Store Title');
