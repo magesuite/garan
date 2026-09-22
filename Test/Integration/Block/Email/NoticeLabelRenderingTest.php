@@ -39,15 +39,12 @@ class NoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
         $fixtures = $objectManager->get(\Magento\TestFramework\Fixture\DataFixtureStorageManager::class)->getStorage();
         $product = $fixtures->get('product');
 
-        $orderFixture = $objectManager->create(\Magento\Sales\Test\Fixture\PlaceOrderWithCustomerOrGuest::class);
+        $orderPlacementBuilder = $objectManager->get(\MageSuite\Garan\Test\Integration\OrderPlacementFixtureBuilder::class);
 
-        return $orderFixture->apply([
-            'customer_is_guest' => true,
-            'customer_email' => 'garan-legal-guarantee-notice-email-test@example.com',
-            'items' => [
-                ['sku' => $product->getSku(), 'qty' => 1, 'price' => 20.00, 'base_price' => 20.00],
-            ],
-        ]);
+        return $orderPlacementBuilder->placeOrderAsGuest(
+            'garan-legal-guarantee-notice-email-test@example.com',
+            $product->getSku()
+        );
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(

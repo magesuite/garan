@@ -28,7 +28,26 @@ class OrderPlacementFixtureBuilder
 
     public function placeOrderForCustomer(int $customerId, string $productSku, float $qty = 1.0): \Magento\Sales\Api\Data\OrderInterface
     {
-        $cartId = $this->cartManagement->createEmptyCartForCustomer($customerId);
+        $cartId = (int)$this->cartManagement->createEmptyCartForCustomer($customerId);
+
+        return $this->placeOrderForCart($cartId, $productSku, $qty);
+    }
+
+    public function placeOrderAsGuest(string $customerEmail, string $productSku, float $qty = 1.0): \Magento\Sales\Api\Data\OrderInterface
+    {
+        $cartId = (int)$this->cartManagement->createEmptyCart();
+        $quote = $this->cartRepository->get($cartId);
+        $quote->setCustomerIsGuest(true);
+        $quote->setCustomerEmail($customerEmail);
+        $quote->setCustomerFirstname(self::TEST_ADDRESS['firstname']);
+        $quote->setCustomerLastname(self::TEST_ADDRESS['lastname']);
+        $this->cartRepository->save($quote);
+
+        return $this->placeOrderForCart($cartId, $productSku, $qty);
+    }
+
+    protected function placeOrderForCart(int $cartId, string $productSku, float $qty): \Magento\Sales\Api\Data\OrderInterface
+    {
         $quote = $this->cartRepository->get($cartId);
         $quote->addProduct($this->productRepository->get($productSku), $qty);
 
