@@ -11,6 +11,7 @@ class Configuration
     public const XML_PATH_SHOW_IN_CART = 'garan/warranty_label/show_in_cart';
     public const XML_PATH_SHOW_IN_EMAIL = 'garan/warranty_label/show_in_email';
     public const XML_PATH_WARRANTY_LABEL_TEMPLATE = 'garan/warranty_label/svg_template';
+    public const XML_PATH_WARRANTY_LABEL_DISABLE_GENERATOR = 'garan/warranty_label/disable_label_generator';
     public const XML_PATH_WARRANTY_LABEL_IDENTIFIER_ATTRIBUTE = 'garan/warranty_label/identifier_attribute';
     public const XML_PATH_WARRANTY_LABEL_BRAND_ATTRIBUTE = 'garan/warranty_label/brand_attribute';
     public const XML_PATH_WARRANTY_LABEL_EXTERNAL_URL = 'garan/warranty_label/external_url';
@@ -76,6 +77,15 @@ class Configuration
         );
 
         return $value !== null && $value !== '' ? (string)$value : null;
+    }
+
+    public function isWarrantyLabelGeneratorDisabled(?int $storeId = null): bool
+    {
+        return $this->scopeConfig->isSetFlag(
+            self::XML_PATH_WARRANTY_LABEL_DISABLE_GENERATOR,
+            \Magento\Store\Model\ScopeInterface::SCOPE_STORE,
+            $storeId
+        );
     }
 
     public function getWarrantyLabelIdentifierAttributeCode(?int $storeId = null): string
