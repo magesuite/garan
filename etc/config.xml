@@ -3,6 +3,7 @@
     <default>
         <garan>
             <warranty_label>
+                <disable_label_generator>0</disable_label_generator>
                 <identifier_attribute>sku</identifier_attribute>
                 <brand_attribute>manufacturer</brand_attribute>
                 <external_url>https://europa.eu/youreurope/commercial-guarantee-durability/index.htm</external_url>

@@ -4,6 +4,8 @@
 "Enabled","Enabled"
 "Voluntary Label","Voluntary Label"
 "Label Template (SVG)","Label Template (SVG)"
+"Disable Label Generator","Disable Label Generator"
+"When enabled, labels generated from the SVG template are not shown anywhere (product page, cart, order emails). Products with an uploaded label image override still show their label with that image.","When enabled, labels generated from the SVG template are not shown anywhere (product page, cart, order emails). Products with an uploaded label image override still show their label with that image."
 "Identifier Attribute","Identifier Attribute"
 "Brand/Trademark Attribute","Brand/Trademark Attribute"
 "External URL","External URL"

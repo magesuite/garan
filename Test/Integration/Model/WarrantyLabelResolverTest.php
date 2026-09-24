@@ -161,4 +161,44 @@ class WarrantyLabelResolverTest extends \PHPUnit\Framework\TestCase
         $this->assertNull($this->resolver->resolve((int)$product->getId()));
     }
 
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/disable_label_generator', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\DbIsolation(false)]
+    public function testGeneratedLabelIsHiddenWhenLabelGeneratorIsDisabled(): void
+    {
+        $product = $this->fixtures->get('product');
+
+        $labelType = $this->fixtureBuilder->createLabelType('garan_generator_disabled', 'Generator Disabled Label');
+        $this->fixtureBuilder->assignLabelToProduct($product, $labelType);
+
+        $this->assertNull($this->resolver->resolve((int)$product->getId()));
+        $this->assertNull($this->resolver->resolveForProduct($this->productRepository->get($product->getSku())));
+    }
+
+    #[\Magento\TestFramework\Fixture\Config('garan/warranty_label/disable_label_generator', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
+    #[\Magento\TestFramework\Fixture\DbIsolation(false)]
+    public function testLabelWithImageOverrideIsShownWhenLabelGeneratorIsDisabled(): void
+    {
+        $product = $this->fixtures->get('product');
+
+        $labelType = $this->fixtureBuilder->createLabelType('garan_generator_disabled_override', 'Generator Disabled Override Label');
+        $this->fixtureBuilder->assignLabelToProduct($product, $labelType);
+
+        $product = $this->productRepository->get($product->getSku());
+        $product->setData(
+            \MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelOverrideAttributes::IMAGE_OVERRIDE_ATTRIBUTE_CODE,
+            '/g/a/garan-generator-disabled-override.png'
+        );
+        $this->productRepository->save($product);
+
+        $warrantyLabel = $this->resolver->resolve((int)$product->getId());
+
+        $this->assertNotNull($warrantyLabel);
+        $this->assertSame('garan_generator_disabled_override', $warrantyLabel->getCode());
+        $this->assertStringContainsString(
+            'garan/product_override/g/a/garan-generator-disabled-override.png',
+            (string)$warrantyLabel->getImageUrl()
+        );
+    }
 }

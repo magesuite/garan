@@ -11,7 +11,8 @@ class OrderItemSnapshot
     public function __construct(
         protected \MageSuite\Garan\Model\WarrantyLabel\DataMapper $dataMapper,
         protected \MageSuite\Garan\Api\Data\WarrantyLabelInterfaceFactory $warrantyLabelFactory,
-        protected \Magento\Framework\Serialize\Serializer\Json $json
+        protected \Magento\Framework\Serialize\Serializer\Json $json,
+        protected \MageSuite\Garan\Model\WarrantyLabel\GeneratedLabelFilter $generatedLabelFilter
     ) {
     }
 
@@ -30,7 +31,14 @@ class OrderItemSnapshot
 
         $data = $this->unserialize($serialized);
 
-        return is_array($data) ? $this->warrantyLabelFactory->create($data) : null;
+        if (!is_array($data)) {
+            return null;
+        }
+
+        return $this->generatedLabelFilter->filter(
+            $this->warrantyLabelFactory->create($data),
+            (int)$orderItem->getStoreId()
+        );
     }
 
     protected function unserialize(string $serialized): mixed

@@ -12,6 +12,14 @@
                 <field id="general/is_enabled">1</field>
             </depends>
         </field>
+        <field id="disable_label_generator" translate="label comment" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+            <label>Disable Label Generator</label>
+            <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+            <comment>When enabled, labels generated from the SVG template are not shown anywhere (product page, cart, order emails). Products with an uploaded label image override still show their label with that image.</comment>
+            <depends>
+                <field id="general/is_enabled">1</field>
+            </depends>
+        </field>
         <field id="identifier_attribute" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
             <label>Identifier Attribute</label>
             <source_model>MageSuite\Garan\Model\Config\Source\ProductAttributes</source_model>

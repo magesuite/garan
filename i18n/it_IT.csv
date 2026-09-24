@@ -4,6 +4,8 @@
 "Enabled","Abilitato"
 "Voluntary Label","Etichetta volontaria"
 "Label Template (SVG)","Modello etichetta (SVG)"
+"Disable Label Generator","Disattiva il generatore di etichette"
+"When enabled, labels generated from the SVG template are not shown anywhere (product page, cart, order emails). Products with an uploaded label image override still show their label with that image.","Se attivato, le etichette generate dal modello SVG non vengono mostrate da nessuna parte (pagina prodotto, carrello, e-mail di conferma d'ordine). I prodotti con un'immagine dell'etichetta caricata continuano a mostrare la loro etichetta con quell'immagine."
 "Identifier Attribute","Attributo identificativo"
 "Brand/Trademark Attribute","Attributo marchio"
 "External URL","URL esterno"
