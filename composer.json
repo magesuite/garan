@@ -16,6 +16,7 @@
         "magento/module-media-storage": "*",
         "magento/module-backend": "*",
         "magento/module-ui": "*",
+        "magento/module-widget": "*",
         "magento/module-bundle": "*",
         "magento/module-downloadable": "*",
         "magento/module-grouped-product": "*",

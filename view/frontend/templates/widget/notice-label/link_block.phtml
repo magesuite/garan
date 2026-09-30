@@ -1,0 +1,13 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var \MageSuite\Garan\Block\Widget\NoticeLabel\Link $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div class="widget block block-garan-notice-label-link">
+    <a <?= /* @noEscape */ $block->getLinkAttributes() ?>
+       data-mage-init='{"MageSuite_Garan/js/notice-label-modal": {}}'>
+        <span><?= $escaper->escapeHtml($block->getLabel()) ?></span>
+    </a>
+</div>
