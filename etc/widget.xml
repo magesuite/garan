@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="garan_notice_label_link" class="MageSuite\Garan\Block\Widget\NoticeLabel\Link">
+        <label translate="true">Legal Guarantee Notice Link</label>
+        <description translate="true">Link that opens the legal guarantee notice</description>
+        <parameters>
+            <parameter name="anchor_text" xsi:type="text" visible="true">
+                <label translate="true">Anchor Custom Text</label>
+                <description translate="true">If empty, the default notice link text will be used</description>
+            </parameter>
+            <parameter name="title" xsi:type="text" visible="true">
+                <label translate="true">Anchor Custom Title</label>
+            </parameter>
+            <parameter name="template" xsi:type="select" visible="true">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="MageSuite_Garan::widget/notice-label/link_block.phtml" selected="true">
+                        <label translate="true">Legal Guarantee Notice Link Block Template</label>
+                    </option>
+                    <option name="link_inline" value="MageSuite_Garan::widget/notice-label/link_inline.phtml">
+                        <label translate="true">Legal Guarantee Notice Link Inline Template</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>
