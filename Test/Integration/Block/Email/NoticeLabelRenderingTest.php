@@ -60,7 +60,7 @@ class NoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
         'store',
         'default'
     )]
-    public function testRendersNoticeWhenEnabledAndImageConfigured(): void
+    public function testRendersNoticeWhenConfigured(): void
     {
         $order = $this->placeOrder();
 
@@ -86,6 +86,20 @@ class NoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
         $this->assertSame('', $this->renderBlock((int) $order->getEntityId()));
     }
 
+    #[\Magento\TestFramework\Fixture\DataFixture(
+        \Magento\Catalog\Test\Fixture\Product::class,
+        ['sku' => 'garan-legal-guarantee-notice-email-hidden-product', 'hide_notice_label' => 1],
+        as: 'product'
+    )]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
+    public function testHiddenWhenAllOrderedProductsHideIt(): void
+    {
+        $order = $this->placeOrder();
+
+        $this->assertSame('', $this->renderBlock((int) $order->getEntityId()));
+    }
+
     public function testRendersNothingWhenOrderIdMissing(): void
     {
         $this->assertSame('', $this->renderBlock(0));
@@ -99,7 +113,7 @@ class NoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_email', '0', 'store', 'default')]
-    public function testRendersNothingWhenEmailSurfaceDisabled(): void
+    public function testHiddenWhenEmailSurfaceDisabled(): void
     {
         $order = $this->placeOrder();
 

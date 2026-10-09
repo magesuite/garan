@@ -79,7 +79,7 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
 
     public function isNoticeLabelVisibleInBuybox(?int $storeId = null): bool
     {
-        return $this->configuration->isNoticeLabelVisibleInBuybox($storeId);
+        return $this->configuration->isNoticeLabelVisibleInBuybox($storeId) && !$this->noticeLabel->isHiddenForCurrentProduct();
     }
 
     public function getNoticeLabelBuyboxLinkText(?int $storeId = null): ?string

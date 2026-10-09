@@ -4,5 +4,6 @@
         <attribute name="garan_image_override"/>
         <attribute name="garan_duration_years_override"/>
         <attribute name="garan_title_override"/>
+        <attribute name="hide_notice_label"/>
     </group>
 </config>

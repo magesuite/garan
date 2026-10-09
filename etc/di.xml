@@ -19,6 +19,9 @@
         <plugin name="MageSuite_Garan::snapshotWarrantyLabel"
                 type="MageSuite\Garan\Plugin\Magento\Quote\Model\Quote\Item\ToOrderItem\SnapshotWarrantyLabel"
                 sortOrder="10"/>
+        <plugin name="MageSuite_Garan::snapshotHideNoticeLabel"
+                type="MageSuite\Garan\Plugin\Magento\Quote\Model\Quote\Item\ToOrderItem\SnapshotHideNoticeLabel"
+                sortOrder="20"/>
     </type>
 
     <type name="Magento\Catalog\Api\ProductRepositoryInterface">
