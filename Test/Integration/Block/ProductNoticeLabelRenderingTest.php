@@ -41,7 +41,7 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
         'store',
         'default'
     )]
-    public function testRendersImageWrappedInBlankTargetLinkWhenEnabledAndConfigured(): void
+    public function testRendersImageInBlankTargetLink(): void
     {
         $html = $this->renderBlock();
 
@@ -53,12 +53,30 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_description', '1', 'store', 'default')]
-    public function testOmitsLinkWrapperWhenNoExternalUrlConfigured(): void
+    public function testOmitsLinkWithoutExternalUrl(): void
     {
         $html = $this->renderBlock();
 
         $this->assertStringContainsString('cs-garan-notice-label__image', $html);
         $this->assertStringNotContainsString('<a ', $html);
+    }
+
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, ['hide_notice_label' => 1], as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_description', '1', 'store', 'default')]
+    public function testHiddenWhenProductHidesNotice(): void
+    {
+        $objectManager = \Magento\TestFramework\Helper\Bootstrap::getObjectManager();
+        $registry = $objectManager->get(\Magento\Framework\Registry::class);
+        $registry->unregister('product');
+        $registry->register('product', $objectManager->get(\Magento\TestFramework\Fixture\DataFixtureStorageManager::class)->getStorage()->get('product'));
+
+        try {
+            $this->assertSame('', $this->renderBlock());
+        } finally {
+            $registry->unregister('product');
+        }
     }
 
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '0', 'store', 'default')]
@@ -77,7 +95,7 @@ class ProductNoticeLabelRenderingTest extends \PHPUnit\Framework\TestCase
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/image', 'notice.svg', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_description', '0', 'store', 'default')]
-    public function testRendersNothingWhenShowInDescriptionDisabled(): void
+    public function testHiddenWhenDescriptionDisabled(): void
     {
         $this->assertSame('', $this->renderBlock());
     }

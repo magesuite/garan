@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 $viewModel = $block->getViewModel();
 
-if (!$viewModel->isVisibleInDescription()) {
+if (!$viewModel->isVisibleInDescription() || $viewModel->isHiddenForCurrentProduct()) {
     return '';
 }
 

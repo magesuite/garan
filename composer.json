@@ -20,7 +20,7 @@
         "magento/module-bundle": "*",
         "magento/module-downloadable": "*",
         "magento/module-grouped-product": "*",
-        "enshrined/svg-sanitize": "^0.22"
+        "enshrined/svg-sanitize": "^1.0"
     },
     "autoload": {
         "files": [

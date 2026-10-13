@@ -14,6 +14,8 @@ class NoticeLabel implements \Magento\Framework\View\Element\Block\ArgumentInter
         protected \MageSuite\Garan\Helper\Configuration $configuration,
         protected \Magento\Store\Model\StoreManagerInterface $storeManager,
         protected \MageSuite\Garan\Model\Image\DimensionsReader $dimensionsReader,
+        protected \Magento\Framework\Registry $registry,
+        protected \MageSuite\Garan\Model\NoticeLabel\HiddenNoticeLabelChecker $hiddenNoticeLabelChecker,
         \Magento\Framework\Filesystem $filesystem
     ) {
         $this->mediaDirectory = $filesystem->getDirectoryRead(\Magento\Framework\App\Filesystem\DirectoryList::MEDIA);
@@ -52,6 +54,11 @@ class NoticeLabel implements \Magento\Framework\View\Element\Block\ArgumentInter
     public function getExternalUrl(?int $storeId = null): ?string
     {
         return $this->configuration->getNoticeLabelExternalUrl($storeId);
+    }
+
+    public function isHiddenForCurrentProduct(): bool
+    {
+        return $this->hiddenNoticeLabelChecker->isHiddenForProduct($this->registry->registry('product'));
     }
 
     public function isVisibleInDescription(?int $storeId = null): bool

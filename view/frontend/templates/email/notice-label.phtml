@@ -9,7 +9,7 @@ declare(strict_types=1);
 $viewModel = $block->getViewModel();
 $storeId = $block->getOrderStoreId();
 
-if (!$viewModel->isEnabled($storeId) || !$viewModel->isVisibleInEmail($storeId)) {
+if (!$viewModel->isEnabled($storeId) || !$viewModel->isVisibleInEmail($storeId) || $block->isNoticeLabelHiddenForOrder()) {
     return '';
 }
 

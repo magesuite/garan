@@ -80,7 +80,7 @@ class ProductLabelNoticeRenderingTest extends \PHPUnit\Framework\TestCase
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_buybox', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/buybox_link_text', 'Your Warranty Rights', 'store', 'default')]
-    public function testShowsNoticeTriggerWithSharedModalInit(): void
+    public function testShowsTriggerWithSharedModalInit(): void
     {
         $product = $this->fixtures->get('product');
 
@@ -91,6 +91,17 @@ class ProductLabelNoticeRenderingTest extends \PHPUnit\Framework\TestCase
             'data-mage-init=\'{"MageSuite_Garan/js/notice-label-modal": {}}\'',
             $html
         );
+    }
+
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, ['hide_notice_label' => 1], as: 'product')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_buybox', '1', 'store', 'default')]
+    #[\Magento\TestFramework\Fixture\Config('garan/notice_label/buybox_link_text', 'Your Warranty Rights', 'store', 'default')]
+    public function testHiddenWhenProductHidesNoticeLabel(): void
+    {
+        $product = $this->fixtures->get('product');
+
+        $this->assertSame('', $this->renderNotice($product));
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
@@ -131,7 +142,7 @@ class ProductLabelNoticeRenderingTest extends \PHPUnit\Framework\TestCase
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/is_enabled', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/show_in_buybox', '1', 'store', 'default')]
     #[\Magento\TestFramework\Fixture\Config('garan/notice_label/buybox_link_text', 'Your Warranty Rights', 'store', 'default')]
-    public function testStillShownWhenWarrantyLabelProductPageSurfaceDisabled(): void
+    public function testShownWhenWarrantySurfaceDisabled(): void
     {
         // The notice trigger is gated by its own "Show in Buybox" setting only - it must not be hidden
         // just because the unrelated warranty label's "Show on Product Page" surface is off.
