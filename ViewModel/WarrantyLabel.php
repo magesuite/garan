@@ -58,6 +58,15 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
         return $this->warrantyLabelResolver->resolve($productId, $storeId);
     }
 
+    public function getProductWarrantyLabel(\Magento\Catalog\Api\Data\ProductInterface $product, ?int $storeId = null): ?\MageSuite\Garan\Api\Data\WarrantyLabelInterface
+    {
+        if (!$this->isEnabled($storeId) || !$product->getId()) {
+            return null;
+        }
+
+        return $this->warrantyLabelResolver->resolveForProduct($product, $storeId);
+    }
+
     public function getPdpIconUrl(?int $storeId = null): ?string
     {
         $icon = $this->configuration->getPdpIcon($storeId);
@@ -114,7 +123,7 @@ class WarrantyLabel implements \Magento\Framework\View\Element\Block\ArgumentInt
             return $this->warrantyLabelSvgCache[$productId];
         }
 
-        $warrantyLabel = $this->getWarrantyLabelForProduct($productId);
+        $warrantyLabel = $this->getProductWarrantyLabel($product);
 
         if (!$warrantyLabel) {
             return $this->warrantyLabelSvgCache[$productId] = null;
