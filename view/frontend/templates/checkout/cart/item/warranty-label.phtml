@@ -19,7 +19,7 @@ if (!$parentBlock instanceof \Magento\Checkout\Block\Cart\Item\Renderer) {
 }
 
 $product = $parentBlock->getItem()->getProduct();
-$warrantyLabel = $viewModel->getWarrantyLabelForProduct((int)$product->getId());
+$warrantyLabel = $viewModel->getProductWarrantyLabel($product);
 
 if (!$warrantyLabel) {
     return '';

@@ -92,6 +92,7 @@ Shows the EU Directive 2024/825 (Green Deal) warranty information in the storefr
 - Logic:
   - PDP: headline/icon shell renders only when the warranty or the notice child has output; warranty link opens the modal with the override image or inline SVG
   - cart and email link to `garan/product/label` instead of embedding the image
+  - PDP and cart templates pass the product they already hold (registry product, cart item product with the `quote_item` override attributes) to `getProductWarrantyLabel()` -> `resolveForProduct()`; only the email fallback without a snapshot resolves by ID, which loads the product through the repository
 - Gotchas:
   - `sales_email_order_items.xml` replaces the template of core block `additional.product.info`; another module setting that template conflicts
   - the email shows the snapshot title, but its link renders the product's current label
