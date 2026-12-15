@@ -6,14 +6,10 @@ namespace MageSuite\Garan\Model\Product;
 
 class ImageOverrideUrlResolver
 {
-    protected \Magento\Framework\Filesystem\Directory\ReadInterface $mediaDirectory;
-
     public function __construct(
         protected \Magento\Framework\UrlInterface $urlBuilder,
-        protected \MageSuite\Garan\Model\Image\DimensionsReader $dimensionsReader,
-        \Magento\Framework\Filesystem $filesystem
+        protected \MageSuite\Garan\Model\ResourceModel\ImageDimensions $imageDimensions
     ) {
-        $this->mediaDirectory = $filesystem->getDirectoryRead(\Magento\Framework\App\Filesystem\DirectoryList::MEDIA);
     }
 
     public function resolve(\Magento\Catalog\Api\Data\ProductInterface $product): ?string
@@ -36,9 +32,6 @@ class ImageOverrideUrlResolver
         );
     }
 
-    // Only ever returns dimensions for a locally-uploaded override - an admin can also set this
-    // attribute to an arbitrary external URL, and reading that would mean an outbound HTTP request
-    // during page render (latency, SSRF risk), so it's skipped entirely rather than fetched.
     public function resolveDimensions(\Magento\Catalog\Api\Data\ProductInterface $product): ?array
     {
         $value = $this->getAttributeValue($product);
@@ -47,11 +40,7 @@ class ImageOverrideUrlResolver
             return null;
         }
 
-        $path = $this->mediaDirectory->getAbsolutePath(
-            \MageSuite\Garan\Model\Product\ImageOverrideUploader::UPLOAD_DIR . ltrim($value, '/')
-        );
-
-        return $this->dimensionsReader->read($path);
+        return $this->imageDimensions->getByPath(sprintf('%s%s', \MageSuite\Garan\Model\Product\ImageOverrideUploader::UPLOAD_DIR, ltrim($value, '/')));
     }
 
     protected function getAttributeValue(\Magento\Catalog\Api\Data\ProductInterface $product): ?string

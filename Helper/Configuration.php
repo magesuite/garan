@@ -17,6 +17,8 @@ class Configuration
     public const XML_PATH_WARRANTY_LABEL_EXTERNAL_URL = 'garan/warranty_label/external_url';
     public const XML_PATH_NOTICE_LABEL_ENABLED = 'garan/notice_label/is_enabled';
     public const XML_PATH_NOTICE_LABEL_IMAGE = 'garan/notice_label/image';
+    public const XML_PATH_NOTICE_LABEL_IMAGE_WIDTH = 'garan/notice_label/image_width';
+    public const XML_PATH_NOTICE_LABEL_IMAGE_HEIGHT = 'garan/notice_label/image_height';
     public const XML_PATH_NOTICE_LABEL_EXTERNAL_URL = 'garan/notice_label/external_url';
     public const XML_PATH_NOTICE_LABEL_SHOW_IN_BUYBOX = 'garan/notice_label/show_in_buybox';
     public const XML_PATH_NOTICE_LABEL_BUYBOX_LINK_TEXT = 'garan/notice_label/buybox_link_text';
@@ -135,6 +137,16 @@ class Configuration
         );
 
         return $value !== null && $value !== '' ? (string)$value : null;
+    }
+
+    public function getNoticeLabelImageWidth(?int $storeId = null): int
+    {
+        return (int)$this->scopeConfig->getValue(self::XML_PATH_NOTICE_LABEL_IMAGE_WIDTH, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
+    }
+
+    public function getNoticeLabelImageHeight(?int $storeId = null): int
+    {
+        return (int)$this->scopeConfig->getValue(self::XML_PATH_NOTICE_LABEL_IMAGE_HEIGHT, \Magento\Store\Model\ScopeInterface::SCOPE_STORE, $storeId);
     }
 
     public function getNoticeLabelExternalUrl(?int $storeId = null): ?string

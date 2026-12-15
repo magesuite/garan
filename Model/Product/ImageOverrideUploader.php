@@ -17,7 +17,8 @@ class ImageOverrideUploader
         protected \Magento\Framework\Filesystem $filesystem,
         protected \Magento\Framework\UrlInterface $urlBuilder,
         protected \Psr\Log\LoggerInterface $logger,
-        protected \MageSuite\Garan\Model\Svg\Sanitizer $svgSanitizer
+        protected \MageSuite\Garan\Model\Svg\Sanitizer $svgSanitizer,
+        protected \MageSuite\Garan\Model\Image\SaveImageDimensions $saveImageDimensions
     ) {
     }
 
@@ -36,6 +37,7 @@ class ImageOverrideUploader
             $fileName = $this->buildFileName($this->pendingUploadExtension);
 
             $result = $uploader->save($targetPath, $fileName);
+            $this->saveImageDimensions->execute(sprintf('%s%s', self::UPLOAD_DIR, $result['file']));
 
             unset($result['tmp_name'], $result['path']);
 

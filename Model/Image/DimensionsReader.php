@@ -9,13 +9,14 @@ class DimensionsReader
     public function __construct(
         protected \Magento\Framework\Filesystem\Driver\File $fileDriver,
         protected \Magento\Framework\Image\Factory $imageFactory,
+        protected \MageSuite\Garan\Model\Svg\Sanitizer $svgSanitizer,
         protected \Psr\Log\LoggerInterface $logger
     ) {
     }
 
     public function read(string $absolutePath): ?array
     {
-        if (!$this->fileDriver->isExists($absolutePath)) {
+        if ($this->svgSanitizer->hasSvgExtension($absolutePath) || !$this->fileDriver->isExists($absolutePath)) {
             return null;
         }
 
@@ -24,9 +25,7 @@ class DimensionsReader
             $width = (int) $image->getOriginalWidth();
             $height = (int) $image->getOriginalHeight();
         } catch (\Throwable $exception) {
-            $this->logger->warning(
-                sprintf('Garan could not read image dimensions from %s: %s', $absolutePath, $exception->getMessage())
-            );
+            $this->logger->warning(sprintf('Garan could not read image dimensions from %s: %s', $absolutePath, $exception->getMessage()));
 
             return null;
         }

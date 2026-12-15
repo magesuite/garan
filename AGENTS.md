@@ -116,7 +116,23 @@ Shows the EU Directive 2024/825 (Green Deal) warranty information in the storefr
 - Gotchas:
   - the email part appears only when the email template contains `{{layout handle="garan_email_notice_label" order_id=$order_id area="frontend"}}` (theme-creativeshop `order_new.html`, `order_new_guest.html`)
 
-### 8. Hide notice per product (MGS-5836)
+### 8. Image dimensions (TOYS-1911)
+
+- Why: reading the image on every render logged a warning for each SVG (`Unsupported image format`), because the Magento image adapter cannot read SVG
+- Entry: `Model/Image/DimensionsReader.php` (skips `.svg`), `Model/NoticeLabel/ImageDimensionsWriter.php`, `Model/Image/SaveImageDimensions.php` + `Model/ResourceModel/ImageDimensions.php`; data patch `Setup/Patch/Data/SaveExistingImageDimensions.php`
+- Config: `garan/notice_label/image_width`, `image_height` (not in `system.xml`, written by code in the scope of the image)
+- DB: `garan_image_dimensions` (`path` relative to `pub/media` as primary key, `width`, `height`), product image overrides only
+- Logic:
+  - notice image: `afterSave()` of the `WarrantyLabelImage` config backend writes width/height to `core_config_data` in the same scope when the value changed; `afterDelete()` ("Use Default") and an emptied value remove them
+  - an SVG or unreadable image saves `0`, so a store view with an SVG does not inherit the default scope's dimensions; `0` renders without `width`/`height`
+  - product image override: `ImageOverrideUploader::upload()` saves the dimensions to `garan_image_dimensions`
+  - storefront (`NoticeLabel::getImageDimensions()`, `ImageOverrideUrlResolver::resolveDimensions()`) reads only config or the table, never the file
+  - the data patch fills both for notice images in `core_config_data` (every scope) and local product image overrides that existed before
+- Gotchas:
+  - a file replaced on disk outside the admin upload keeps its old dimensions until it is uploaded again
+  - setting `garan/notice_label/image` with `config:set` or a config import bypasses the backend model, so no dimensions are written
+
+### 9. Hide notice per product (MGS-5836)
 
 - Why: some products must not show the legal guarantee notice
 - DB: product attribute `hide_notice_label` (boolean, store scope, default 0), `catalog_attributes.xml` `quote_item`
@@ -126,7 +142,7 @@ Shows the EU Directive 2024/825 (Green Deal) warranty information in the storefr
   - checkout and order email: hidden only when every visible item has the flag
   - the order-time value is stored as `hide_notice_label` in the order item's `info_buyRequest`; emails read that, not the product
 
-### 9. Notice link widget (CAP-171)
+### 10. Notice link widget (CAP-171)
 
 - Entry: `etc/widget.xml` `garan_notice_label_link`, `Block/Widget/NoticeLabel/Link.php`, templates `widget/notice-label/link_block.phtml`, `link_inline.phtml`
 - Logic:
@@ -143,6 +159,6 @@ Shows the EU Directive 2024/825 (Green Deal) warranty information in the storefr
 
 ## Tests
 
-- `Test/Integration/` with shared builders `GaranTestFixtureBuilder.php`, `OrderPlacementFixtureBuilder.php`: repositories, indexer (full, row, deactivated rule), resolver, SVG sanitizer, order item snapshot (incl. placement through checkout), hide-notice checker and snapshot plugin, extension attribute plugin, category membership cache plugin, admin save/inline edit/render controllers, image override clear on save, `garan/product/label` controller, rendering of PDP/cart/email/top bar/widget blocks
+- `Test/Integration/` with shared builders `GaranTestFixtureBuilder.php`, `OrderPlacementFixtureBuilder.php`: repositories, indexer (full, row, deactivated rule), resolver, SVG sanitizer, image dimensions (notice upload to config, SVG not inheriting default, "Use Default" fallback, data patch), order item snapshot (incl. placement through checkout), hide-notice checker and snapshot plugin, extension attribute plugin, category membership cache plugin, admin save/inline edit/render controllers, image override clear on save, `garan/product/label` controller, rendering of PDP/cart/email/top bar/widget blocks
 - `vendor/bin/phing tests:integration -Dfolder=vendor/creativestyle/magesuite-garan/Test/` (run as in `mgs-cli`)
 - Not covered: frontend JS (modals, checkout component), rule/label-type event invalidation path, staging (`row_id`) behaviour of the mview subscriptions

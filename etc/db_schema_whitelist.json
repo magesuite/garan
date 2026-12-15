@@ -98,5 +98,15 @@
         "constraint": {
             "PRIMARY": true
         }
+    },
+    "garan_image_dimensions": {
+        "column": {
+            "path": true,
+            "width": true,
+            "height": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
     }
 }
