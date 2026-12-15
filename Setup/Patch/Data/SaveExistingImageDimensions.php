@@ -10,21 +10,45 @@ class SaveExistingImageDimensions implements \Magento\Framework\Setup\Patch\Data
         protected \Magento\Framework\App\ResourceConnection $resourceConnection,
         protected \Magento\Eav\Model\Config $eavConfig,
         protected \MageSuite\Garan\Model\Image\SaveImageDimensions $saveImageDimensions,
-        protected \MageSuite\Garan\Model\NoticeLabel\ImageDimensionsWriter $noticeLabelImageDimensionsWriter
+        protected \MageSuite\Garan\Model\NoticeLabel\ImageDimensions $noticeLabelImageDimensions,
+        protected \Psr\Log\LoggerInterface $logger
     ) {
     }
 
     public function apply(): self
     {
         foreach ($this->getNoticeLabelImages() as $noticeLabelImage) {
-            $this->noticeLabelImageDimensionsWriter->save((string)$noticeLabelImage['value'], (string)$noticeLabelImage['scope'], (int)$noticeLabelImage['scope_id']);
+            $this->saveNoticeLabelImageDimensions($noticeLabelImage);
         }
 
         foreach ($this->getProductImageOverrides() as $image) {
-            $this->saveImageDimensions->execute(sprintf('%s%s', \MageSuite\Garan\Model\Product\ImageOverrideUploader::UPLOAD_DIR, ltrim($image, '/')));
+            $this->saveProductImageOverrideDimensions((string)$image);
         }
 
         return $this;
+    }
+
+    protected function saveNoticeLabelImageDimensions(array $noticeLabelImage): void
+    {
+        try {
+            $this->noticeLabelImageDimensions->save((string)$noticeLabelImage['value'], (string)$noticeLabelImage['scope'], (int)$noticeLabelImage['scope_id']);
+        } catch (\Magento\Framework\Exception\ValidatorException $exception) {
+            $this->logSkippedImage((string)$noticeLabelImage['value'], $exception);
+        }
+    }
+
+    protected function saveProductImageOverrideDimensions(string $image): void
+    {
+        try {
+            $this->saveImageDimensions->execute(sprintf('%s%s', \MageSuite\Garan\Model\Product\ImageOverrideUploader::UPLOAD_DIR, ltrim($image, '/')));
+        } catch (\Magento\Framework\Exception\ValidatorException $exception) {
+            $this->logSkippedImage($image, $exception);
+        }
+    }
+
+    protected function logSkippedImage(string $image, \Magento\Framework\Exception\ValidatorException $exception): void
+    {
+        $this->logger->warning(sprintf('Garan skipped saving dimensions of image %s: %s', $image, $exception->getMessage()));
     }
 
     protected function getNoticeLabelImages(): array

@@ -37,7 +37,7 @@ class ImageOverrideUploader
             $fileName = $this->buildFileName($this->pendingUploadExtension);
 
             $result = $uploader->save($targetPath, $fileName);
-            $this->saveImageDimensions->execute(sprintf('%s%s', self::UPLOAD_DIR, $result['file']));
+            $this->saveImageDimensions->execute(sprintf('%s%s', self::UPLOAD_DIR, ltrim($result['file'], '/')));
 
             unset($result['tmp_name'], $result['path']);
 

@@ -15,7 +15,7 @@ class WarrantyLabelImage extends \Magento\Config\Model\Config\Backend\Image
         \Magento\Config\Model\Config\Backend\File\RequestData\RequestDataInterface $requestData,
         \Magento\Framework\Filesystem $filesystem,
         protected \MageSuite\Garan\Model\Svg\Sanitizer $svgSanitizer,
-        protected \MageSuite\Garan\Model\NoticeLabel\ImageDimensionsWriter $imageDimensionsWriter,
+        protected \MageSuite\Garan\Model\NoticeLabel\ImageDimensions $imageDimensions,
         ?\Magento\Framework\Model\ResourceModel\AbstractResource $resource = null,
         ?\Magento\Framework\Data\Collection\AbstractDb $resourceCollection = null,
         array $data = []
@@ -52,7 +52,7 @@ class WarrantyLabelImage extends \Magento\Config\Model\Config\Backend\Image
 
     public function afterSave() //phpcs:ignore
     {
-        if ($this->isValueChanged()) {
+        if ($this->isValueChanged() || $this->getFileData() !== []) {
             $this->saveImageDimensions();
         }
 
@@ -61,7 +61,7 @@ class WarrantyLabelImage extends \Magento\Config\Model\Config\Backend\Image
 
     public function afterDelete() //phpcs:ignore
     {
-        $this->imageDimensionsWriter->delete((string)$this->getScope(), (int)$this->getScopeId());
+        $this->imageDimensions->delete((string)$this->getScope(), (int)$this->getScopeId());
 
         return parent::afterDelete();
     }
@@ -71,11 +71,11 @@ class WarrantyLabelImage extends \Magento\Config\Model\Config\Backend\Image
         $image = (string)$this->getValue();
 
         if ($image === '') {
-            $this->imageDimensionsWriter->delete((string)$this->getScope(), (int)$this->getScopeId());
+            $this->imageDimensions->delete((string)$this->getScope(), (int)$this->getScopeId());
 
             return;
         }
 
-        $this->imageDimensionsWriter->save($image, (string)$this->getScope(), (int)$this->getScopeId());
+        $this->imageDimensions->save($image, (string)$this->getScope(), (int)$this->getScopeId());
     }
 }

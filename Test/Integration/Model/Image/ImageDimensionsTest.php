@@ -81,12 +81,14 @@ class ImageDimensionsTest extends \PHPUnit\Framework\TestCase
     }
 
     #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'product')]
-    public function testPatchSavesDimensionsOfExistingImages(): void
+    #[\Magento\TestFramework\Fixture\DataFixture(\Magento\Catalog\Test\Fixture\Product::class, as: 'imported_product')]
+    public function testPatchSavesDimensionsOfExistingImagesAndSkipsInvalidPaths(): void
     {
         $this->createNoticeLabelPng('default/garan-dimensions-test.png', 30, 20);
         $productOverridePath = $this->createPng(sprintf('%sgaran-dimensions-test-override.png', \MageSuite\Garan\Model\Product\ImageOverrideUploader::UPLOAD_DIR), 40, 50);
         $this->objectManager->get(\Magento\Framework\App\Config\Storage\WriterInterface::class)->save(\MageSuite\Garan\Helper\Configuration::XML_PATH_NOTICE_LABEL_IMAGE, 'default/garan-dimensions-test.png');
-        $this->setProductImageOverride('garan-dimensions-test-override.png');
+        $this->setProductImageOverride('imported_product', '../../../../app/etc/env.php');
+        $this->setProductImageOverride('product', 'garan-dimensions-test-override.png');
 
         $this->objectManager->create(\MageSuite\Garan\Setup\Patch\Data\SaveExistingImageDimensions::class)->apply();
 
@@ -114,9 +116,9 @@ class ImageDimensionsTest extends \PHPUnit\Framework\TestCase
         return $this->objectManager->create(\MageSuite\Garan\ViewModel\NoticeLabel::class)->getImageDimensions(self::STORE_ID);
     }
 
-    protected function setProductImageOverride(string $image): void
+    protected function setProductImageOverride(string $fixtureName, string $image): void
     {
-        $product = \Magento\TestFramework\Fixture\DataFixtureStorageManager::getStorage()->get('product');
+        $product = \Magento\TestFramework\Fixture\DataFixtureStorageManager::getStorage()->get($fixtureName);
         $productModel = $this->objectManager->create(\Magento\Catalog\Model\Product::class)->load($product->getId());
         $productModel->setStoreId(0);
         $productModel->setData(\MageSuite\Garan\Setup\Patch\Data\AddWarrantyLabelOverrideAttributes::IMAGE_OVERRIDE_ATTRIBUTE_CODE, $image);

@@ -12,7 +12,8 @@ class NoticeLabel implements \Magento\Framework\View\Element\Block\ArgumentInter
         protected \MageSuite\Garan\Helper\Configuration $configuration,
         protected \Magento\Store\Model\StoreManagerInterface $storeManager,
         protected \Magento\Framework\Registry $registry,
-        protected \MageSuite\Garan\Model\NoticeLabel\HiddenNoticeLabelChecker $hiddenNoticeLabelChecker
+        protected \MageSuite\Garan\Model\NoticeLabel\HiddenNoticeLabelChecker $hiddenNoticeLabelChecker,
+        protected \MageSuite\Garan\Model\NoticeLabel\ImageDimensions $imageDimensions
     ) {
     }
 
@@ -37,18 +38,13 @@ class NoticeLabel implements \Magento\Framework\View\Element\Block\ArgumentInter
 
     public function getImageDimensions(?int $storeId = null): ?array
     {
-        if (!$this->configuration->getNoticeLabelImage($storeId)) {
+        $image = $this->configuration->getNoticeLabelImage($storeId);
+
+        if (!$image) {
             return null;
         }
 
-        $width = $this->configuration->getNoticeLabelImageWidth($storeId);
-        $height = $this->configuration->getNoticeLabelImageHeight($storeId);
-
-        if (!$width || !$height) {
-            return null;
-        }
-
-        return ['width' => $width, 'height' => $height];
+        return $this->imageDimensions->get($image, $storeId);
     }
 
     public function getExternalUrl(?int $storeId = null): ?string

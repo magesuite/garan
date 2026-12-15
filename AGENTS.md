@@ -119,18 +119,18 @@ Shows the EU Directive 2024/825 (Green Deal) warranty information in the storefr
 ### 8. Image dimensions (TOYS-1911)
 
 - Why: reading the image on every render logged a warning for each SVG (`Unsupported image format`), because the Magento image adapter cannot read SVG
-- Entry: `Model/Image/DimensionsReader.php` (skips `.svg`), `Model/NoticeLabel/ImageDimensionsWriter.php`, `Model/Image/SaveImageDimensions.php` + `Model/ResourceModel/ImageDimensions.php`; data patch `Setup/Patch/Data/SaveExistingImageDimensions.php`
-- Config: `garan/notice_label/image_width`, `image_height` (not in `system.xml`, written by code in the scope of the image)
+- Entry: `Model/Image/DimensionsReader.php` (skips `.svg`), `Model/NoticeLabel/ImageDimensions.php`, `Model/Image/SaveImageDimensions.php` + `Model/ResourceModel/ImageDimensions.php`; data patch `Setup/Patch/Data/SaveExistingImageDimensions.php`
+- Config: `garan/notice_label/image_dimensions` (not in `system.xml`): JSON `{image, width, height}` written by code in the scope of the image
 - DB: `garan_image_dimensions` (`path` relative to `pub/media` as primary key, `width`, `height`), product image overrides only
 - Logic:
-  - notice image: `afterSave()` of the `WarrantyLabelImage` config backend writes width/height to `core_config_data` in the same scope when the value changed; `afterDelete()` ("Use Default") and an emptied value remove them
-  - an SVG or unreadable image saves `0`, so a store view with an SVG does not inherit the default scope's dimensions; `0` renders without `width`/`height`
-  - product image override: `ImageOverrideUploader::upload()` saves the dimensions to `garan_image_dimensions`
+  - notice image: `afterSave()` of the `WarrantyLabelImage` config backend saves the dimensions in the same scope when the value changed or a file was uploaded (an upload can reuse the old file name when that file is missing); `afterDelete()` ("Use Default"), an emptied value, an SVG or an unreadable image remove them
+  - the storefront uses the stored dimensions only when their `image` equals the effective notice image, so values inherited from another scope or left over after `config:set` / config import are ignored and the image renders without `width`/`height`
+  - product image override: `ImageOverrideUploader::upload()` saves the dimensions to `garan_image_dimensions` under the path without a leading slash (database media storage returns `/file`)
   - storefront (`NoticeLabel::getImageDimensions()`, `ImageOverrideUrlResolver::resolveDimensions()`) reads only config or the table, never the file
-  - the data patch fills both for notice images in `core_config_data` (every scope) and local product image overrides that existed before
+  - the data patch fills both for notice images in `core_config_data` (every scope) and local product image overrides that existed before; a path that leaves the media directory is logged and skipped, so it cannot stop `setup:upgrade`
 - Gotchas:
   - a file replaced on disk outside the admin upload keeps its old dimensions until it is uploaded again
-  - setting `garan/notice_label/image` with `config:set` or a config import bypasses the backend model, so no dimensions are written
+  - an image set with `config:set` or a config import has no dimensions until it is uploaded in the admin
 
 ### 9. Hide notice per product (MGS-5836)
 
@@ -159,6 +159,6 @@ Shows the EU Directive 2024/825 (Green Deal) warranty information in the storefr
 
 ## Tests
 
-- `Test/Integration/` with shared builders `GaranTestFixtureBuilder.php`, `OrderPlacementFixtureBuilder.php`: repositories, indexer (full, row, deactivated rule), resolver, SVG sanitizer, image dimensions (notice upload to config, SVG not inheriting default, "Use Default" fallback, data patch), order item snapshot (incl. placement through checkout), hide-notice checker and snapshot plugin, extension attribute plugin, category membership cache plugin, admin save/inline edit/render controllers, image override clear on save, `garan/product/label` controller, rendering of PDP/cart/email/top bar/widget blocks
+- `Test/Integration/` with shared builders `GaranTestFixtureBuilder.php`, `OrderPlacementFixtureBuilder.php`: repositories, indexer (full, row, deactivated rule), resolver, SVG sanitizer, image dimensions (notice upload to config, SVG not inheriting default, "Use Default" fallback, data patch incl. invalid paths), order item snapshot (incl. placement through checkout), hide-notice checker and snapshot plugin, extension attribute plugin, category membership cache plugin, admin save/inline edit/render controllers, image override clear on save, `garan/product/label` controller, rendering of PDP/cart/email/top bar/widget blocks
 - `vendor/bin/phing tests:integration -Dfolder=vendor/creativestyle/magesuite-garan/Test/` (run as in `mgs-cli`)
 - Not covered: frontend JS (modals, checkout component), rule/label-type event invalidation path, staging (`row_id`) behaviour of the mview subscriptions
