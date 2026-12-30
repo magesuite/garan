@@ -113,4 +113,13 @@
             <column name="label_type_id"/>
         </index>
     </table>
+
+    <table name="garan_image_dimensions" resource="default" engine="innodb" comment="Garan Image Dimensions">
+        <column xsi:type="varchar" name="path" nullable="false" length="255" comment="Path Relative To Media Directory"/>
+        <column xsi:type="int" name="width" padding="10" unsigned="true" nullable="false" comment="Width"/>
+        <column xsi:type="int" name="height" padding="10" unsigned="true" nullable="false" comment="Height"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="path"/>
+        </constraint>
+    </table>
 </schema>
